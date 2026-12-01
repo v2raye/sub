@@ -209,6 +209,7 @@ DOMAIN-SUFFIX,apple-pay.wang
 DOMAIN-SUFFIX,apple-store.net
 DOMAIN-SUFFIX,apple-store.wang
 DOMAIN-SUFFIX,apple-studies.com
+AND,((DOMAIN-SUFFIX,apple-support.akadns.net),(NOT,((DOMAIN,prod-support.apple-support.akadns.net))),(NOT,((DOMAIN,support-china.apple-support.akadns.net))))
 DOMAIN-SUFFIX,apple-usa.net
 DOMAIN-SUFFIX,apple-watch.com.ru
 DOMAIN-SUFFIX,apple.ae
@@ -231,12 +232,14 @@ DOMAIN-SUFFIX,apple.co.th
 DOMAIN-SUFFIX,apple.co.uk
 AND,((DOMAIN-SUFFIX,apple.com),(NOT,((DOMAIN-SUFFIX,captive.apple.com))),(NOT,((DOMAIN,adcdownload.apple.com))),(NOT,((DOMAIN,amp-api-edge.apps.apple.com))),(NOT,((DOMAIN,amp-api-edge.music.apple.com))),(NOT,((DOMAIN,amp-api-search-edge.apps.apple.com))),(NOT,((DOMAIN,amp-api-updates.apps.apple.com))),(NOT,((DOMAIN,amp-api.apps.apple.com))),(NOT,((DOMAIN,amp-api.media.apple.com))),(NOT,((DOMAIN,amp-api.music.apple.com))),(NOT,((DOMAIN,amp-api.podcasts.apple.com))),(NOT,((DOMAIN,aod-ssl.itunes.apple.com))),(NOT,((DOMAIN,aod.itunes.apple.com))),(NOT,((DOMAIN,api-edge.apps.apple.com))),(NOT,((DOMAIN,appldnld.apple.com))),(NOT,((DOMAIN,apptrailers.itunes.apple.com))),(NOT,((DOMAIN,bag.itunes.apple.com))),(NOT,((DOMAIN,bookkeeper.itunes.apple.com))),(NOT,((DOMAIN,cds.apple.com))),(NOT,((DOMAIN,cdsassets.apple.com))),(NOT,((DOMAIN,certs.apple.com))),(NOT,((DOMAIN,cl1.apple.com))),(NOT,((DOMAIN,cl2-cn.apple.com))),(NOT,((DOMAIN,cl2.apple.com))),(NOT,((DOMAIN,cl3.apple.com))),(NOT,((DOMAIN,cl4-cn.apple.com))),(NOT,((DOMAIN,cl4.apple.com))),(NOT,((DOMAIN,cl5.apple.com))),(NOT,((DOMAIN,client-api.itunes.apple.com))),(NOT,((DOMAIN,clientflow.apple.com))),(NOT,((DOMAIN,cma.itunes.apple.com))),(NOT,((DOMAIN,cn-smp-paymentservices.apple.com))),(NOT,((DOMAIN,communities.apple.com))),(NOT,((DOMAIN,configuration.apple.com))),(NOT,((DOMAIN,configuration.ls.apple.com))),(NOT,((DOMAIN,crl.apple.com))),(NOT,((DOMAIN,cstat.apple.com))),(NOT,((DOMAIN,dejavu.apple.com))),(NOT,((DOMAIN,devimages-cdn.apple.com))),(NOT,((DOMAIN,devstreaming-cdn.apple.com))),(NOT,((DOMAIN,discussionschinese.apple.com))),(NOT,((DOMAIN,download.developer.apple.com))),(NOT,((DOMAIN,downloaddispatch.itunes.apple.com))),(NOT,((DOMAIN,entitlements-edge.itunes.apple.com))),(NOT,((DOMAIN,experiments.apple.com))),(NOT,((DOMAIN,fides-pol.apple.com))),(NOT,((DOMAIN,fpinit.itunes.apple.com))),(NOT,((DOMAIN,gs-loc-cn.apple.com))),(NOT,((DOMAIN,gs-loc.apple.com))),(NOT,((DOMAIN,gsp10-ssl-cn.ls.apple.com))),(NOT,((DOMAIN,gsp11-cn.ls.apple.com))),(NOT,((DOMAIN,gsp12-cn.ls.apple.com))),(NOT,((DOMAIN,gsp13-cn.ls.apple.com))),(NOT,((DOMAIN,gsp4-cn.ls.apple.com))),(NOT,((DOMAIN,gsp5-cn.ls.apple.com))),(NOT,((DOMAIN,gsp85-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe11-2-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe12-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe19-2-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe19-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe19-cn.ls.apple.com))),(NOT,((DOMAIN,gspe21-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe35-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe79-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe85-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,guzzoni.apple.com))),(NOT,((DOMAIN,guzzoni.smoot.apple.com))),(NOT,((DOMAIN,inappcheck.itunes.apple.com))),(NOT,((DOMAIN,init-kt.apple.com))),(NOT,((DOMAIN,init-p01md.apple.com))),(NOT,((DOMAIN,init-p01st.push.apple.com))),(NOT,((DOMAIN,init-s01st.push.apple.com))),(NOT,((DOMAIN,init.ess.apple.com))),(NOT,((DOMAIN,init.gc.apple.com))),(NOT,((DOMAIN,init.itunes.apple.com))),(NOT,((DOMAIN,iosapps.itunes.apple.com))),(NOT,((DOMAIN,ipcdn.apple.com))),(NOT,((DOMAIN,iphone-ld.apple.com))),(NOT,((DOMAIN,itunes.apple.com))),(NOT,((DOMAIN,itunesconnect.apple.com))),(NOT,((DOMAIN,js-cdn.music.apple.com))),(NOT,((DOMAIN,km.support.apple.com))),(NOT,((DOMAIN,maps.apple.com))),(NOT,((DOMAIN,mesu.apple.com))),(NOT,((DOMAIN,misc-assets.itunes.apple.com))),(NOT,((DOMAIN,music.apple.com))),(NOT,((DOMAIN,musicstatus.itunes.apple.com))),(NOT,((DOMAIN,musicstatus.music.apple.com))),(NOT,((DOMAIN,mvod.itunes.apple.com))),(NOT,((DOMAIN,myapp.itunes.apple.com))),(NOT,((DOMAIN,mzstorekit.itunes.apple.com))),(NOT,((DOMAIN,np-edge.itunes.apple.com))),(NOT,((DOMAIN,ocsp.apple.com))),(NOT,((DOMAIN,ocsp2.apple.com))),(NOT,((DOMAIN,oscdn.apple.com))),(NOT,((DOMAIN,osxapps.itunes.apple.com))),(NOT,((DOMAIN,pancake.apple.com))),(NOT,((DOMAIN,pba0.apple.com))),(NOT,((DOMAIN,pd-nk.itunes.apple.com))),(NOT,((DOMAIN,pd.itunes.apple.com))),(NOT,((DOMAIN,play-edge.itunes.apple.com))),(NOT,((DOMAIN,play.itunes.apple.com))),(NOT,((DOMAIN,play.music.apple.com))),(NOT,((DOMAIN,podcasts.apple.com))),(NOT,((DOMAIN,podcasts.itunes.apple.com))),(NOT,((DOMAIN,probe.siri.apple.com))),(NOT,((DOMAIN,radio.itunes.apple.com))),(NOT,((DOMAIN,se-edge.itunes.apple.com))),(NOT,((DOMAIN,se2.itunes.apple.com))),(NOT,((DOMAIN,search.itunes.apple.com))),(NOT,((DOMAIN,seed-sequoia.siri.apple.com))),(NOT,((DOMAIN,seed-swallow.siri.apple.com))),(NOT,((DOMAIN,seed.siri.apple.com))),(NOT,((DOMAIN,sequoia.apple.com))),(NOT,((DOMAIN,sf-api-token-service.itunes.apple.com))),(NOT,((DOMAIN,sh-pod1-smp-device.apple.com))),(NOT,((DOMAIN,sh-pod2-smp-device.apple.com))),(NOT,((DOMAIN,sh-pod3-smp-device.apple.com))),(NOT,((DOMAIN,smp-device-content.apple.com))),(NOT,((DOMAIN,sp.itunes.apple.com))),(NOT,((DOMAIN,speedysub.music.apple.com))),(NOT,((DOMAIN,static.gc.apple.com))),(NOT,((DOMAIN,stocks-sparkline.apple.com))),(NOT,((DOMAIN,store.apple.com))),(NOT,((DOMAIN,streamingaudio.itunes.apple.com))),(NOT,((DOMAIN,su.itunes.apple.com))),(NOT,((DOMAIN,support.apple.com))),(NOT,((DOMAIN,swallow.apple.com))),(NOT,((DOMAIN,swcatalog.apple.com))),(NOT,((DOMAIN,swcdn.apple.com))),(NOT,((DOMAIN,swdist.apple.com))),(NOT,((DOMAIN,swscan.apple.com))),(NOT,((DOMAIN,sylvan.apple.com))),(NOT,((DOMAIN,sync.itunes.apple.com))),(NOT,((DOMAIN,tf-feedback.itunes.apple.com))),(NOT,((DOMAIN,tj-pod1-smp-device.apple.com))),(NOT,((DOMAIN,tj-pod2-smp-device.apple.com))),(NOT,((DOMAIN,tj-pod3-smp-device.apple.com))),(NOT,((DOMAIN,universal-activity-service.itunes.apple.com))),(NOT,((DOMAIN,upp.itunes.apple.com))),(NOT,((DOMAIN,valid.apple.com))),(NOT,((DOMAIN,weather-data.apple.com))),(NOT,((DOMAIN,weather-map.apple.com))),(NOT,((DOMAIN,weather-map2.apple.com))),(NOT,((DOMAIN,weatherkit.apple.com))),(NOT,((DOMAIN,www.apple.com))),(NOT,((DOMAIN,www.support.apple.com))),(NOT,((DOMAIN,xp.apple.com))))
 DOMAIN-SUFFIX,apple.com.af
+AND,((DOMAIN-SUFFIX,apple.com.akadns.net),(NOT,((DOMAIN,adcdownload.apple.com.akadns.net))),(NOT,((DOMAIN,cds.apple.com.akadns.net))),(NOT,((DOMAIN,certs-lb.apple.com.akadns.net))),(NOT,((DOMAIN,clientflow.apple.com.akadns.net))),(NOT,((DOMAIN,configuration.apple.com.akadns.net))),(NOT,((DOMAIN,crl-lb.apple.com.akadns.net))),(NOT,((DOMAIN,init.gc-lb.apple.com.akadns.net))),(NOT,((DOMAIN,mesu-cdn.apple.com.akadns.net))),(NOT,((DOMAIN,mesu-china.apple.com.akadns.net))),(NOT,((DOMAIN,stocks-sparkline-lb.apple.com.akadns.net))),(NOT,((DOMAIN,store.storeimages.apple.com.akadns.net))),(NOT,((DOMAIN,swcatalog-cdn.apple.com.akadns.net))),(NOT,((DOMAIN,swdist.apple.com.akadns.net))),(NOT,((DOMAIN,swscan-cdn.apple.com.akadns.net))),(NOT,((DOMAIN,weather-data.apple.com.akadns.net))))
 DOMAIN-SUFFIX,apple.com.au
 DOMAIN-SUFFIX,apple.com.bo
 DOMAIN-SUFFIX,apple.com.br
 DOMAIN-SUFFIX,apple.com.co
 DOMAIN-SUFFIX,apple.com.de
 DOMAIN-SUFFIX,apple.com.do
+AND,((DOMAIN-SUFFIX,apple.com.edgekey.net),(NOT,((DOMAIN,store.apple.com.edgekey.net))))
 DOMAIN-SUFFIX,apple.com.gr
 DOMAIN-SUFFIX,apple.com.gy
 DOMAIN-SUFFIX,apple.com.jm
@@ -1008,6 +1011,7 @@ DOMAIN-SUFFIX,cbsivideo.com
 DOMAIN-SUFFIX,cbslocal.com
 DOMAIN-SUFFIX,cbsnews.com
 AND,((DOMAIN-SUFFIX,cdn-apple.com),(NOT,((DOMAIN,app-site-association.cdn-apple.com))),(NOT,((DOMAIN,appleid.cdn-apple.com))),(NOT,((DOMAIN,cstat.cdn-apple.com))),(NOT,((DOMAIN,mensura.cdn-apple.com))),(NOT,((DOMAIN,ml.cdn-apple.com))),(NOT,((DOMAIN,publicassets.cdn-apple.com))),(NOT,((DOMAIN,shazam-insights.cdn-apple.com))),(NOT,((DOMAIN,store.storeimages.cdn-apple.com))),(NOT,((DOMAIN,updates-http.cdn-apple.com))),(NOT,((DOMAIN,updates.cdn-apple.com))))
+AND,((DOMAIN-SUFFIX,cdn-apple.com.akadns.net),(NOT,((DOMAIN,updates-http.cdn-apple.com.akadns.net))))
 DOMAIN-SUFFIX,cdninstagram.com
 DOMAIN-SUFFIX,cdnjs.com
 DOMAIN-SUFFIX,cdnst.net
@@ -1832,6 +1836,8 @@ DOMAIN-SUFFIX,icloud-isupport.com
 DOMAIN-SUFFIX,icloud-sandbox.com
 DOMAIN-SUFFIX,icloud.ch
 DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,icloud.com.akadns.net
+DOMAIN-SUFFIX,icloud.com.edgekey.net
 DOMAIN-SUFFIX,icloud.de
 DOMAIN-SUFFIX,icloud.ee
 DOMAIN-SUFFIX,icloud.fi
@@ -2228,6 +2234,7 @@ DOMAIN-SUFFIX,logto.io
 DOMAIN-SUFFIX,lojaiphone.com.br
 DOMAIN-SUFFIX,lovebeatsdr.com
 DOMAIN-SUFFIX,lovemarca.com
+AND,((DOMAIN-SUFFIX,ls-apple.com.akadns.net),(NOT,((DOMAIN,gspe19-2-cn-ssl.ls-apple.com.akadns.net))),(NOT,((DOMAIN,gspe19-cn.ls-apple.com.akadns.net))))
 DOMAIN-SUFFIX,lumendatabase.org
 DOMAIN-SUFFIX,lynxjs.org
 DOMAIN-SUFFIX,m.me
@@ -2744,6 +2751,7 @@ DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,openai.org
 DOMAIN-SUFFIX,openart.ai
+DOMAIN-SUFFIX,opencode.ai
 DOMAIN-SUFFIX,opencollective.com
 DOMAIN-SUFFIX,openfreemap.org
 DOMAIN-SUFFIX,openlibrary.org
@@ -2762,6 +2770,7 @@ DOMAIN-SUFFIX,opticsforthecloud.net
 DOMAIN-SUFFIX,oracle.com
 DOMAIN-SUFFIX,orbitera.com
 DOMAIN-SUFFIX,orbstack.dev
+AND,((DOMAIN-SUFFIX,origin-apple.com.akadns.net),(NOT,((DOMAIN,cl1-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,cl2-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,cl3-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,cl4-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,cl5-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,dd-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,iphone-ld.origin-apple.com.akadns.net))),(NOT,((DOMAIN,oscdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,valid.origin-apple.com.akadns.net))))
 DOMAIN-SUFFIX,orionbrowser.com
 DOMAIN-SUFFIX,orithegame.com
 DOMAIN-SUFFIX,osmand.net
@@ -2880,6 +2889,7 @@ DOMAIN-SUFFIX,projectmurphy.net
 DOMAIN-SUFFIX,projectsangam.com
 DOMAIN-SUFFIX,prometheus.io
 DOMAIN-SUFFIX,promonsterbeatsbydre.com
+DOMAIN-SUFFIX,propertyguru.com
 DOMAIN-SUFFIX,proporn.com
 DOMAIN-SUFFIX,prostudiobeatscybersale.com
 DOMAIN-SUFFIX,proton.me
@@ -2893,6 +2903,7 @@ DOMAIN-SUFFIX,pttweb.cc
 DOMAIN-SUFFIX,pub.dev
 DOMAIN-SUFFIX,publishproxy.com
 DOMAIN-SUFFIX,pullstring.net
+AND,((DOMAIN-SUFFIX,push-apple.com.akadns.net),(NOT,((DOMAIN,init-p01md-lb.push-apple.com.akadns.net))),(NOT,((DOMAIN,init-p01st-lb.push-apple.com.akadns.net))),(NOT,((DOMAIN,init-s01st-lb.push-apple.com.akadns.net))))
 DOMAIN-SUFFIX,pusher.com
 DOMAIN-SUFFIX,pwabuilder.com
 DOMAIN-SUFFIX,pximg.net
@@ -3028,7 +3039,6 @@ DOMAIN-SUFFIX,simplyipod.com
 DOMAIN-SUFFIX,siri.com
 DOMAIN-SUFFIX,sketch.cloud
 DOMAIN-SUFFIX,sketch.com
-DOMAIN-SUFFIX,skk.moe
 DOMAIN-SUFFIX,skyking.com.tw
 DOMAIN-SUFFIX,skype
 DOMAIN-SUFFIX,skype-edf.akadns.net
@@ -3537,7 +3547,6 @@ DOMAIN,akmcdnoversea-tw.inter.ptqy.gitv.tv
 DOMAIN,ana.video.friday.tw
 DOMAIN,api.jetbrains.ai
 DOMAIN,apm-misaka.biliapi.net
-DOMAIN,apple.com.akadns.net
 DOMAIN,appleworldwidedeveloper.hb-api.omtrdc.net
 DOMAIN,appleworldwidedeveloper.sc.omtrdc.net
 DOMAIN,athome.fandango.com
@@ -3553,7 +3562,6 @@ DOMAIN,cdn.registerdisney.go.com
 DOMAIN,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv
 DOMAIN,cloud.zed.dev
 DOMAIN,community.oneplus.com
-DOMAIN,configuration-lb.ls-apple.com.akadns.net
 DOMAIN,dashasiafox.akamaized.net
 DOMAIN,ds-linear-abematv.akamaized.net
 DOMAIN,edge.api.brightcove.com
@@ -3577,7 +3585,6 @@ DOMAIN,p-events-delivery.akamaized.net
 DOMAIN,paygo.ultra.me
 DOMAIN,players.brightcove.net
 DOMAIN,prod-api.crackle.com
-DOMAIN,push-apple.com.akadns.net
 DOMAIN,rink.hockeyapp.net
 DOMAIN,scholar.google.ae
 DOMAIN,scholar.google.at
@@ -3667,7 +3674,6 @@ DOMAIN,video.friday.tw
 DOMAIN,vsmarketplacebadge.apphb.com
 DOMAIN,vudu.com
 DOMAIN,wego.here.com
-DOMAIN,www-cdn.icloud.com.akadns.net
 DOMAIN,www.tubi.tv
 DOMAIN,www.tubitv.com
 DOMAIN,ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org

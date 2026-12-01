@@ -1,28 +1,28 @@
 {
-  "revision": "5f39b26c07d316fe9fcb7cda29a62b3f86c16273",
+  "revision": "929dd312c5623cffd099c09e3a9b771a8641cbbe",
   "sukka": {
     "domestic": {
-      "sha256": "b80c6ce2b79f3a4ec5288f4297f8ddee4f2ba5e0a42487fe99e1b58d6517e2d6",
+      "sha256": "e361ba2ea80755330e508d6a32aab00c30c60cea0863b30934f815e845ec5ab9",
       "count": 876,
-      "imported": 871,
+      "imported": 872,
       "skipped": {
         "DOMAIN-WILDCARD": 1,
         "USER-AGENT": 3
       }
     },
     "global": {
-      "sha256": "9b5e53dc90878f3d4fa6afd56916f46f630ffe9143196384ba6be6300a883bbb",
-      "count": 1277,
-      "imported": 1266,
+      "sha256": "2b3274c7908b319133f49b5acc838bbb791d6e0d000756e540eebc6897bea519",
+      "count": 1278,
+      "imported": 1268,
       "skipped": {
         "DOMAIN-KEYWORD": 9,
         "USER-AGENT": 1
       }
     },
     "stream": {
-      "sha256": "e35f4e37b3e1a39c6c2a1c09750299c4318feb72b65a6e79a18b4a2b39f44ce6",
+      "sha256": "0a4b1e5d25f198831865c1f4d278f94e83a495c3da361230e458ac7bfc45f18a",
       "count": 336,
-      "imported": 258,
+      "imported": 259,
       "skipped": {
         "DOMAIN-KEYWORD": 14,
         "USER-AGENT": 49,
@@ -30,18 +30,18 @@
       }
     },
     "ai": {
-      "sha256": "407f909cbe02d5ae7061ddf182ac1c6441a3a2c19c1273774fea44984279d935",
-      "count": 60,
-      "imported": 56,
+      "sha256": "235c63db85c703a8d9ba0296d0cdd25a6d9cec536a28205d1e10d4f30d2fd8f9",
+      "count": 61,
+      "imported": 58,
       "skipped": {
         "DOMAIN-KEYWORD": 2,
         "URL-REGEX": 1
       }
     },
     "gitlab": {
-      "sha256": "d43baf4354759c0baa342bb63d08f74f52d578ffc95648577221fc869522af17",
+      "sha256": "0f5ba318d801cc34116861818a933f73013c22a5a47ae76aac6b10615ccaf129",
       "count": 2,
-      "imported": 1,
+      "imported": 2,
       "skipped": {}
     }
   },
@@ -51,7 +51,7 @@
       "microsoft"
     ],
     "china": 491,
-    "proxy": 1966,
+    "proxy": 1971,
     "directExceptions": {
       ".apple.com": [
         ".captive.apple.com",
@@ -332,6 +332,10 @@
         "shell.cdn.office.net",
         "statics.teams.cdn.office.net"
       ],
+      ".apple-support.akadns.net": [
+        "prod-support.apple-support.akadns.net",
+        "support-china.apple-support.akadns.net"
+      ],
       ".itunes-apple.com.akadns.net": [
         "amp-api-edge-lb-cn.itunes-apple.com.akadns.net",
         "amp-api-edge-lb.itunes-apple.com.akadns.net",
@@ -340,6 +344,49 @@
         "inappcheck-lb.itunes-apple.com.akadns.net",
         "is-ssl.mzstatic.com-cn-lb.itunes-apple.com.akadns.net",
         "itunes-apple.com.akadns.net"
+      ],
+      ".apple.com.akadns.net": [
+        "adcdownload.apple.com.akadns.net",
+        "cds.apple.com.akadns.net",
+        "certs-lb.apple.com.akadns.net",
+        "clientflow.apple.com.akadns.net",
+        "configuration.apple.com.akadns.net",
+        "crl-lb.apple.com.akadns.net",
+        "init.gc-lb.apple.com.akadns.net",
+        "mesu-cdn.apple.com.akadns.net",
+        "mesu-china.apple.com.akadns.net",
+        "stocks-sparkline-lb.apple.com.akadns.net",
+        "store.storeimages.apple.com.akadns.net",
+        "swcatalog-cdn.apple.com.akadns.net",
+        "swdist.apple.com.akadns.net",
+        "swscan-cdn.apple.com.akadns.net",
+        "weather-data.apple.com.akadns.net"
+      ],
+      ".origin-apple.com.akadns.net": [
+        "cl1-cdn.origin-apple.com.akadns.net",
+        "cl2-cdn.origin-apple.com.akadns.net",
+        "cl3-cdn.origin-apple.com.akadns.net",
+        "cl4-cdn.origin-apple.com.akadns.net",
+        "cl5-cdn.origin-apple.com.akadns.net",
+        "dd-cdn.origin-apple.com.akadns.net",
+        "iphone-ld.origin-apple.com.akadns.net",
+        "oscdn.origin-apple.com.akadns.net",
+        "valid.origin-apple.com.akadns.net"
+      ],
+      ".ls-apple.com.akadns.net": [
+        "gspe19-2-cn-ssl.ls-apple.com.akadns.net",
+        "gspe19-cn.ls-apple.com.akadns.net"
+      ],
+      ".push-apple.com.akadns.net": [
+        "init-p01md-lb.push-apple.com.akadns.net",
+        "init-p01st-lb.push-apple.com.akadns.net",
+        "init-s01st-lb.push-apple.com.akadns.net"
+      ],
+      ".apple.com.edgekey.net": [
+        "store.apple.com.edgekey.net"
+      ],
+      ".cdn-apple.com.akadns.net": [
+        "updates-http.cdn-apple.com.akadns.net"
       ]
     }
   },
@@ -375,8 +422,8 @@
       "sources": [
         "cn"
       ],
-      "candidates": 8567,
-      "published": 6681,
+      "candidates": 8570,
+      "published": 6683,
       "unsupported": 3,
       "invalid": []
     },
@@ -391,7 +438,7 @@
         "wikimedia"
       ],
       "candidates": 1152,
-      "published": 3671,
+      "published": 3677,
       "unsupported": 5,
       "invalid": []
     }
@@ -930,6 +977,8 @@
     ".bblmw.com": ".bblmw.com",
     ".blizzard.com": ".blizzard.com",
     ".cloudflare.net": ".lenovo.com.cdn.cloudflare.net",
+    ".skk.moe": "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
+    "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe": "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
     "developer.microsoft.com": "developer.microsoft.com",
     "np-edge.itunes.apple.com": "np-edge.itunes.apple.com",
     "play-edge.itunes.apple.com": "play-edge.itunes.apple.com"
