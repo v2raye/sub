@@ -1,5 +1,5 @@
 {
-  "revision": "929dd312c5623cffd099c09e3a9b771a8641cbbe",
+  "revision": "f3813aaebe12433cbbe0489cdc0fdec72e677aa7",
   "sukka": {
     "domestic": {
       "sha256": "e361ba2ea80755330e508d6a32aab00c30c60cea0863b30934f815e845ec5ab9",
@@ -11,9 +11,9 @@
       }
     },
     "global": {
-      "sha256": "2b3274c7908b319133f49b5acc838bbb791d6e0d000756e540eebc6897bea519",
-      "count": 1278,
-      "imported": 1268,
+      "sha256": "3dabca55e62d6388ccd5a84d095d35ec05faf12e95446c3f38389307de350ad3",
+      "count": 1279,
+      "imported": 1269,
       "skipped": {
         "DOMAIN-KEYWORD": 9,
         "USER-AGENT": 1
@@ -422,8 +422,8 @@
       "sources": [
         "cn"
       ],
-      "candidates": 8570,
-      "published": 6683,
+      "candidates": 8663,
+      "published": 6751,
       "unsupported": 3,
       "invalid": []
     },
@@ -438,7 +438,7 @@
         "wikimedia"
       ],
       "candidates": 1152,
-      "published": 3677,
+      "published": 3678,
       "unsupported": 5,
       "invalid": []
     }
