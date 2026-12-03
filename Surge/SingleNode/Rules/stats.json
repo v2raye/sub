@@ -1,10 +1,10 @@
 {
-  "revision": "f3813aaebe12433cbbe0489cdc0fdec72e677aa7",
+  "revision": "dbc72aba07463d0fa61f5767079969983d7cd80f",
   "sukka": {
     "domestic": {
-      "sha256": "e361ba2ea80755330e508d6a32aab00c30c60cea0863b30934f815e845ec5ab9",
-      "count": 876,
-      "imported": 872,
+      "sha256": "2db55c064ee39f3dbde572d995939efb75e75444a8a8318618318d52747c709d",
+      "count": 879,
+      "imported": 875,
       "skipped": {
         "DOMAIN-WILDCARD": 1,
         "USER-AGENT": 3
@@ -422,8 +422,8 @@
       "sources": [
         "cn"
       ],
-      "candidates": 8663,
-      "published": 6751,
+      "candidates": 8685,
+      "published": 6764,
       "unsupported": 3,
       "invalid": []
     },
