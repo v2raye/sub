@@ -1,5 +1,5 @@
 {
-  "revision": "dbc72aba07463d0fa61f5767079969983d7cd80f",
+  "revision": "e96d9407f8fab68950769407ffcc0b0aa44cc2d2",
   "sukka": {
     "domestic": {
       "sha256": "2db55c064ee39f3dbde572d995939efb75e75444a8a8318618318d52747c709d",
@@ -437,8 +437,8 @@
         "openai",
         "wikimedia"
       ],
-      "candidates": 1152,
-      "published": 3678,
+      "candidates": 1154,
+      "published": 3680,
       "unsupported": 5,
       "invalid": []
     }

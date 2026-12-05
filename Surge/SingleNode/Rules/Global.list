@@ -2750,6 +2750,7 @@ DOMAIN-SUFFIX,opal.google
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,openai.org
+DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,openart.ai
 DOMAIN-SUFFIX,opencode.ai
 DOMAIN-SUFFIX,opencollective.com
@@ -2996,6 +2997,7 @@ DOMAIN-SUFFIX,scpwiki.com
 DOMAIN-SUFFIX,screenwisetrends.com
 DOMAIN-SUFFIX,screenwisetrendspanel.com
 DOMAIN-SUFFIX,scribd.com
+DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,sendbird.com
 DOMAIN-SUFFIX,sendgrid.net
 DOMAIN-SUFFIX,sentry.dev
