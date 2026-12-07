@@ -76,7 +76,7 @@ DOMAIN-SUFFIX,aaa.com
 DOMAIN-SUFFIX,aaagradeheadphones.com
 DOMAIN-SUFFIX,aadrm.com
 DOMAIN-SUFFIX,aapl.tw
-AND,((DOMAIN-SUFFIX,aaplimg.com),(NOT,((DOMAIN,appldnld.g.aaplimg.com))),(NOT,((DOMAIN,cds-cdn.v.aaplimg.com))),(NOT,((DOMAIN,guzzoni-apple-com.v.aaplimg.com))),(NOT,((DOMAIN,iosapps.itunes.g.aaplimg.com))),(NOT,((DOMAIN,osxapps.itunes.g.aaplimg.com))),(NOT,((DOMAIN,swallow-apple-com.v.aaplimg.com))),(NOT,((DOMAIN,swcdn.g.aaplimg.com))))
+DOMAIN-SUFFIX,aaplimg.com
 DOMAIN-SUFFIX,abc.com
 DOMAIN-SUFFIX,abc.xyz
 DOMAIN-SUFFIX,abcheadphones.com
@@ -137,6 +137,7 @@ DOMAIN-SUFFIX,amebaowndme.com
 DOMAIN-SUFFIX,ameblo.jp
 DOMAIN-SUFFIX,amplience.com
 DOMAIN-SUFFIX,ampproject.org
+DOMAIN-SUFFIX,android
 DOMAIN-SUFFIX,android.com
 DOMAIN-SUFFIX,androidify.com
 DOMAIN-SUFFIX,androidpolice.com
@@ -150,8 +151,6 @@ DOMAIN-SUFFIX,ant.design
 DOMAIN-SUFFIX,ant.dev
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,anthropic.team
-DOMAIN-SUFFIX,antigravity-unleash.goog
-DOMAIN-SUFFIX,antigravity.google
 DOMAIN-SUFFIX,antspace.dev
 DOMAIN-SUFFIX,anyporn.com
 DOMAIN-SUFFIX,anysex.com
@@ -201,7 +200,7 @@ DOMAIN-SUFFIX,apple-hk.com
 DOMAIN-SUFFIX,apple-imac.com
 DOMAIN-SUFFIX,apple-inc.net
 DOMAIN-SUFFIX,apple-livephotoskit.com
-AND,((DOMAIN-SUFFIX,apple-mapkit.com),(NOT,((DOMAIN,cdn-cn.apple-mapkit.com))),(NOT,((DOMAIN,cdn-cn1.apple-mapkit.com))),(NOT,((DOMAIN,cdn-cn2.apple-mapkit.com))),(NOT,((DOMAIN,cdn-cn3.apple-mapkit.com))),(NOT,((DOMAIN,cdn-cn4.apple-mapkit.com))),(NOT,((DOMAIN,cdn.apple-mapkit.com))),(NOT,((DOMAIN,cdn1.apple-mapkit.com))),(NOT,((DOMAIN,cdn2.apple-mapkit.com))),(NOT,((DOMAIN,cdn3.apple-mapkit.com))),(NOT,((DOMAIN,cdn4.apple-mapkit.com))))
+DOMAIN-SUFFIX,apple-mapkit.com
 DOMAIN-SUFFIX,apple-online.com
 DOMAIN-SUFFIX,apple-pay.com
 DOMAIN-SUFFIX,apple-pay.rs
@@ -209,7 +208,7 @@ DOMAIN-SUFFIX,apple-pay.wang
 DOMAIN-SUFFIX,apple-store.net
 DOMAIN-SUFFIX,apple-store.wang
 DOMAIN-SUFFIX,apple-studies.com
-AND,((DOMAIN-SUFFIX,apple-support.akadns.net),(NOT,((DOMAIN,prod-support.apple-support.akadns.net))),(NOT,((DOMAIN,support-china.apple-support.akadns.net))))
+DOMAIN-SUFFIX,apple-support.akadns.net
 DOMAIN-SUFFIX,apple-usa.net
 DOMAIN-SUFFIX,apple-watch.com.ru
 DOMAIN-SUFFIX,apple.ae
@@ -230,16 +229,16 @@ DOMAIN-SUFFIX,apple.co.mz
 DOMAIN-SUFFIX,apple.co.nz
 DOMAIN-SUFFIX,apple.co.th
 DOMAIN-SUFFIX,apple.co.uk
-AND,((DOMAIN-SUFFIX,apple.com),(NOT,((DOMAIN-SUFFIX,captive.apple.com))),(NOT,((DOMAIN,adcdownload.apple.com))),(NOT,((DOMAIN,amp-api-edge.apps.apple.com))),(NOT,((DOMAIN,amp-api-edge.music.apple.com))),(NOT,((DOMAIN,amp-api-search-edge.apps.apple.com))),(NOT,((DOMAIN,amp-api-updates.apps.apple.com))),(NOT,((DOMAIN,amp-api.apps.apple.com))),(NOT,((DOMAIN,amp-api.media.apple.com))),(NOT,((DOMAIN,amp-api.music.apple.com))),(NOT,((DOMAIN,amp-api.podcasts.apple.com))),(NOT,((DOMAIN,aod-ssl.itunes.apple.com))),(NOT,((DOMAIN,aod.itunes.apple.com))),(NOT,((DOMAIN,api-edge.apps.apple.com))),(NOT,((DOMAIN,appldnld.apple.com))),(NOT,((DOMAIN,apptrailers.itunes.apple.com))),(NOT,((DOMAIN,bag.itunes.apple.com))),(NOT,((DOMAIN,bookkeeper.itunes.apple.com))),(NOT,((DOMAIN,cds.apple.com))),(NOT,((DOMAIN,cdsassets.apple.com))),(NOT,((DOMAIN,certs.apple.com))),(NOT,((DOMAIN,cl1.apple.com))),(NOT,((DOMAIN,cl2-cn.apple.com))),(NOT,((DOMAIN,cl2.apple.com))),(NOT,((DOMAIN,cl3.apple.com))),(NOT,((DOMAIN,cl4-cn.apple.com))),(NOT,((DOMAIN,cl4.apple.com))),(NOT,((DOMAIN,cl5.apple.com))),(NOT,((DOMAIN,client-api.itunes.apple.com))),(NOT,((DOMAIN,clientflow.apple.com))),(NOT,((DOMAIN,cma.itunes.apple.com))),(NOT,((DOMAIN,cn-smp-paymentservices.apple.com))),(NOT,((DOMAIN,communities.apple.com))),(NOT,((DOMAIN,configuration.apple.com))),(NOT,((DOMAIN,configuration.ls.apple.com))),(NOT,((DOMAIN,crl.apple.com))),(NOT,((DOMAIN,cstat.apple.com))),(NOT,((DOMAIN,dejavu.apple.com))),(NOT,((DOMAIN,devimages-cdn.apple.com))),(NOT,((DOMAIN,devstreaming-cdn.apple.com))),(NOT,((DOMAIN,discussionschinese.apple.com))),(NOT,((DOMAIN,download.developer.apple.com))),(NOT,((DOMAIN,downloaddispatch.itunes.apple.com))),(NOT,((DOMAIN,entitlements-edge.itunes.apple.com))),(NOT,((DOMAIN,experiments.apple.com))),(NOT,((DOMAIN,fides-pol.apple.com))),(NOT,((DOMAIN,fpinit.itunes.apple.com))),(NOT,((DOMAIN,gs-loc-cn.apple.com))),(NOT,((DOMAIN,gs-loc.apple.com))),(NOT,((DOMAIN,gsp10-ssl-cn.ls.apple.com))),(NOT,((DOMAIN,gsp11-cn.ls.apple.com))),(NOT,((DOMAIN,gsp12-cn.ls.apple.com))),(NOT,((DOMAIN,gsp13-cn.ls.apple.com))),(NOT,((DOMAIN,gsp4-cn.ls.apple.com))),(NOT,((DOMAIN,gsp5-cn.ls.apple.com))),(NOT,((DOMAIN,gsp85-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe11-2-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe12-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe19-2-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe19-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe19-cn.ls.apple.com))),(NOT,((DOMAIN,gspe21-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe35-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe79-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,gspe85-cn-ssl.ls.apple.com))),(NOT,((DOMAIN,guzzoni.apple.com))),(NOT,((DOMAIN,guzzoni.smoot.apple.com))),(NOT,((DOMAIN,inappcheck.itunes.apple.com))),(NOT,((DOMAIN,init-kt.apple.com))),(NOT,((DOMAIN,init-p01md.apple.com))),(NOT,((DOMAIN,init-p01st.push.apple.com))),(NOT,((DOMAIN,init-s01st.push.apple.com))),(NOT,((DOMAIN,init.ess.apple.com))),(NOT,((DOMAIN,init.gc.apple.com))),(NOT,((DOMAIN,init.itunes.apple.com))),(NOT,((DOMAIN,iosapps.itunes.apple.com))),(NOT,((DOMAIN,ipcdn.apple.com))),(NOT,((DOMAIN,iphone-ld.apple.com))),(NOT,((DOMAIN,itunes.apple.com))),(NOT,((DOMAIN,itunesconnect.apple.com))),(NOT,((DOMAIN,js-cdn.music.apple.com))),(NOT,((DOMAIN,km.support.apple.com))),(NOT,((DOMAIN,maps.apple.com))),(NOT,((DOMAIN,mesu.apple.com))),(NOT,((DOMAIN,misc-assets.itunes.apple.com))),(NOT,((DOMAIN,music.apple.com))),(NOT,((DOMAIN,musicstatus.itunes.apple.com))),(NOT,((DOMAIN,musicstatus.music.apple.com))),(NOT,((DOMAIN,mvod.itunes.apple.com))),(NOT,((DOMAIN,myapp.itunes.apple.com))),(NOT,((DOMAIN,mzstorekit.itunes.apple.com))),(NOT,((DOMAIN,np-edge.itunes.apple.com))),(NOT,((DOMAIN,ocsp.apple.com))),(NOT,((DOMAIN,ocsp2.apple.com))),(NOT,((DOMAIN,oscdn.apple.com))),(NOT,((DOMAIN,osxapps.itunes.apple.com))),(NOT,((DOMAIN,pancake.apple.com))),(NOT,((DOMAIN,pba0.apple.com))),(NOT,((DOMAIN,pd-nk.itunes.apple.com))),(NOT,((DOMAIN,pd.itunes.apple.com))),(NOT,((DOMAIN,play-edge.itunes.apple.com))),(NOT,((DOMAIN,play.itunes.apple.com))),(NOT,((DOMAIN,play.music.apple.com))),(NOT,((DOMAIN,podcasts.apple.com))),(NOT,((DOMAIN,podcasts.itunes.apple.com))),(NOT,((DOMAIN,probe.siri.apple.com))),(NOT,((DOMAIN,radio.itunes.apple.com))),(NOT,((DOMAIN,se-edge.itunes.apple.com))),(NOT,((DOMAIN,se2.itunes.apple.com))),(NOT,((DOMAIN,search.itunes.apple.com))),(NOT,((DOMAIN,seed-sequoia.siri.apple.com))),(NOT,((DOMAIN,seed-swallow.siri.apple.com))),(NOT,((DOMAIN,seed.siri.apple.com))),(NOT,((DOMAIN,sequoia.apple.com))),(NOT,((DOMAIN,sf-api-token-service.itunes.apple.com))),(NOT,((DOMAIN,sh-pod1-smp-device.apple.com))),(NOT,((DOMAIN,sh-pod2-smp-device.apple.com))),(NOT,((DOMAIN,sh-pod3-smp-device.apple.com))),(NOT,((DOMAIN,smp-device-content.apple.com))),(NOT,((DOMAIN,sp.itunes.apple.com))),(NOT,((DOMAIN,speedysub.music.apple.com))),(NOT,((DOMAIN,static.gc.apple.com))),(NOT,((DOMAIN,stocks-sparkline.apple.com))),(NOT,((DOMAIN,store.apple.com))),(NOT,((DOMAIN,streamingaudio.itunes.apple.com))),(NOT,((DOMAIN,su.itunes.apple.com))),(NOT,((DOMAIN,support.apple.com))),(NOT,((DOMAIN,swallow.apple.com))),(NOT,((DOMAIN,swcatalog.apple.com))),(NOT,((DOMAIN,swcdn.apple.com))),(NOT,((DOMAIN,swdist.apple.com))),(NOT,((DOMAIN,swscan.apple.com))),(NOT,((DOMAIN,sylvan.apple.com))),(NOT,((DOMAIN,sync.itunes.apple.com))),(NOT,((DOMAIN,tf-feedback.itunes.apple.com))),(NOT,((DOMAIN,tj-pod1-smp-device.apple.com))),(NOT,((DOMAIN,tj-pod2-smp-device.apple.com))),(NOT,((DOMAIN,tj-pod3-smp-device.apple.com))),(NOT,((DOMAIN,universal-activity-service.itunes.apple.com))),(NOT,((DOMAIN,upp.itunes.apple.com))),(NOT,((DOMAIN,valid.apple.com))),(NOT,((DOMAIN,weather-data.apple.com))),(NOT,((DOMAIN,weather-map.apple.com))),(NOT,((DOMAIN,weather-map2.apple.com))),(NOT,((DOMAIN,weatherkit.apple.com))),(NOT,((DOMAIN,www.apple.com))),(NOT,((DOMAIN,www.support.apple.com))),(NOT,((DOMAIN,xp.apple.com))))
+DOMAIN-SUFFIX,apple.com
 DOMAIN-SUFFIX,apple.com.af
-AND,((DOMAIN-SUFFIX,apple.com.akadns.net),(NOT,((DOMAIN,adcdownload.apple.com.akadns.net))),(NOT,((DOMAIN,cds.apple.com.akadns.net))),(NOT,((DOMAIN,certs-lb.apple.com.akadns.net))),(NOT,((DOMAIN,clientflow.apple.com.akadns.net))),(NOT,((DOMAIN,configuration.apple.com.akadns.net))),(NOT,((DOMAIN,crl-lb.apple.com.akadns.net))),(NOT,((DOMAIN,init.gc-lb.apple.com.akadns.net))),(NOT,((DOMAIN,mesu-cdn.apple.com.akadns.net))),(NOT,((DOMAIN,mesu-china.apple.com.akadns.net))),(NOT,((DOMAIN,stocks-sparkline-lb.apple.com.akadns.net))),(NOT,((DOMAIN,store.storeimages.apple.com.akadns.net))),(NOT,((DOMAIN,swcatalog-cdn.apple.com.akadns.net))),(NOT,((DOMAIN,swdist.apple.com.akadns.net))),(NOT,((DOMAIN,swscan-cdn.apple.com.akadns.net))),(NOT,((DOMAIN,weather-data.apple.com.akadns.net))))
+DOMAIN-SUFFIX,apple.com.akadns.net
 DOMAIN-SUFFIX,apple.com.au
 DOMAIN-SUFFIX,apple.com.bo
 DOMAIN-SUFFIX,apple.com.br
 DOMAIN-SUFFIX,apple.com.co
 DOMAIN-SUFFIX,apple.com.de
 DOMAIN-SUFFIX,apple.com.do
-AND,((DOMAIN-SUFFIX,apple.com.edgekey.net),(NOT,((DOMAIN,store.apple.com.edgekey.net))))
+DOMAIN-SUFFIX,apple.com.edgekey.net
 DOMAIN-SUFFIX,apple.com.gr
 DOMAIN-SUFFIX,apple.com.gy
 DOMAIN-SUFFIX,apple.com.jm
@@ -550,6 +549,7 @@ DOMAIN-SUFFIX,avg.com
 DOMAIN-SUFFIX,avgle.com
 DOMAIN-SUFFIX,avtoday.io
 DOMAIN-SUFFIX,aweber.com
+DOMAIN-SUFFIX,aws
 DOMAIN-SUFFIX,aws.dev
 DOMAIN-SUFFIX,awscloud.com
 DOMAIN-SUFFIX,axios.com
@@ -608,6 +608,7 @@ DOMAIN-SUFFIX,bangumi.moe
 DOMAIN-SUFFIX,bangumi.tv
 DOMAIN-SUFFIX,baselinestudy.com
 DOMAIN-SUFFIX,baselinestudy.org
+DOMAIN-SUFFIX,battle.net
 DOMAIN-SUFFIX,bazel.build
 DOMAIN-SUFFIX,bbc.co.uk
 DOMAIN-SUFFIX,bbc.com
@@ -897,8 +898,8 @@ DOMAIN-SUFFIX,binance.cc
 DOMAIN-SUFFIX,binance.com
 DOMAIN-SUFFIX,binance.me
 DOMAIN-SUFFIX,bing
-AND,((DOMAIN-SUFFIX,bing.com),(NOT,((DOMAIN-SUFFIX,cn.bing.com))),(NOT,((DOMAIN-SUFFIX,r.bing.com))),(NOT,((DOMAIN-SUFFIX,th.bing.com))),(NOT,((DOMAIN,bj1.api.bing.com))))
-AND,((DOMAIN-SUFFIX,bing.net),(NOT,((DOMAIN-SUFFIX,cn.bing.net))),(NOT,((DOMAIN-SUFFIX,cn.mm.bing.net))))
+DOMAIN-SUFFIX,bing.com
+DOMAIN-SUFFIX,bing.net
 DOMAIN-SUFFIX,bing123.com
 DOMAIN-SUFFIX,bingagencyawards.com
 DOMAIN-SUFFIX,bingapis.com
@@ -919,6 +920,8 @@ DOMAIN-SUFFIX,blackfridaydrebeatsshop.com
 DOMAIN-SUFFIX,blazor.net
 DOMAIN-SUFFIX,bleepingcomputer.com
 DOMAIN-SUFFIX,blink.org
+DOMAIN-SUFFIX,blizzard.com
+DOMAIN-SUFFIX,blizzardgearstore.com
 DOMAIN-SUFFIX,blogblog.com
 DOMAIN-SUFFIX,blogger.com
 DOMAIN-SUFFIX,blogjav.net
@@ -927,6 +930,7 @@ DOMAIN-SUFFIX,bloomberg.com
 DOMAIN-SUFFIX,bloomberg.net
 DOMAIN-SUFFIX,bluehatil.com
 DOMAIN-SUFFIX,bluehatnights.com
+DOMAIN-SUFFIX,blz-contentstack.com
 DOMAIN-SUFFIX,bnbstatic.com
 DOMAIN-SUFFIX,boswp.com
 DOMAIN-SUFFIX,botframework.com
@@ -967,6 +971,7 @@ DOMAIN-SUFFIX,bybeatsdre.com
 DOMAIN-SUFFIX,bybit.com
 DOMAIN-SUFFIX,bycsi.com
 DOMAIN-SUFFIX,bydrebeats.com
+DOMAIN-SUFFIX,byspotify.com
 DOMAIN-SUFFIX,byteoversea.com
 DOMAIN-SUFFIX,c-msedge.net
 DOMAIN-SUFFIX,c-span.org
@@ -1010,8 +1015,9 @@ DOMAIN-SUFFIX,cbsi.com
 DOMAIN-SUFFIX,cbsivideo.com
 DOMAIN-SUFFIX,cbslocal.com
 DOMAIN-SUFFIX,cbsnews.com
-AND,((DOMAIN-SUFFIX,cdn-apple.com),(NOT,((DOMAIN,app-site-association.cdn-apple.com))),(NOT,((DOMAIN,appleid.cdn-apple.com))),(NOT,((DOMAIN,cstat.cdn-apple.com))),(NOT,((DOMAIN,mensura.cdn-apple.com))),(NOT,((DOMAIN,ml.cdn-apple.com))),(NOT,((DOMAIN,publicassets.cdn-apple.com))),(NOT,((DOMAIN,shazam-insights.cdn-apple.com))),(NOT,((DOMAIN,store.storeimages.cdn-apple.com))),(NOT,((DOMAIN,updates-http.cdn-apple.com))),(NOT,((DOMAIN,updates.cdn-apple.com))))
-AND,((DOMAIN-SUFFIX,cdn-apple.com.akadns.net),(NOT,((DOMAIN,updates-http.cdn-apple.com.akadns.net))))
+DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,cdn-apple.com.akadns.net
+DOMAIN-SUFFIX,cdn-telegram.org
 DOMAIN-SUFFIX,cdninstagram.com
 DOMAIN-SUFFIX,cdnjs.com
 DOMAIN-SUFFIX,cdnst.net
@@ -1084,6 +1090,7 @@ DOMAIN-SUFFIX,cheapsalemonster.com
 DOMAIN-SUFFIX,cheapwirelessbeats.com
 DOMAIN-SUFFIX,chess.com
 DOMAIN-SUFFIX,chomp.com
+DOMAIN-SUFFIX,chrome
 DOMAIN-SUFFIX,chrome.com
 DOMAIN-SUFFIX,chromebook.com
 DOMAIN-SUFFIX,chromecast.com
@@ -1124,6 +1131,7 @@ DOMAIN-SUFFIX,cloudflare-terms-of-service-abuse.com
 DOMAIN-SUFFIX,cloudflare.app
 DOMAIN-SUFFIX,cloudflare.com
 DOMAIN-SUFFIX,cloudflare.dev
+DOMAIN-SUFFIX,cloudflare.net
 DOMAIN-SUFFIX,cloudflare.pay
 DOMAIN-SUFFIX,cloudflare.tv
 DOMAIN-SUFFIX,cloudflareaccess.com
@@ -1178,8 +1186,10 @@ DOMAIN-SUFFIX,coindesk.com
 DOMAIN-SUFFIX,coinex.com
 DOMAIN-SUFFIX,coingecko.com
 DOMAIN-SUFFIX,coinmarketcap.com
+DOMAIN-SUFFIX,comments.app
 DOMAIN-SUFFIX,conscrypt.com
 DOMAIN-SUFFIX,conscrypt.org
+DOMAIN-SUFFIX,contest.com
 DOMAIN-SUFFIX,convertio.co
 DOMAIN-SUFFIX,cookiechoices.org
 DOMAIN-SUFFIX,cool18.com
@@ -1261,7 +1271,6 @@ DOMAIN-SUFFIX,debuggex.com
 DOMAIN-SUFFIX,debugproject.com
 DOMAIN-SUFFIX,deepl.com
 DOMAIN-SUFFIX,deepmind.com
-DOMAIN-SUFFIX,deepmind.google
 DOMAIN-SUFFIX,deezer.com
 DOMAIN-SUFFIX,deno.com
 DOMAIN-SUFFIX,dependabot.com
@@ -1283,6 +1292,10 @@ DOMAIN-SUFFIX,device-manager.us
 DOMAIN-SUFFIX,devopsassessment.net
 DOMAIN-SUFFIX,devopsms.com
 DOMAIN-SUFFIX,devsitetest.how
+DOMAIN-SUFFIX,diablo.com
+DOMAIN-SUFFIX,diablo3.com
+DOMAIN-SUFFIX,diablo4.com
+DOMAIN-SUFFIX,diabloimmortal.com
 DOMAIN-SUFFIX,diagrams.net
 DOMAIN-SUFFIX,dialogflow.com
 DOMAIN-SUFFIX,dictate.ms
@@ -1491,6 +1504,7 @@ DOMAIN-SUFFIX,firebase.io
 DOMAIN-SUFFIX,firebaseapp.com
 DOMAIN-SUFFIX,firebaseio.com
 DOMAIN-SUFFIX,firefox.com
+DOMAIN-SUFFIX,firesidegatherings.com
 DOMAIN-SUFFIX,firewire.cl
 DOMAIN-SUFFIX,firewire.eu
 DOMAIN-SUFFIX,fish.audio
@@ -1503,7 +1517,6 @@ DOMAIN-SUFFIX,flightradar24.com
 DOMAIN-SUFFIX,flipboard.com
 DOMAIN-SUFFIX,flipkart.com
 DOMAIN-SUFFIX,flipwithsurface.com
-DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,fluidpreview.com
 DOMAIN-SUFFIX,flutter.dev
 DOMAIN-SUFFIX,flutterapp.com
@@ -1526,6 +1539,7 @@ DOMAIN-SUFFIX,foxdcg.com
 DOMAIN-SUFFIX,foxnews.com
 DOMAIN-SUFFIX,foxplus.com
 DOMAIN-SUFFIX,fr-beatsbydrestore.com
+DOMAIN-SUFFIX,fragment.com
 DOMAIN-SUFFIX,framer.com
 DOMAIN-SUFFIX,francecasquebeatssolde.com
 DOMAIN-SUFFIX,frcasquesbeats.com
@@ -1566,10 +1580,8 @@ DOMAIN-SUFFIX,gearspop.com
 DOMAIN-SUFFIX,gearstactics.com
 DOMAIN-SUFFIX,geekbench.com
 DOMAIN-SUFFIX,gelbooru.com
-DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,generated.photos
-DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,genius.com
 DOMAIN-SUFFIX,geoport.com
 DOMAIN-SUFFIX,gerritcodereview.com
@@ -1625,6 +1637,7 @@ DOMAIN-SUFFIX,glitch.com
 DOMAIN-SUFFIX,globaledu.org
 DOMAIN-SUFFIX,globalping.io
 DOMAIN-SUFFIX,globo.com
+DOMAIN-SUFFIX,gmail
 DOMAIN-SUFFIX,gmail.com
 DOMAIN-SUFFIX,gmodules.com
 DOMAIN-SUFFIX,gnc.com
@@ -1645,9 +1658,11 @@ DOMAIN-SUFFIX,golang.org
 DOMAIN-SUFFIX,gonglchuangl.net
 DOMAIN-SUFFIX,goo.gl
 DOMAIN-SUFFIX,goodreads.com
+DOMAIN-SUFFIX,goog
 DOMAIN-SUFFIX,googel.com
 DOMAIN-SUFFIX,googil.com
 DOMAIN-SUFFIX,googl.com
+DOMAIN-SUFFIX,google
 DOMAIN-SUFFIX,google-access.net
 DOMAIN-SUFFIX,google-syndication.com
 DOMAIN-SUFFIX,google.berlin
@@ -1698,6 +1713,7 @@ DOMAIN-SUFFIX,gqhongkong.com
 DOMAIN-SUFFIX,grafana.com
 DOMAIN-SUFFIX,grammarly.com
 DOMAIN-SUFFIX,grammarly.io
+DOMAIN-SUFFIX,graph.org
 DOMAIN-SUFFIX,graphengine.io
 DOMAIN-SUFFIX,greasyfork.org
 DOMAIN-SUFFIX,greatfire.org
@@ -1763,6 +1779,7 @@ DOMAIN-SUFFIX,hentaipaw.com
 DOMAIN-SUFFIX,hentaiplay.net
 DOMAIN-SUFFIX,hentaiporns.net
 DOMAIN-SUFFIX,hentaistream.com
+DOMAIN-SUFFIX,heroesofthestorm.com
 DOMAIN-SUFFIX,heroku.com
 DOMAIN-SUFFIX,herokuapp.com
 DOMAIN-SUFFIX,hetzner.com
@@ -2075,7 +2092,7 @@ DOMAIN-SUFFIX,itools.info
 DOMAIN-SUFFIX,itun.es
 DOMAIN-SUFFIX,itunbes.com
 DOMAIN-SUFFIX,ituneas.com
-AND,((DOMAIN-SUFFIX,itunes-apple.com.akadns.net),(NOT,((DOMAIN,amp-api-edge-lb-cn.itunes-apple.com.akadns.net))),(NOT,((DOMAIN,amp-api-edge-lb.itunes-apple.com.akadns.net))),(NOT,((DOMAIN,bag-cdn.itunes-apple.com.akadns.net))),(NOT,((DOMAIN,inappcheck-cn.itunes-apple.com.akadns.net))),(NOT,((DOMAIN,inappcheck-lb.itunes-apple.com.akadns.net))),(NOT,((DOMAIN,is-ssl.mzstatic.com-cn-lb.itunes-apple.com.akadns.net))),(NOT,((DOMAIN,itunes-apple.com.akadns.net))))
+DOMAIN-SUFFIX,itunes-apple.com.akadns.net
 DOMAIN-SUFFIX,itunes-radio.net
 DOMAIN-SUFFIX,itunes.ca
 DOMAIN-SUFFIX,itunes.co
@@ -2142,7 +2159,6 @@ DOMAIN-SUFFIX,jsdelivr.net
 DOMAIN-SUFFIX,jsfiddle.net
 DOMAIN-SUFFIX,jsr.io
 DOMAIN-SUFFIX,jtvnw.net
-DOMAIN-SUFFIX,jules.google
 DOMAIN-SUFFIX,jumpdesktop.com
 DOMAIN-SUFFIX,justdns.info
 DOMAIN-SUFFIX,jwt.ms
@@ -2186,7 +2202,6 @@ DOMAIN-SUFFIX,kucoin.com
 DOMAIN-SUFFIX,kumo.com
 DOMAIN-SUFFIX,kwai.com
 DOMAIN-SUFFIX,l-msedge.net
-DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,laby.net
 DOMAIN-SUFFIX,lanternal.com
 DOMAIN-SUFFIX,latampartneruniversity.com
@@ -2197,6 +2212,7 @@ DOMAIN-SUFFIX,ledger.com
 DOMAIN-SUFFIX,leetcode.com
 DOMAIN-SUFFIX,letsencrypt.org
 DOMAIN-SUFFIX,libgen.fun
+DOMAIN-SUFFIX,lifeatspotify.com
 DOMAIN-SUFFIX,lihkg.com
 DOMAIN-SUFFIX,like.com
 DOMAIN-SUFFIX,line-apps-beta.com
@@ -2220,7 +2236,7 @@ DOMAIN-SUFFIX,linux.do
 DOMAIN-SUFFIX,list-manage.com
 DOMAIN-SUFFIX,liteapks.com
 DOMAIN-SUFFIX,live-video.net
-AND,((DOMAIN-SUFFIX,live.com),(NOT,((DOMAIN-SUFFIX,ditu.live.com))))
+DOMAIN-SUFFIX,live.com
 DOMAIN-SUFFIX,live.com.au
 DOMAIN-SUFFIX,live.eu
 DOMAIN-SUFFIX,live.net
@@ -2234,7 +2250,7 @@ DOMAIN-SUFFIX,logto.io
 DOMAIN-SUFFIX,lojaiphone.com.br
 DOMAIN-SUFFIX,lovebeatsdr.com
 DOMAIN-SUFFIX,lovemarca.com
-AND,((DOMAIN-SUFFIX,ls-apple.com.akadns.net),(NOT,((DOMAIN,gspe19-2-cn-ssl.ls-apple.com.akadns.net))),(NOT,((DOMAIN,gspe19-cn.ls-apple.com.akadns.net))))
+DOMAIN-SUFFIX,ls-apple.com.akadns.net
 DOMAIN-SUFFIX,lumendatabase.org
 DOMAIN-SUFFIX,lynxjs.org
 DOMAIN-SUFFIX,m.me
@@ -2348,7 +2364,7 @@ DOMAIN-SUFFIX,microsoft.ca
 DOMAIN-SUFFIX,microsoft.cat
 DOMAIN-SUFFIX,microsoft.ch
 DOMAIN-SUFFIX,microsoft.cl
-AND,((DOMAIN-SUFFIX,microsoft.com),(NOT,((DOMAIN-SUFFIX,dcg.microsoft.com))),(NOT,((DOMAIN-SUFFIX,dl.delivery.mp.microsoft.com))),(NOT,((DOMAIN,azuremigrate.download.prss.microsoft.com))),(NOT,((DOMAIN,azuremigratetest.download.prss.microsoft.com))),(NOT,((DOMAIN,azurestackhub.download.prss.microsoft.com))),(NOT,((DOMAIN,azurestackhubuat.download.prss.microsoft.com))),(NOT,((DOMAIN,cbdstest.download.prss.microsoft.com))),(NOT,((DOMAIN,collaborate.download.prss.microsoft.com))),(NOT,((DOMAIN,collaborateppe.download.prss.microsoft.com))),(NOT,((DOMAIN,developer.microsoft.com))),(NOT,((DOMAIN,download.microsoft.com))),(NOT,((DOMAIN,download.visualstudio.microsoft.com))),(NOT,((DOMAIN,dreamspark.download.prss.microsoft.com))),(NOT,((DOMAIN,dreamsparkuat.download.prss.microsoft.com))),(NOT,((DOMAIN,itacademy.download.prss.microsoft.com))),(NOT,((DOMAIN,itacademyuat.download.prss.microsoft.com))),(NOT,((DOMAIN,lex.download.prss.microsoft.com))),(NOT,((DOMAIN,lexuat.download.prss.microsoft.com))),(NOT,((DOMAIN,mbs.download.prss.microsoft.com))),(NOT,((DOMAIN,mpnbenefits.download.prss.microsoft.com))),(NOT,((DOMAIN,mpnbenefitsrtl.download.prss.microsoft.com))),(NOT,((DOMAIN,mpnbenefitsrtluat.download.prss.microsoft.com))),(NOT,((DOMAIN,msdn.download.prss.microsoft.com))),(NOT,((DOMAIN,msdprod-ad.download.prss.microsoft.com))),(NOT,((DOMAIN,msproduct.download.prss.microsoft.com))),(NOT,((DOMAIN,myvs.download.prss.microsoft.com))),(NOT,((DOMAIN,oemsoc.download.prss.microsoft.com))),(NOT,((DOMAIN,oemsocuat.download.prss.microsoft.com))),(NOT,((DOMAIN,officecdn.microsoft.com))),(NOT,((DOMAIN,officemkt.download.prss.microsoft.com))),(NOT,((DOMAIN,officemktuat.download.prss.microsoft.com))),(NOT,((DOMAIN,osrelease.download.prss.microsoft.com))),(NOT,((DOMAIN,rsm.download.prss.microsoft.com))),(NOT,((DOMAIN,sdx.microsoft.com))),(NOT,((DOMAIN,software.download.prss.microsoft.com))),(NOT,((DOMAIN,storecorefulfillment.download.prss.microsoft.com))),(NOT,((DOMAIN,storeedge.microsoft.com))),(NOT,((DOMAIN,storeedgefd.dsx.mp.microsoft.com))),(NOT,((DOMAIN,surface.download.prss.microsoft.com))),(NOT,((DOMAIN,surface.downloads.prss.microsoft.com))),(NOT,((DOMAIN,vlportal.download.prss.microsoft.com))),(NOT,((DOMAIN,volic.download.prss.microsoft.com))),(NOT,((DOMAIN,vscode.download.prss.microsoft.com))),(NOT,((DOMAIN,vz.download.prss.microsoft.com))),(NOT,((DOMAIN,windbg.download.prss.microsoft.com))))
+DOMAIN-SUFFIX,microsoft.com
 DOMAIN-SUFFIX,microsoft.cz
 DOMAIN-SUFFIX,microsoft.de
 DOMAIN-SUFFIX,microsoft.dk
@@ -2595,7 +2611,7 @@ DOMAIN-SUFFIX,myoctocat.com
 DOMAIN-SUFFIX,mypikpak.com
 DOMAIN-SUFFIX,myspace.com
 DOMAIN-SUFFIX,mytvsuper.com
-AND,((DOMAIN-SUFFIX,mzstatic.com),(NOT,((DOMAIN,a1.mzstatic.com))),(NOT,((DOMAIN,a2.mzstatic.com))),(NOT,((DOMAIN,a3.mzstatic.com))),(NOT,((DOMAIN,a4.mzstatic.com))),(NOT,((DOMAIN,a5.mzstatic.com))),(NOT,((DOMAIN,apps.mzstatic.com))),(NOT,((DOMAIN,is1-ssl.mzstatic.com))),(NOT,((DOMAIN,is1.mzstatic.com))),(NOT,((DOMAIN,is2-ssl.mzstatic.com))),(NOT,((DOMAIN,is2.mzstatic.com))),(NOT,((DOMAIN,is3-ssl.mzstatic.com))),(NOT,((DOMAIN,is3.mzstatic.com))),(NOT,((DOMAIN,is4-ssl.mzstatic.com))),(NOT,((DOMAIN,is4.mzstatic.com))),(NOT,((DOMAIN,is5-ssl.mzstatic.com))),(NOT,((DOMAIN,is5.mzstatic.com))),(NOT,((DOMAIN,s.mzstatic.com))),(NOT,((DOMAIN,s1.mzstatic.com))),(NOT,((DOMAIN,s2.mzstatic.com))),(NOT,((DOMAIN,s3.mzstatic.com))),(NOT,((DOMAIN,s4.mzstatic.com))),(NOT,((DOMAIN,s5.mzstatic.com))))
+DOMAIN-SUFFIX,mzstatic.com
 DOMAIN-SUFFIX,naixi.net
 DOMAIN-SUFFIX,namemybeats.com
 DOMAIN-SUFFIX,naver.com
@@ -2664,8 +2680,6 @@ DOMAIN-SUFFIX,noip.com
 DOMAIN-SUFFIX,nomulus.foo
 DOMAIN-SUFFIX,nordvpn.com
 DOMAIN-SUFFIX,note.com
-DOMAIN-SUFFIX,notebook.google
-DOMAIN-SUFFIX,notebooklm.google
 DOMAIN-SUFFIX,notepad-plus-plus.org
 DOMAIN-SUFFIX,notion.com
 DOMAIN-SUFFIX,notion.site
@@ -2708,7 +2722,7 @@ DOMAIN-SUFFIX,oculuscdn.com
 DOMAIN-SUFFIX,odysee.com
 DOMAIN-SUFFIX,office
 DOMAIN-SUFFIX,office.com
-AND,((DOMAIN-SUFFIX,office.net),(NOT,((DOMAIN,b.c2r.ts.cdn.office.net))),(NOT,((DOMAIN,f.c2r.ts.cdn.office.net))),(NOT,((DOMAIN,shell.cdn.office.net))),(NOT,((DOMAIN,statics.teams.cdn.office.net))))
+DOMAIN-SUFFIX,office.net
 DOMAIN-SUFFIX,office365.com
 DOMAIN-SUFFIX,office365love.com
 DOMAIN-SUFFIX,office365tw.com
@@ -2746,9 +2760,7 @@ DOMAIN-SUFFIX,onlineapplestore.com
 DOMAIN-SUFFIX,onlinemonsterbeatsonsale.com
 DOMAIN-SUFFIX,onlyiphone5case.com
 DOMAIN-SUFFIX,onsalekey.com
-DOMAIN-SUFFIX,opal.google
 DOMAIN-SUFFIX,openai.com
-DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,openai.org
 DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,openart.ai
@@ -2771,7 +2783,7 @@ DOMAIN-SUFFIX,opticsforthecloud.net
 DOMAIN-SUFFIX,oracle.com
 DOMAIN-SUFFIX,orbitera.com
 DOMAIN-SUFFIX,orbstack.dev
-AND,((DOMAIN-SUFFIX,origin-apple.com.akadns.net),(NOT,((DOMAIN,cl1-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,cl2-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,cl3-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,cl4-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,cl5-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,dd-cdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,iphone-ld.origin-apple.com.akadns.net))),(NOT,((DOMAIN,oscdn.origin-apple.com.akadns.net))),(NOT,((DOMAIN,valid.origin-apple.com.akadns.net))))
+DOMAIN-SUFFIX,origin-apple.com.akadns.net
 DOMAIN-SUFFIX,orionbrowser.com
 DOMAIN-SUFFIX,orithegame.com
 DOMAIN-SUFFIX,osmand.net
@@ -2830,10 +2842,12 @@ DOMAIN-SUFFIX,pixeldrain.com
 DOMAIN-SUFFIX,pixelscan.net
 DOMAIN-SUFFIX,pixiv.net
 DOMAIN-SUFFIX,pixiv.org
-DOMAIN-SUFFIX,pki.goog
 DOMAIN-SUFFIX,playboy.com
 DOMAIN-SUFFIX,playfab.com
 DOMAIN-SUFFIX,playfabapi.com
+DOMAIN-SUFFIX,playhearthstone.com
+DOMAIN-SUFFIX,playoverwatch.com
+DOMAIN-SUFFIX,playwarcraft3.com
 DOMAIN-SUFFIX,plurk.com
 DOMAIN-SUFFIX,pluto.tv
 DOMAIN-SUFFIX,podbean.com
@@ -2897,6 +2911,7 @@ DOMAIN-SUFFIX,proton.me
 DOMAIN-SUFFIX,protonweb.com
 DOMAIN-SUFFIX,prowritingaid.com
 DOMAIN-SUFFIX,proxmox.com
+DOMAIN-SUFFIX,pscdn.co
 DOMAIN-SUFFIX,pscp.tv
 DOMAIN-SUFFIX,psg.cdn.hgc.com.hk
 DOMAIN-SUFFIX,ptt.cc
@@ -2904,7 +2919,7 @@ DOMAIN-SUFFIX,pttweb.cc
 DOMAIN-SUFFIX,pub.dev
 DOMAIN-SUFFIX,publishproxy.com
 DOMAIN-SUFFIX,pullstring.net
-AND,((DOMAIN-SUFFIX,push-apple.com.akadns.net),(NOT,((DOMAIN,init-p01md-lb.push-apple.com.akadns.net))),(NOT,((DOMAIN,init-p01st-lb.push-apple.com.akadns.net))),(NOT,((DOMAIN,init-s01st-lb.push-apple.com.akadns.net))))
+DOMAIN-SUFFIX,push-apple.com.akadns.net
 DOMAIN-SUFFIX,pusher.com
 DOMAIN-SUFFIX,pwabuilder.com
 DOMAIN-SUFFIX,pximg.net
@@ -2921,6 +2936,7 @@ DOMAIN-SUFFIX,quicktime.net
 DOMAIN-SUFFIX,quicktime.tv
 DOMAIN-SUFFIX,quiksee.com
 DOMAIN-SUFFIX,quillbot.com
+DOMAIN-SUFFIX,quiz.directory
 DOMAIN-SUFFIX,quora.com
 DOMAIN-SUFFIX,quoracdn.net
 DOMAIN-SUFFIX,quotemedia.com
@@ -2946,7 +2962,6 @@ DOMAIN-SUFFIX,redhat.org
 DOMAIN-SUFFIX,redtube.com
 DOMAIN-SUFFIX,redtubepremium.com
 DOMAIN-SUFFIX,regex101.com
-DOMAIN-SUFFIX,registry.google
 DOMAIN-SUFFIX,reimu.net
 DOMAIN-SUFFIX,render.com
 DOMAIN-SUFFIX,renovacionoffice.com
@@ -2988,6 +3003,7 @@ DOMAIN-SUFFIX,saucenao.com
 DOMAIN-SUFFIX,savethedate.foo
 DOMAIN-SUFFIX,saynow.com
 DOMAIN-SUFFIX,sc-cdn.net
+DOMAIN-SUFFIX,scdn.co
 DOMAIN-SUFFIX,schema.org
 DOMAIN-SUFFIX,schemer.com
 DOMAIN-SUFFIX,scp-wiki.com
@@ -3042,6 +3058,7 @@ DOMAIN-SUFFIX,singaporeair.com
 DOMAIN-SUFFIX,siri.com
 DOMAIN-SUFFIX,sketch.cloud
 DOMAIN-SUFFIX,sketch.com
+DOMAIN-SUFFIX,skk.moe
 DOMAIN-SUFFIX,skyking.com.tw
 DOMAIN-SUFFIX,skype
 DOMAIN-SUFFIX,skype-edf.akadns.net
@@ -3086,6 +3103,21 @@ DOMAIN-SUFFIX,spektral.cc
 DOMAIN-SUFFIX,split.io
 DOMAIN-SUFFIX,spo-msedge.net
 DOMAIN-SUFFIX,spot.im
+DOMAIN-SUFFIX,spoti.fi
+DOMAIN-SUFFIX,spotify-com.akamaized.net
+DOMAIN-SUFFIX,spotify-everywhere.com
+DOMAIN-SUFFIX,spotify.com
+DOMAIN-SUFFIX,spotify.com.edgesuite.net
+DOMAIN-SUFFIX,spotify.design
+DOMAIN-SUFFIX,spotify.link
+DOMAIN-SUFFIX,spotifycdn.com
+DOMAIN-SUFFIX,spotifycdn.net
+DOMAIN-SUFFIX,spotifycharts.com
+DOMAIN-SUFFIX,spotifycodes.com
+DOMAIN-SUFFIX,spotifyforbrands.com
+DOMAIN-SUFFIX,spotifyforvendors.com
+DOMAIN-SUFFIX,spotifyjobs.com
+DOMAIN-SUFFIX,spotifynewsroom.jp
 DOMAIN-SUFFIX,spotilocal.com
 DOMAIN-SUFFIX,sprinklesapp.com
 DOMAIN-SUFFIX,sqlserveronlinux.com
@@ -3094,6 +3126,8 @@ DOMAIN-SUFFIX,stackexchange.com
 DOMAIN-SUFFIX,stackoverflow.com
 DOMAIN-SUFFIX,stadia.dev
 DOMAIN-SUFFIX,staffhub.ms
+DOMAIN-SUFFIX,starcraft.com
+DOMAIN-SUFFIX,starcraft2.com
 DOMAIN-SUFFIX,start.com
 DOMAIN-SUFFIX,startpage.com
 DOMAIN-SUFFIX,statuspage.io
@@ -3135,14 +3169,24 @@ DOMAIN-SUFFIX,sysinternals.com
 DOMAIN-SUFFIX,szcheapmonsterheadphones.com
 DOMAIN-SUFFIX,t-msedge.net
 DOMAIN-SUFFIX,t.co
+DOMAIN-SUFFIX,t.me
 DOMAIN-SUFFIX,t66y.com
 DOMAIN-SUFFIX,tailfin.cc
 DOMAIN-SUFFIX,tailwindcss.com
 DOMAIN-SUFFIX,tailwindtraders.com
 DOMAIN-SUFFIX,talkcc.com
+DOMAIN-SUFFIX,tdesktop.com
 DOMAIN-SUFFIX,techhub.ms
 DOMAIN-SUFFIX,techpowerup.com
 DOMAIN-SUFFIX,techspot.com
+DOMAIN-SUFFIX,telega.one
+DOMAIN-SUFFIX,telegra.ph
+DOMAIN-SUFFIX,telegram-cdn.org
+DOMAIN-SUFFIX,telegram.dog
+DOMAIN-SUFFIX,telegram.me
+DOMAIN-SUFFIX,telegram.org
+DOMAIN-SUFFIX,telegram.space
+DOMAIN-SUFFIX,telesco.pe
 DOMAIN-SUFFIX,tellmewhygame.com
 DOMAIN-SUFFIX,tenor.com
 DOMAIN-SUFFIX,tensorflow.org
@@ -3155,6 +3199,7 @@ DOMAIN-SUFFIX,texture.com
 DOMAIN-SUFFIX,tfbnw.net
 DOMAIN-SUFFIX,tfhub.dev
 DOMAIN-SUFFIX,tfsallin.net
+DOMAIN-SUFFIX,tg.dev
 DOMAIN-SUFFIX,tgstat.com
 DOMAIN-SUFFIX,thaiheadlines.com
 DOMAIN-SUFFIX,the-monster-beats.com
@@ -3211,11 +3256,14 @@ DOMAIN-SUFFIX,tokens.ci
 DOMAIN-SUFFIX,tokto-motion.net
 DOMAIN-SUFFIX,tokyomotion.net
 DOMAIN-SUFFIX,tokyonline.com
+DOMAIN-SUFFIX,ton.org
+DOMAIN-SUFFIX,toncenter.com
 DOMAIN-SUFFIX,toolforge.org
 DOMAIN-SUFFIX,topbeatsbydrdreoutlet.com
 DOMAIN-SUFFIX,topbeatsdealer.com
 DOMAIN-SUFFIX,topbeatsforsale.com
 DOMAIN-SUFFIX,toroporno.com
+DOMAIN-SUFFIX,tospotify.com
 DOMAIN-SUFFIX,touchid.tv
 DOMAIN-SUFFIX,touchid.wang
 DOMAIN-SUFFIX,tracking-location.com
@@ -3252,6 +3300,7 @@ DOMAIN-SUFFIX,twitchsvc.net
 DOMAIN-SUFFIX,twitpic.com
 DOMAIN-SUFFIX,twitter.com
 DOMAIN-SUFFIX,twittpr.com
+DOMAIN-SUFFIX,tx.me
 DOMAIN-SUFFIX,txcloud.net
 DOMAIN-SUFFIX,txvia.com
 DOMAIN-SUFFIX,typora.io
@@ -3276,6 +3325,7 @@ DOMAIN-SUFFIX,uptodown.com
 DOMAIN-SUFFIX,urlscan.io
 DOMAIN-SUFFIX,usa-beatsbydreheadphonesonsale.net
 DOMAIN-SUFFIX,useplannr.com
+DOMAIN-SUFFIX,usercontent.dev
 DOMAIN-SUFFIX,userpxt.io
 DOMAIN-SUFFIX,usertesting.com
 DOMAIN-SUFFIX,usvimosquito.com
@@ -3404,6 +3454,7 @@ DOMAIN-SUFFIX,wikiversity.org
 DOMAIN-SUFFIX,wikivoyage.org
 DOMAIN-SUFFIX,wikiwand.com
 DOMAIN-SUFFIX,wiktionary.org
+DOMAIN-SUFFIX,windows
 DOMAIN-SUFFIX,windows-int.net
 DOMAIN-SUFFIX,windows.com
 DOMAIN-SUFFIX,windows.net
@@ -3414,8 +3465,8 @@ DOMAIN-SUFFIX,windowscommunity.net
 DOMAIN-SUFFIX,windowsmarketplace.com
 DOMAIN-SUFFIX,windowsphone-int.com
 DOMAIN-SUFFIX,windowsphone.com
-AND,((DOMAIN-SUFFIX,windowssearch.com),(NOT,((DOMAIN,cn.windowssearch.com))))
-AND,((DOMAIN-SUFFIX,windowsupdate.com),(NOT,((DOMAIN-SUFFIX,download.windowsupdate.com))),(NOT,((DOMAIN,ctldl.windowsupdate.com))))
+DOMAIN-SUFFIX,windowssearch.com
+DOMAIN-SUFFIX,windowsupdate.com
 DOMAIN-SUFFIX,windy.com
 DOMAIN-SUFFIX,winhec.com
 DOMAIN-SUFFIX,winhec.net
@@ -3439,6 +3490,7 @@ DOMAIN-SUFFIX,wordpress.org
 DOMAIN-SUFFIX,wordtune.com
 DOMAIN-SUFFIX,workday.com
 DOMAIN-SUFFIX,workers.dev
+DOMAIN-SUFFIX,worldofwarcraft.com
 DOMAIN-SUFFIX,wp.com
 DOMAIN-SUFFIX,wpewebkit.org
 DOMAIN-SUFFIX,wsj.com
@@ -3524,6 +3576,7 @@ DOMAIN-SUFFIX,youjizz.com
 DOMAIN-SUFFIX,youporn.com
 DOMAIN-SUFFIX,yourmonsterbeats.com
 DOMAIN-SUFFIX,youtu.be
+DOMAIN-SUFFIX,youtube
 DOMAIN-SUFFIX,youtube-nocookie.com
 DOMAIN-SUFFIX,youtube.cat
 DOMAIN-SUFFIX,youtube.com
@@ -3553,14 +3606,20 @@ DOMAIN,apm-misaka.biliapi.net
 DOMAIN,appleworldwidedeveloper.hb-api.omtrdc.net
 DOMAIN,appleworldwidedeveloper.sc.omtrdc.net
 DOMAIN,athome.fandango.com
+DOMAIN,audio-ak-spotify-com.akamaized.net
+DOMAIN,audio4-ak-spotify-com.akamaized.net
 DOMAIN,aurora-customization-usw2.lithium.com
 DOMAIN,bbc.mp-pxcdn.com
 DOMAIN,beatselectronicsllc.tt.omtrdc.net
+DOMAIN,blizzard.nefficient.co.kr
+DOMAIN,blznav.akamaized.net
+DOMAIN,bnetshopus.akamaized.net
 DOMAIN,cache.video.iqiyi.com
 DOMAIN,cbsi.live.ott.irdeto.com
 DOMAIN,cbsplaylistserver.aws.syncbak.com
 DOMAIN,cbsservice.aws.syncbak.com
 DOMAIN,ccmdl.adobe.com
+DOMAIN,cdn-spotify-experiments.conductrics.com
 DOMAIN,cdn.registerdisney.go.com
 DOMAIN,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv
 DOMAIN,cloud.zed.dev
@@ -3573,6 +3632,8 @@ DOMAIN,github-api.arkoselabs.com
 DOMAIN,hamifans.emome.net
 DOMAIN,hbolb.onwardsmg.com
 DOMAIN,hbounify-prod.evergent.com
+DOMAIN,heads-ak-spotify-com.akamaized.net
+DOMAIN,heads4-ak-spotify-com.akamaized.net
 DOMAIN,help.ubnt.com
 DOMAIN,http-intake.logs.us5.datadoghq.com
 DOMAIN,img-prod-cms-rt-microsoft-com.akamaized.net

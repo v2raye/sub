@@ -1,39 +1,14 @@
 # AI - Surge Rule Set
-# Reorganized: 2026-12-07
-# OpenAI / Claude / Grok; includes 603 ChatGPT Voice IPv4 prefixes.
-# Voice source: https://openai.com/chatgpt-voice.json (2026-12-05 snapshot)
+# Updated: 2026-12-07
 
-DOMAIN-SUFFIX,auth.openai.com
 DOMAIN-SUFFIX,chatgpt.com
-DOMAIN-SUFFIX,ct.sendgrid.net
-DOMAIN-SUFFIX,intercom.io
-DOMAIN-SUFFIX,intercomcdn.com
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,oaistatsig.com
-DOMAIN,android.chat.openai.com
-DOMAIN,auth0.openai.com
-DOMAIN,cdn.openaimerge.com
-DOMAIN,cdn.platform.openai.com
-DOMAIN,cdn.workos.com
-DOMAIN,challenges.cloudflare.com
-DOMAIN,chat.openai.com
-DOMAIN,desktop.chat.openai.com
-DOMAIN,forwarder.workos.com
-DOMAIN,frontend-apps-multi-region.workos.com
-DOMAIN,humb.apple.com
-DOMAIN,images.workoscdn.com
-DOMAIN,ios.chat.openai.com
-DOMAIN,js.intercomcdn.com
-DOMAIN,js.stripe.com
-DOMAIN,o207216.ingest.sentry.io
-DOMAIN,o33249.ingest.sentry.io
-DOMAIN,rum.browser-intake-datadoghq.com
-DOMAIN,setup.auth.openai.com
-DOMAIN,setup.workos.com
-DOMAIN,tcr9i.chat.openai.com
-DOMAIN,workos.imgix.net
+# BEGIN CHATGPT VOICE
+# Source: https://openai.com/chatgpt-voice.json
+# Snapshot: 2026-12-05T21:31:16.426066+00:00
 IP-CIDR,102.37.57.54/32,no-resolve
 IP-CIDR,104.211.223.134/32,no-resolve
 IP-CIDR,104.211.77.132/32,no-resolve
@@ -637,12 +612,10 @@ IP-CIDR,9.205.91.41/32,no-resolve
 IP-CIDR,9.205.94.183/32,no-resolve
 IP-CIDR,9.205.94.184/32,no-resolve
 IP-CIDR,9.205.94.185/32,no-resolve
+# END CHATGPT VOICE
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
-DOMAIN,cdn.usefathom.com
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,grok.com
-DOMAIN-SUFFIX,featureassets.org
-DOMAIN,xai.chronosphere.io
 DOMAIN-SUFFIX,claudeusercontent.com

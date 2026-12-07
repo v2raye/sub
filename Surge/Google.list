@@ -1,6 +1,5 @@
 # Google - Surge Rule Set
-# Reorganized: 2026-12-07
-# Google / YouTube / Gemini / Google AI
+# Updated: 2026-12-07
 
 DOMAIN-SUFFIX,google.com
 DOMAIN-SUFFIX,google.ad
@@ -93,21 +92,9 @@ DOMAIN-SUFFIX,withyoutube.com
 DOMAIN-SUFFIX,googlesource.com
 DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,waze.com
-DOMAIN-SUFFIX,gemini.google.com
 DOMAIN,ai.google.dev
-DOMAIN,aistudio.google.com
-DOMAIN,generativelanguage.googleapis.com
-DOMAIN,geller-pa.googleapis.com
-DOMAIN,proactivebackend-pa.googleapis.com
-DOMAIN,jnn-pa.googleapis.com
-DOMAIN,optimizationguide-pa.googleapis.com
-DOMAIN,robinfrontend-pa.googleapis.com
-DOMAIN,daily-cloudcode-pa.googleapis.com
-DOMAIN,cloudcode-pa.googleapis.com
-DOMAIN,makersuite.google.com
-DOMAIN,alkalicore-pa.clients6.google.com
-DOMAIN,alkalimakersuite-pa.clients6.google.com
-DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
-DOMAIN,ogads-pa.clients6.google.com
-DOMAIN,waa-pa.clients6.google.com
-DOMAIN,bard.google.com
+DOMAIN-SUFFIX,gmail.com
+DOMAIN-SUFFIX,g.co
+DOMAIN-SUFFIX,goo.gl
+DOMAIN-SUFFIX,yt.be
+DOMAIN-SUFFIX,selfie.app.google

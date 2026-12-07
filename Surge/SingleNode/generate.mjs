@@ -110,7 +110,7 @@ function expand(name, ancestry = []) {
 
 const sources = {
   China: ['cn'],
-  Global: ['anthropic', 'cloudflare', 'github', 'google', 'netflix', 'openai', 'wikimedia'],
+  Global: ['anthropic', 'cloudflare', 'github', 'google', 'netflix', 'openai', 'wikimedia', 'telegram', 'spotify', 'blizzard'],
 };
 
 function collect(names, exclusion, include = () => true) {
@@ -183,7 +183,7 @@ function readSukka(file, minimum) {
       throw new Error('Unexpected Sukka rule in ' + file + ': ' + line);
     }
     // This attribution marker is included in both upstream sets and has no routing purpose.
-    if (host === '7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe') continue;
+    if (host === '7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe') continue;
     rules.push(type === 'DOMAIN-SUFFIX' ? '.' + host : host);
   }
   if (count !== Number(declared[1]) || rules.length < minimum) {
@@ -218,6 +218,9 @@ const vendorChina = compact(collect(vendors, '@!cn', isVendorChina).domains);
 const vendorProxy = new Set(collect(vendors, '@cn', entry => !isVendorChina(entry)).domains);
 const chinaFallback = '.cn';
 const china = compact([...chinaInput.domains, ...sukkaChina.rules, ...vendorChina, chinaFallback]);
+// The international Blizzard domain is proxy-routed; China-specific domains remain domestic.
+china.delete('.blizzard.com');
+china.delete('.battle.net');
 // Official Ultra Mobile website and legacy PayGo account and activation hosts.
 const ultraMobile = ['.ultramobile.com', 'my.ultra.me', 'paygo.ultra.me'];
 // T-Mobile's documented ePDG host and Wi-Fi Calling 2.0 IPv4 firewall scope.
@@ -231,15 +234,10 @@ const global = new Set([
   ...sukkaAi.rules, ...sukkaGitlab.rules, ...vendorProxy,
 ]);
 
-// Use v2fly service aliases plus Spotify-only domains present in Sukka's stream list.
-const excludedServices = new Set([
-  ...collect(['telegram', 'spotify']).domains, '.spotifynewsroom.jp', '.spotify-com.akamaized.net',
-]);
-const excludedGlobalServices = [...global].filter(value => covering(excludedServices, value)).sort();
-for (const value of excludedGlobalServices) global.delete(value);
-const vendorBrandTlds = new Set(['.apple', '.azure', '.bing', '.microsoft', '.office', '.skype', '.xbox']);
+const excludedGlobalServices = [];
+const vendorBrandTlds = new Set(['.apple', '.azure', '.bing', '.microsoft', '.office', '.skype', '.xbox', '.windows', '.google', '.goog', '.youtube', '.gmail', '.aws', '.android', '.chrome']);
 const removedGlobalTlds = [...global].filter(value =>
-  /^\.[^.]+$/.test(value) && !(vendorBrandTlds.has(value) && vendorProxy.has(value))).sort();
+  /^\.[^.]+$/.test(value) && !vendorBrandTlds.has(value)).sort();
 for (const value of removedGlobalTlds) global.delete(value);
 
 // Keep regional pruning limited to service families with a shared primary domain.
@@ -252,51 +250,26 @@ const removedRegionalAliases = [...global].filter(value => {
 }).sort();
 for (const value of removedRegionalAliases) global.delete(value);
 const removedGlobal = new Map();
-const guardedVendorRules = new Set();
-for (const value of china) {
-  // Preserve the domestic match when a Global rule would fully shadow it.
-  let conflicting;
-  while ((conflicting = covering(global, value))) {
-    if (vendorProxy.has(conflicting) && !covering(vendorChina, conflicting)) {
-      guardedVendorRules.add(conflicting);
-    } else {
-      removedGlobal.set(conflicting, value);
-    }
-    global.delete(conflicting);
-  }
-}
-for (const value of guardedVendorRules) global.add(value);
+// Explicit domestic exceptions precede Global. Keep the global parent suffix
+// intact so one Chinese CDN hostname cannot remove the entire overseas service.
+const directExceptions = compact([...china].filter(value => covering(global, value)));
 for (const value of global) {
-  const domestic = covering(vendorChina, value);
+  const domestic = covering(directExceptions, value);
   if (domestic) {
     removedGlobal.set(value, domestic);
     global.delete(value);
   }
 }
 const finalGlobal = compact(global);
-const vendorExceptions = new Map();
-for (const value of finalGlobal) {
-  const rule = new Set([value]);
-  const exceptions = [...vendorChina].filter(host => covering(rule, host)).sort();
-  if (exceptions.length) vendorExceptions.set(value, exceptions);
-}
-
 function domainRule(value) {
   return value.startsWith('.') ? 'DOMAIN-SUFFIX,' + value.slice(1) : 'DOMAIN,' + value;
-}
-
-function proxyRule(value) {
-  const exceptions = vendorExceptions.get(value);
-  if (!exceptions) return domainRule(value);
-  const unmatched = exceptions.map(host => '(NOT,((' + domainRule(host) + ')))');
-  return 'AND,((' + domainRule(value) + '),' + unmatched.join(',') + ')';
 }
 const proxyExceptions = [...finalGlobal].sort().flatMap(value => {
   const match = covering(china, value);
   return match ? [{ global: value, china: match }] : [];
 });
 
-const rules = { China: china, Global: finalGlobal };
+const rules = { China: china, Global: finalGlobal, DirectExceptions: directExceptions };
 const outputs = new Map();
 const summary = {
   revision,
@@ -304,7 +277,7 @@ const summary = {
     domestic: sukkaChina.stats, global: sukkaGlobal.stats, stream: sukkaStream.stats,
     ai: sukkaAi.stats, gitlab: sukkaGitlab.stats,
   },
-  vendors: { sources: vendors, china: vendorChina.size, proxy: vendorProxy.size, directExceptions: Object.fromEntries(vendorExceptions) },
+  vendors: { sources: vendors, china: vendorChina.size, proxy: vendorProxy.size, directExceptions: [...directExceptions].sort() },
   ultraMobile,
   ultraWifiCalling,
   excludedGlobalServices,
@@ -317,16 +290,18 @@ const summary = {
 for (const [name, values] of Object.entries(rules)) {
   const path = join(root, 'Rules', name + '.list');
   const input = name === 'China' ? chinaInput : globalInput;
-  const lastCount = read(path).split('\n').filter(line => line && !line.startsWith('#')).length;
+  const lastCount = name === 'DirectExceptions' ? 0 : read(path).split('\n').filter(line => line && !line.startsWith('#')).length;
   const sorted = [...values].sort();
   const lines = name === 'Global'
-    ? [...sorted.map(proxyRule), ...ultraWifiCalling]
-    : [...sorted.filter(value => value !== chinaFallback).map(domainRule), domainRule(chinaFallback)];
-  if (lines.length < Math.max(name === 'China' ? 1000 : 100, Math.ceil(lastCount * 0.8))) {
+    ? [...sorted.map(domainRule), ...ultraWifiCalling]
+    : name === 'China'
+      ? [...sorted.filter(value => value !== chinaFallback).map(domainRule), domainRule(chinaFallback)]
+      : sorted.map(domainRule);
+  if (lines.length < Math.max(name === 'China' ? 1000 : name === 'Global' ? 100 : 1, Math.ceil(lastCount * 0.8))) {
     throw new Error(name + ' rule count below safety floor: ' + lines.length + ' (previous: ' + lastCount + ')');
   }
   summary.lists[name] = {
-    sources: sources[name], candidates: input.domains.length, published: lines.length,
+    sources: sources[name] ?? [], candidates: input.domains.length, published: lines.length,
     unsupported: input.unsupported, invalid: input.invalid,
   };
   outputs.set(path, '# Combined and modified from v2fly/domain-list-community and SukkaW/Surge.\n'

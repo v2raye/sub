@@ -1,24 +1,15 @@
 # Global - Surge Rule Set
-# Reorganized: 2026-12-07
-# Includes Samsung overseas / Sony / PlayStation / adult services.
+# Updated: 2026-12-07
 
 DOMAIN-SUFFIX,cloudflare.com
 DOMAIN-SUFFIX,cloudflare-dns.com
 DOMAIN-SUFFIX,cloudflareresolve.com
 DOMAIN-SUFFIX,cloudflareinsights.com
 DOMAIN-SUFFIX,cloudflarestream.com
-DOMAIN-SUFFIX,nel.cloudflare.com
 DOMAIN-SUFFIX,workers.dev
 DOMAIN-SUFFIX,pages.dev
 DOMAIN-SUFFIX,r2.dev
-DOMAIN-SUFFIX,cloudfront.net
-DOMAIN-SUFFIX,fastly.net
 DOMAIN-SUFFIX,cdn77.com
-DOMAIN-SUFFIX,akamai.net
-DOMAIN-SUFFIX,akamaihd.net
-DOMAIN-SUFFIX,akamaized.net
-DOMAIN-SUFFIX,edgekey.net
-DOMAIN-SUFFIX,edgesuite.net
 DOMAIN-SUFFIX,vercel.com
 DOMAIN-SUFFIX,vercel.app
 DOMAIN-SUFFIX,render.com
@@ -457,7 +448,6 @@ DOMAIN-SUFFIX,wix.com
 DOMAIN-SUFFIX,wixstatic.com
 DOMAIN-SUFFIX,squarespace.com
 DOMAIN-SUFFIX,amazon.com
-DOMAIN-SUFFIX,amazonaws.com
 DOMAIN-SUFFIX,awsstatic.com
 DOMAIN-SUFFIX,yahoo.com
 DOMAIN-SUFFIX,garmin.com
@@ -535,5 +525,35 @@ DOMAIN-SUFFIX,playstationplus.com
 DOMAIN-SUFFIX,pscdn.co
 DOMAIN-SUFFIX,psnprofiles.com
 DOMAIN-SUFFIX,gaikai.com
-DOMAIN-KEYWORD,img.cc
-DOMAIN-KEYWORD,porn
+DOMAIN-SUFFIX,ct.sendgrid.net
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN,cdn.openaimerge.com
+DOMAIN,cdn.workos.com
+DOMAIN,forwarder.workos.com
+DOMAIN,frontend-apps-multi-region.workos.com
+DOMAIN,images.workoscdn.com
+DOMAIN,rum.browser-intake-datadoghq.com
+DOMAIN,setup.workos.com
+DOMAIN,workos.imgix.net
+DOMAIN,cdn.usefathom.com
+DOMAIN-SUFFIX,featureassets.org
+DOMAIN,xai.chronosphere.io
+DOMAIN-SUFFIX,x.com
+DOMAIN-SUFFIX,twitter.com
+DOMAIN-SUFFIX,twimg.com
+DOMAIN-SUFFIX,t.co
+DOMAIN-SUFFIX,line.me
+DOMAIN-SUFFIX,line-scdn.net
+DOMAIN-SUFFIX,pixiv.net
+DOMAIN-SUFFIX,pximg.net
+DOMAIN-SUFFIX,nintendo.com
+DOMAIN-SUFFIX,nintendo.net
+DOMAIN-SUFFIX,shopify.com
+DOMAIN-SUFFIX,myshopify.com
+DOMAIN-SUFFIX,shopifycdn.com
+DOMAIN-SUFFIX,ebay.com
+DOMAIN-SUFFIX,ebayimg.com
+DOMAIN-SUFFIX,hulu.com
+DOMAIN-SUFFIX,hulustream.com
+DOMAIN-SUFFIX,cnbeta.com.tw

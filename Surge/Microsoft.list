@@ -1,5 +1,5 @@
 # Microsoft - Surge Rule Set
-# Reorganized: 2026-12-07
+# Updated: 2026-12-07
 
 DOMAIN-SUFFIX,microsoft.com
 DOMAIN-SUFFIX,microsoft.net
@@ -18,7 +18,6 @@ DOMAIN-SUFFIX,microsoft365.com
 DOMAIN-SUFFIX,office.com
 DOMAIN-SUFFIX,office.net
 DOMAIN-SUFFIX,office365.com
-DOMAIN-SUFFIX,officeapps.live.com
 DOMAIN-SUFFIX,onenote.com
 DOMAIN-SUFFIX,onenote.net
 DOMAIN-SUFFIX,onedrive.com
@@ -26,7 +25,6 @@ DOMAIN-SUFFIX,1drv.com
 DOMAIN-SUFFIX,livefilestore.com
 DOMAIN-SUFFIX,sharepoint.com
 DOMAIN-SUFFIX,sharepointonline.com
-DOMAIN-SUFFIX,teams.microsoft.com
 DOMAIN-SUFFIX,skype.com
 DOMAIN-SUFFIX,skype.net
 DOMAIN-SUFFIX,lync.com
@@ -34,8 +32,6 @@ DOMAIN-SUFFIX,windows.com
 DOMAIN-SUFFIX,windows.net
 DOMAIN-SUFFIX,windowsupdate.com
 DOMAIN-SUFFIX,microsoftupdate.com
-DOMAIN-SUFFIX,delivery.mp.microsoft.com
-DOMAIN-SUFFIX,do.dsp.mp.microsoft.com
 DOMAIN-SUFFIX,microsoftedge.com
 DOMAIN-SUFFIX,microsoftedge.net
 DOMAIN-SUFFIX,msedge.net
@@ -56,14 +52,6 @@ DOMAIN-SUFFIX,azmk8s.io
 DOMAIN-SUFFIX,azurewebsites.net
 DOMAIN-SUFFIX,cloudapp.net
 DOMAIN-SUFFIX,trafficmanager.net
-DOMAIN-SUFFIX,servicebus.windows.net
-DOMAIN-SUFFIX,blob.core.windows.net
-DOMAIN-SUFFIX,file.core.windows.net
-DOMAIN-SUFFIX,queue.core.windows.net
-DOMAIN-SUFFIX,table.core.windows.net
-DOMAIN-SUFFIX,database.windows.net
-DOMAIN-SUFFIX,documents.azure.com
-DOMAIN-SUFFIX,vault.azure.net
 DOMAIN-SUFFIX,powerapps.com
 DOMAIN-SUFFIX,powerautomate.com
 DOMAIN-SUFFIX,powerbi.com
@@ -84,8 +72,6 @@ DOMAIN-SUFFIX,gamepass.com
 DOMAIN-SUFFIX,minecraft.net
 DOMAIN-SUFFIX,minecraftservices.com
 DOMAIN-SUFFIX,mojang.com
-DOMAIN-SUFFIX,aria.microsoft.com
-DOMAIN-SUFFIX,events.data.microsoft.com
 DOMAIN-SUFFIX,sfx.ms
 DOMAIN-SUFFIX,github.com
 DOMAIN-SUFFIX,githubassets.com
@@ -96,7 +82,6 @@ DOMAIN-SUFFIX,ghcr.io
 DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN-SUFFIX,ghe.com
 DOMAIN,github-cloud.s3.amazonaws.com
-DOMAIN,dependabot-actions.githubapp.com
 DOMAIN-WILDCARD,copilot-reports-*.b01.azurefd.net
 DOMAIN-SUFFIX,cloud.microsoft
 DOMAIN-SUFFIX,usercontent.microsoft

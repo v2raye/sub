@@ -1,5 +1,5 @@
 # Apple - Surge Rule Set
-# Reorganized: 2026-12-07
+# Updated: 2026-12-07
 
 DOMAIN-SUFFIX,apple.com
 DOMAIN-SUFFIX,apple
@@ -8,20 +8,12 @@ DOMAIN-SUFFIX,apple.news
 DOMAIN-SUFFIX,appsto.re
 DOMAIN-SUFFIX,appstore.com
 DOMAIN-SUFFIX,aaplimg.com
-DOMAIN-SUFFIX,apple.cn
-DOMAIN-SUFFIX,apple.com.cn
-DOMAIN-SUFFIX,apple.com.cdn20.com
-DOMAIN-SUFFIX,apple.com.mwcloudcdn.com
-DOMAIN-SUFFIX,apple.com.mwcname.com
 DOMAIN-SUFFIX,icloud.com
 DOMAIN-SUFFIX,icloud-content.com
 DOMAIN-SUFFIX,apple-cloudkit.com
 DOMAIN-SUFFIX,apple-livephotoskit.com
 DOMAIN-SUFFIX,apple-dns.net
 DOMAIN-SUFFIX,cdn-apple.com
-DOMAIN-SUFFIX,icloud.com.cn
-DOMAIN-SUFFIX,icloud-content.com.cn
-DOMAIN-SUFFIX,apzones.com
 DOMAIN-SUFFIX,me.com
 DOMAIN-SUFFIX,mac.com
 DOMAIN-SUFFIX,mzstatic.com
@@ -39,10 +31,8 @@ DOMAIN-SUFFIX,apple-support.akadns.net
 DOMAIN-SUFFIX,apple.com.edgekey.net.globalredir.akadns.net
 DOMAIN,appldnld.apple.com.edgesuite.net
 DOMAIN-SUFFIX,ls.apple.com.edgesuite.net
-DOMAIN-KEYWORD,apple.com.akadns.net
-DOMAIN-KEYWORD,icloud.com.akadns.net
-DOMAIN-KEYWORD,smp-device
-DOMAIN-KEYWORD,testflight
+DOMAIN-SUFFIX,apple.com.akadns.net
+DOMAIN-SUFFIX,icloud.com.akadns.net
 IP-CIDR,17.0.0.0/8,no-resolve
 IP-CIDR,139.178.128.0/18,no-resolve
 IP-CIDR,144.178.0.0/19,no-resolve

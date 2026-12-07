@@ -1,7 +1,5 @@
 # Paypal - Surge Rule Set
-# Reorganized: 2026-12-07
-# PayPal (including US) / Fastlane / Ultra Mobile / Wi-Fi Calling
-# Select an existing policy when referencing this file; Wi-Fi Calling needs UDP.
+# Updated: 2026-12-07
 
 DOMAIN-SUFFIX,paypal.com
 DOMAIN-SUFFIX,paypalobjects.com

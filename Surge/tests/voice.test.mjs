@@ -1,0 +1,12 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { updateVoice } from '../tools/update-voice.mjs';
+const prefixes = Array.from({length:120}, (_,i)=>({ipv4Prefix:`20.0.0.${i+1}/32`}));
+const feed = {creationTime:'2026-12-07T00:00:00Z',prefixes};
+const text = 'DOMAIN-SUFFIX,openai.com\n# BEGIN CHATGPT VOICE\n# Snapshot: 2026-12-05T00:00:00Z\n'+prefixes.map(p=>'IP-CIDR,'+p.ipv4Prefix+',no-resolve').join('\n')+'\n# END CHATGPT VOICE\nDOMAIN-SUFFIX,claude.ai\n';
+test('replace only marked section and preserve surrounding policies',()=>{const next=updateVoice(text,feed);assert.ok(next.startsWith('DOMAIN-SUFFIX,openai.com\n'));assert.ok(next.endsWith('DOMAIN-SUFFIX,claude.ai\n'));assert.equal(next.match(/^IP-CIDR,/gm).length,120);assert.equal(updateVoice(next,feed),next);});
+test('reject truncated feed',()=>assert.throws(()=>updateVoice(text,{...feed,prefixes:prefixes.slice(0,90)})));
+test('reject malformed or overly broad IP',()=>assert.throws(()=>updateVoice(text,{...feed,prefixes:[{ipv4Prefix:'0.0.0.0/0'},...prefixes.slice(1)]})));
+test('reject duplicates',()=>assert.throws(()=>updateVoice(text,{...feed,prefixes:[...prefixes,prefixes[0]]})));
+test('reject stale feed and broken markers',()=>{assert.throws(()=>updateVoice(text,{...feed,creationTime:'2020-01-01'}));assert.throws(()=>updateVoice(text.replace('# END CHATGPT VOICE',''),feed));});
+test('accept validated IPv6 records',()=>{const next=updateVoice(text,{...feed,prefixes:[...prefixes,{ipv6Prefix:'2606:4700::1/128'}]});assert.ok(next.includes('IP-CIDR6,2606:4700::1/128,no-resolve'));});
