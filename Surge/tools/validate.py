@@ -37,6 +37,9 @@ for mnc in ['260','240']:
  for geo in ['','geo.']:
   host='epdg.epc.'+geo+'mnc'+mnc+'.mcc310.pub.3gppnetwork.org'
   for prefix in ['','ss.']:assert route(prefix+host)=='Paypal',prefix+host
+for host in ['braintreepayments.com','pypd.paypal-mktg.com','paypal-communication.com','paypalcorp.com','pypl.com','authentication.cardinalcommerce.com']:
+ assert route(host)=='Paypal',(host,route(host))
+assert route('plaid.com')!='Paypal'  # Optional bank-linking policy is not enabled by default.
 for h in ['other.livekit.cloud','epdg.epc.mnc999.mcc310.pub.3gppnetwork.org']:
  assert route(h) not in ['AI','Paypal'],h
 for h in ['unrelated.amazonaws.com','example.akamaized.net','myimg.cc.cn','not-testflight.example']:assert route(h) not in ['AI','Apple','Global'],h
