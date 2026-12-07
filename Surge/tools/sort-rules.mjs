@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, basename } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const ranks = new Map(['DOMAIN','DOMAIN-SUFFIX','DOMAIN-KEYWORD','DOMAIN-WILDCARD','PROCESS-NAME','USER-AGENT','IP-CIDR','IP-CIDR6','AND'].map((x,i)=>[x,i]));
+const ranks = new Map(['DOMAIN','DOMAIN-SUFFIX','DOMAIN-KEYWORD','DOMAIN-WILDCARD','PROCESS-NAME','USER-AGENT','IP-CIDR','IP-CIDR6','IP-ASN','AND'].map((x,i)=>[x,i]));
 function address(value) {
   const [host, prefix] = value.split('/');
   if (!host.includes(':')) return [host.split('.').reduce((a,b)=>(a<<8n)+BigInt(b),0n),Number(prefix)];

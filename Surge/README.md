@@ -42,7 +42,7 @@ python3 Surge/tools/validate.py
 
 OpenAI 的 cdn.openaimerge.com、chatgpt.livekit.cloud 和 xAI 专属租户端点归 AI，pscdn.co 归 Spotify。CN 中明确的海外版服务（Bilibili 国际版、CapCut、Lark、iQIYI 国际版、Kwai、vivo 海外）归 Global。Google 使用品牌顶级域 .google 覆盖新的服务入口，Gemini 仍归 Google；Google 的 .cn 与 Paypal 的 paypal.cn 继续按专用策略处理。
 
-Wi-Fi Calling 分别匹配 mnc260/mnc240 的普通与 geo ePDG 后缀，后者不在前者的子域范围内。不扩大到整个 3gppnetwork.org 或 T-Mobile，也不自动加入 Venmo、Xoom、Honey 等独立产品。
+Wi-Fi Calling 分别匹配 mnc260/mnc240 的普通与 geo ePDG 后缀，后者不在前者的子域范围内。不扩大到整个 3gppnetwork.org 或 T-Mobile，本机合并的 Venmo、Xoom、Hyperwallet 等关联业务归 Paypal。
 
 补充域名参考 v2fly/domain-list-community 的既有服务归属，未整批引入可选金融、交易所、成人或新兴 AI 服务。仅 DNS 异常或疑似拼写错误的存量域名暂不据此删除。
 
@@ -50,7 +50,7 @@ Wi-Fi Calling 分别匹配 mnc260/mnc240 的普通与 geo ePDG 后缀，后者�
 
 ## 固定排序
 
-所有生成和更新后的规则按 `DOMAIN → DOMAIN-SUFFIX → DOMAIN-KEYWORD → DOMAIN-WILDCARD → IP-CIDR → IP-CIDR6 → AND` 分组，同类域名按字母排序，IP 按地址数值及前缀长度排序。`CN.list` 和 SingleNode 的 `China.list` 中 `DOMAIN-SUFFIX,cn` 永远位于文件最后，优先于其他排序约定。Paypal 的 AND 复合规则位于末尾。
+所有生成和更新后的规则按 `DOMAIN → DOMAIN-SUFFIX → DOMAIN-KEYWORD → DOMAIN-WILDCARD → IP-CIDR → IP-CIDR6 → IP-ASN → AND` 分组，同类域名按字母排序，IP 按地址数值及前缀长度排序。`CN.list` 和 SingleNode 的 `China.list` 中 `DOMAIN-SUFFIX,cn` 永远位于文件最后，优先于其他排序约定。Paypal 的 AND 复合规则位于末尾。
 
 ```sh
 node Surge/tools/sort-rules.mjs --write

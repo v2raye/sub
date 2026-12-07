@@ -3,12 +3,15 @@
 
 DOMAIN,cdn.usefathom.com
 DOMAIN,cdn.workos.com
+DOMAIN,emby.as174.com
 DOMAIN,forwarder.workos.com
 DOMAIN,frontend-apps-multi-region.workos.com
+DOMAIN,hxd.bili.rip
 DOMAIN,images.workoscdn.com
 DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,setup.workos.com
 DOMAIN,time.is
+DOMAIN,tims.is
 DOMAIN,workos.imgix.net
 DOMAIN-SUFFIX,1password.com
 DOMAIN-SUFFIX,1passwordservices.com
@@ -18,6 +21,7 @@ DOMAIN-SUFFIX,activecaptain.com
 DOMAIN-SUFFIX,adguard.com
 DOMAIN-SUFFIX,adguard.org
 DOMAIN-SUFFIX,adobe.com
+DOMAIN-SUFFIX,ads-twitter.com
 DOMAIN-SUFFIX,adtidy.org
 DOMAIN-SUFFIX,ahcdn.com
 DOMAIN-SUFFIX,airtable.com
@@ -100,6 +104,7 @@ DOMAIN-SUFFIX,cloudflareinsights.com
 DOMAIN-SUFFIX,cloudflareresolve.com
 DOMAIN-SUFFIX,cloudflarestream.com
 DOMAIN-SUFFIX,clubhouse.com
+DOMAIN-SUFFIX,cms-twdigitalassets.com
 DOMAIN-SUFFIX,cnbeta.com.tw
 DOMAIN-SUFFIX,cnn.com
 DOMAIN-SUFFIX,coda.io
@@ -136,6 +141,7 @@ DOMAIN-SUFFIX,disneyplus.com
 DOMAIN-SUFFIX,disneypluscdn.com
 DOMAIN-SUFFIX,dler.io
 DOMAIN-SUFFIX,dmcdn.net
+DOMAIN-SUFFIX,dmit.io
 DOMAIN-SUFFIX,docker.com
 DOMAIN-SUFFIX,docker.io
 DOMAIN-SUFFIX,dockerhub.com
@@ -259,6 +265,7 @@ DOMAIN-SUFFIX,larkoffice.com
 DOMAIN-SUFFIX,larksuite.com
 DOMAIN-SUFFIX,larksuitecdn.com
 DOMAIN-SUFFIX,lastpass.com
+DOMAIN-SUFFIX,launchdarkly.com
 DOMAIN-SUFFIX,lemonsqueezy.com
 DOMAIN-SUFFIX,leonardo.ai
 DOMAIN-SUFFIX,line-scdn.net
@@ -497,6 +504,7 @@ DOMAIN-SUFFIX,t66y.com
 DOMAIN-SUFFIX,tailscale.com
 DOMAIN-SUFFIX,taipeitimes.com
 DOMAIN-SUFFIX,teamviewer.com
+DOMAIN-SUFFIX,tellapart.com
 DOMAIN-SUFFIX,terraform.io
 DOMAIN-SUFFIX,theatlantic.com
 DOMAIN-SUFFIX,theguardian.com
@@ -524,10 +532,25 @@ DOMAIN-SUFFIX,tumblr.co
 DOMAIN-SUFFIX,tumblr.com
 DOMAIN-SUFFIX,tuta.com
 DOMAIN-SUFFIX,tutanota.com
+DOMAIN-SUFFIX,tweetdeck.com
+DOMAIN-SUFFIX,twimg.co
 DOMAIN-SUFFIX,twimg.com
+DOMAIN-SUFFIX,twimg.org
 DOMAIN-SUFFIX,twitch.tv
 DOMAIN-SUFFIX,twitchcdn.net
+DOMAIN-SUFFIX,twitpic.com
+DOMAIN-SUFFIX,twitter.biz
 DOMAIN-SUFFIX,twitter.com
+DOMAIN-SUFFIX,twitter.jp
+DOMAIN-SUFFIX,twittercommunity.com
+DOMAIN-SUFFIX,twitterflightschool.com
+DOMAIN-SUFFIX,twitterinc.com
+DOMAIN-SUFFIX,twitteroauth.com
+DOMAIN-SUFFIX,twitterstat.us
+DOMAIN-SUFFIX,twtrdns.net
+DOMAIN-SUFFIX,twttr.com
+DOMAIN-SUFFIX,twttr.net
+DOMAIN-SUFFIX,twvid.com
 DOMAIN-SUFFIX,ubuntu.com
 DOMAIN-SUFFIX,unpkg.com
 DOMAIN-SUFFIX,unrealengine.com
