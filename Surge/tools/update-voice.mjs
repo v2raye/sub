@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, renameSync, unlinkSync } from 'node:fs';
 import { isIP } from 'node:net';
 import { fileURLToPath } from 'node:url';
+import { sortRuleText } from './sort-rules.mjs';
 const path = fileURLToPath(new URL('../AI.list', import.meta.url));
 const begin = '# BEGIN CHATGPT VOICE';
 const end = '# END CHATGPT VOICE';
@@ -32,7 +33,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!response.ok) throw Error('Voice download failed: ' + response.status);
   const body = await response.text();
   if (body.length > 1048576) throw Error('Voice feed too large');
-  const next = updateVoice(readFileSync(path, 'utf8'), JSON.parse(body));
+  const next = sortRuleText(updateVoice(readFileSync(path, 'utf8'), JSON.parse(body)));
   const temp = path + '.tmp';
   try { writeFileSync(temp, next); renameSync(temp, path); } finally { try { unlinkSync(temp); } catch {} }
   console.log('Updated AI.list voice section');

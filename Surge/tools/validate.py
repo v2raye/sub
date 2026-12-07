@@ -1,5 +1,5 @@
 """Offline checks and routing regressions; no active Surge profile is changed."""
-import ipaddress, itertools, json, re
+import ipaddress, itertools, json, re, subprocess
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 def rules(path):return [l.strip() for l in path.read_text().splitlines() if l.strip() and not l.startswith('#')]
@@ -49,4 +49,5 @@ for mnc in ['260','240']:
   assert single_route(host)=='Global',host
 for ls in single.values():assert not any('7h15.' in l or '(NOT,' in l for l in ls)
 assert not any(l.startswith('AND,') for l in single['Global'][:-1])
+subprocess.run(['node', str(root/'tools/sort-rules.mjs'), '--check'], check=True)
 print('Top-level rules and SingleNode routing regressions passed')

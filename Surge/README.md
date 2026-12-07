@@ -47,3 +47,14 @@ Wi-Fi Calling 分别匹配 mnc260/mnc240 的普通与 geo ePDG 后缀，后者�
 补充域名参考 v2fly/domain-list-community 的既有服务归属，未整批引入可选金融、交易所、成人或新兴 AI 服务。仅 DNS 异常或疑似拼写错误的存量域名暂不据此删除。
 
 候选域名归属参考 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/3b638b55da25c985a89e9e00fe124030dea87eab/data)，保留其 [MIT 许可](SingleNode/LICENSE-v2fly.txt)。Microsoft 认证域名另参考 [Entra 官方端点说明](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-faqs)，.google 品牌顶级域归属参考 [IANA](https://www.iana.org/domains/root/db/google.html)。
+
+## 固定排序
+
+所有生成和更新后的规则按 `DOMAIN → DOMAIN-SUFFIX → DOMAIN-KEYWORD → DOMAIN-WILDCARD → IP-CIDR → IP-CIDR6 → AND` 分组，同类域名按字母排序，IP 按地址数值及前缀长度排序。`CN.list` 和 SingleNode 的 `China.list` 中 `DOMAIN-SUFFIX,cn` 永远位于文件最后，优先于其他排序约定。Paypal 的 AND 复合规则位于末尾。
+
+```sh
+node Surge/tools/sort-rules.mjs --write
+node Surge/tools/sort-rules.mjs --check
+```
+
+语音更新器和 SingleNode 生成器共用排序逻辑，CI 同时检查，防止后续更新打乱顺序。AI 的语音标记块保留来源及时间，域名规则统一置于 IP 之前。

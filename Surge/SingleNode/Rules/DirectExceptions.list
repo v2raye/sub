@@ -1,18 +1,7 @@
 # Combined and modified from v2fly/domain-list-community and SukkaW/Surge.
 # SPDX-License-Identifier: AGPL-3.0-only
 # Licenses and corresponding source: https://github.com/v2raye/sub/tree/main/Surge/SingleNode
-DOMAIN-SUFFIX,bblmw.com
-DOMAIN-SUFFIX,captive.apple.com
-DOMAIN-SUFFIX,cn.bing.com
-DOMAIN-SUFFIX,cn.bing.net
-DOMAIN-SUFFIX,cn.mm.bing.net
-DOMAIN-SUFFIX,dcg.microsoft.com
-DOMAIN-SUFFIX,ditu.live.com
-DOMAIN-SUFFIX,dl.delivery.mp.microsoft.com
-DOMAIN-SUFFIX,download.windowsupdate.com
-DOMAIN-SUFFIX,lenovo.com.cdn.cloudflare.net
-DOMAIN-SUFFIX,r.bing.com
-DOMAIN-SUFFIX,th.bing.com
+
 DOMAIN,a1.mzstatic.com
 DOMAIN,a2.mzstatic.com
 DOMAIN,a3.mzstatic.com
@@ -298,3 +287,15 @@ DOMAIN,windbg.download.prss.microsoft.com
 DOMAIN,www.apple.com
 DOMAIN,www.support.apple.com
 DOMAIN,xp.apple.com
+DOMAIN-SUFFIX,bblmw.com
+DOMAIN-SUFFIX,captive.apple.com
+DOMAIN-SUFFIX,cn.bing.com
+DOMAIN-SUFFIX,cn.bing.net
+DOMAIN-SUFFIX,cn.mm.bing.net
+DOMAIN-SUFFIX,dcg.microsoft.com
+DOMAIN-SUFFIX,ditu.live.com
+DOMAIN-SUFFIX,dl.delivery.mp.microsoft.com
+DOMAIN-SUFFIX,download.windowsupdate.com
+DOMAIN-SUFFIX,lenovo.com.cdn.cloudflare.net
+DOMAIN-SUFFIX,r.bing.com
+DOMAIN-SUFFIX,th.bing.com

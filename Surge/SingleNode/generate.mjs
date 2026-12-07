@@ -1,3 +1,4 @@
+import { sortRuleText } from '../tools/sort-rules.mjs';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -307,10 +308,10 @@ for (const [name, values] of Object.entries(rules)) {
     sources: sources[name] ?? [], candidates: input.domains.length, published: lines.length,
     unsupported: input.unsupported, invalid: input.invalid,
   };
-  outputs.set(path, '# Combined and modified from v2fly/domain-list-community and SukkaW/Surge.\n'
+  outputs.set(path, sortRuleText('# Combined and modified from v2fly/domain-list-community and SukkaW/Surge.\n'
     + '# SPDX-License-Identifier: AGPL-3.0-only\n'
     + '# Licenses and corresponding source: https://github.com/v2raye/sub/tree/main/Surge/SingleNode\n'
-    + lines.join('\n') + '\n');
+    + lines.join('\n') + '\n', { cnLast: name === 'China' }));
 }
 outputs.set(join(root, 'Rules', 'stats.json'), JSON.stringify(summary, null, 2) + '\n');
 
