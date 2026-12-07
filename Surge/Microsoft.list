@@ -1,17 +1,12 @@
-# ==================================================
 # Microsoft - Surge Rule Set
-# ==================================================
+# Reorganized: 2026-12-07
 
-# Core
 DOMAIN-SUFFIX,microsoft.com
 DOMAIN-SUFFIX,microsoft.net
 DOMAIN-SUFFIX,microsoft.org
 DOMAIN-SUFFIX,static.microsoft
-
 DOMAIN-SUFFIX,msftconnecttest.com
 DOMAIN-SUFFIX,msftncsi.com
-
-# Account / Entra
 DOMAIN-SUFFIX,microsoftonline.com
 DOMAIN-SUFFIX,microsoftonline-p.com
 DOMAIN-SUFFIX,onmicrosoft.com
@@ -19,8 +14,6 @@ DOMAIN-SUFFIX,live.com
 DOMAIN-SUFFIX,live.net
 DOMAIN-SUFFIX,hotmail.com
 DOMAIN-SUFFIX,outlook.com
-
-# Microsoft 365 / Office
 DOMAIN-SUFFIX,microsoft365.com
 DOMAIN-SUFFIX,office.com
 DOMAIN-SUFFIX,office.net
@@ -28,45 +21,29 @@ DOMAIN-SUFFIX,office365.com
 DOMAIN-SUFFIX,officeapps.live.com
 DOMAIN-SUFFIX,onenote.com
 DOMAIN-SUFFIX,onenote.net
-
-# OneDrive
 DOMAIN-SUFFIX,onedrive.com
 DOMAIN-SUFFIX,1drv.com
 DOMAIN-SUFFIX,livefilestore.com
-
-# SharePoint
 DOMAIN-SUFFIX,sharepoint.com
 DOMAIN-SUFFIX,sharepointonline.com
-
-# Teams
 DOMAIN-SUFFIX,teams.microsoft.com
-
-# Skype
 DOMAIN-SUFFIX,skype.com
 DOMAIN-SUFFIX,skype.net
 DOMAIN-SUFFIX,lync.com
-
-# Windows
 DOMAIN-SUFFIX,windows.com
 DOMAIN-SUFFIX,windows.net
 DOMAIN-SUFFIX,windowsupdate.com
 DOMAIN-SUFFIX,microsoftupdate.com
 DOMAIN-SUFFIX,delivery.mp.microsoft.com
 DOMAIN-SUFFIX,do.dsp.mp.microsoft.com
-
-# Edge
 DOMAIN-SUFFIX,microsoftedge.com
 DOMAIN-SUFFIX,microsoftedge.net
 DOMAIN-SUFFIX,msedge.net
 DOMAIN-SUFFIX,msedge.com
-
-# Bing / MSN
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,bing.net
 DOMAIN-SUFFIX,msn.com
 DOMAIN-SUFFIX,microsoftstart.com
-
-# Azure
 DOMAIN-SUFFIX,azure.com
 DOMAIN-SUFFIX,azure.net
 DOMAIN-SUFFIX,windowsazure.com
@@ -76,8 +53,6 @@ DOMAIN-SUFFIX,azure-api.net
 DOMAIN-SUFFIX,azurecontainer.io
 DOMAIN-SUFFIX,azurecr.io
 DOMAIN-SUFFIX,azmk8s.io
-
-# Azure customer workloads
 DOMAIN-SUFFIX,azurewebsites.net
 DOMAIN-SUFFIX,cloudapp.net
 DOMAIN-SUFFIX,trafficmanager.net
@@ -89,67 +64,48 @@ DOMAIN-SUFFIX,table.core.windows.net
 DOMAIN-SUFFIX,database.windows.net
 DOMAIN-SUFFIX,documents.azure.com
 DOMAIN-SUFFIX,vault.azure.net
-
-# Power Platform
 DOMAIN-SUFFIX,powerapps.com
 DOMAIN-SUFFIX,powerautomate.com
 DOMAIN-SUFFIX,powerbi.com
 DOMAIN-SUFFIX,powerplatform.com
-
-# Dynamics
 DOMAIN-SUFFIX,dynamics.com
 DOMAIN-SUFFIX,dynamics365.com
-
-# Developer
 DOMAIN-SUFFIX,visualstudio.com
 DOMAIN-SUFFIX,vsassets.io
 DOMAIN-SUFFIX,vsstatic.com
 DOMAIN-SUFFIX,vscode.dev
 DOMAIN-SUFFIX,nuget.org
 DOMAIN-SUFFIX,dot.net
-
-# Xbox
 DOMAIN-SUFFIX,xbox.com
 DOMAIN-SUFFIX,xboxlive.com
 DOMAIN-SUFFIX,xboxservices.com
 DOMAIN-SUFFIX,xboxab.com
 DOMAIN-SUFFIX,gamepass.com
-
-# Minecraft
 DOMAIN-SUFFIX,minecraft.net
 DOMAIN-SUFFIX,minecraftservices.com
 DOMAIN-SUFFIX,mojang.com
-
-# Microsoft telemetry / CDN
 DOMAIN-SUFFIX,aria.microsoft.com
 DOMAIN-SUFFIX,events.data.microsoft.com
-
-# Legacy
 DOMAIN-SUFFIX,sfx.ms
-
-# GitHub 核心 / API / Git / 静态资源
 DOMAIN-SUFFIX,github.com
 DOMAIN-SUFFIX,githubassets.com
 DOMAIN-SUFFIX,githubusercontent.com
-
-# GitHub Pages / Codespaces / github.dev
 DOMAIN-SUFFIX,github.io
 DOMAIN-SUFFIX,github.dev
-
-# GitHub Container Registry
 DOMAIN-SUFFIX,ghcr.io
-
-# GitHub Copilot
 DOMAIN-SUFFIX,githubcopilot.com
-
-# GitHub Enterprise Cloud
 DOMAIN-SUFFIX,ghe.com
-
-# Git LFS 精确外部存储端点
 DOMAIN,github-cloud.s3.amazonaws.com
-
-# Dependabot Actions
 DOMAIN,dependabot-actions.githubapp.com
-
-# Copilot 报告端点
 DOMAIN-WILDCARD,copilot-reports-*.b01.azurefd.net
+DOMAIN-SUFFIX,cloud.microsoft
+DOMAIN-SUFFIX,usercontent.microsoft
+DOMAIN-SUFFIX,aka.ms
+DOMAIN-SUFFIX,svc.ms
+DOMAIN-SUFFIX,github.blog
+DOMAIN-SUFFIX,github.community
+DOMAIN-SUFFIX,githubstatus.com
+DOMAIN-SUFFIX,githubapp.com
+DOMAIN-SUFFIX,linkedin.com
+DOMAIN-SUFFIX,licdn.com
+DOMAIN-SUFFIX,lnkd.in

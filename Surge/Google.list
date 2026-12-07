@@ -1,8 +1,7 @@
-# ==================================================
 # Google - Surge Rule Set
-# ==================================================
+# Reorganized: 2026-12-07
+# Google / YouTube / Gemini / Google AI
 
-# Google Core
 DOMAIN-SUFFIX,google.com
 DOMAIN-SUFFIX,google.ad
 DOMAIN-SUFFIX,google.ae
@@ -34,7 +33,6 @@ DOMAIN-SUFFIX,google.no
 DOMAIN-SUFFIX,google.pl
 DOMAIN-SUFFIX,google.pt
 DOMAIN-SUFFIX,google.se
-
 DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,googleusercontent.com
 DOMAIN-SUFFIX,gstatic.com
@@ -43,39 +41,25 @@ DOMAIN-SUFFIX,1e100.net
 DOMAIN-SUFFIX,gvt1.com
 DOMAIN-SUFFIX,gvt2.com
 DOMAIN-SUFFIX,gvt3.com
-
-# China / CDN
 DOMAIN-SUFFIX,google.cn
 DOMAIN-SUFFIX,g.cn
 DOMAIN-SUFFIX,gstatic.cn
 DOMAIN-SUFFIX,googleapis.cn
-
-# Workspace
 DOMAIN-SUFFIX,googledrive.com
 DOMAIN-SUFFIX,googlegroups.com
 DOMAIN-SUFFIX,googlemail.com
-
-# Android
 DOMAIN-SUFFIX,android.com
 DOMAIN-SUFFIX,androidify.com
-
-# Chrome
 DOMAIN-SUFFIX,googlechrome.com
 DOMAIN-SUFFIX,chromium.org
-
-# YouTube
 DOMAIN-SUFFIX,youtube.com
 DOMAIN-SUFFIX,youtu.be
 DOMAIN-SUFFIX,youtube-nocookie.com
 DOMAIN-SUFFIX,youtubeeducation.com
 DOMAIN-SUFFIX,googlevideo.com
 DOMAIN-SUFFIX,ytimg.com
-
-# Maps / Earth
 DOMAIN-SUFFIX,googlemaps.com
 DOMAIN-SUFFIX,googleearth.com
-
-# Ads
 DOMAIN-SUFFIX,doubleclick.net
 DOMAIN-SUFFIX,doubleclick.com
 DOMAIN-SUFFIX,googleadservices.com
@@ -85,16 +69,10 @@ DOMAIN-SUFFIX,googletagmanager.com
 DOMAIN-SUFFIX,adsensecustomsearchads.com
 DOMAIN-SUFFIX,syndicatedsearch.goog
 DOMAIN-SUFFIX,2mdn.net
-
-# Analytics
 DOMAIN-SUFFIX,google-analytics.com
-
-# Firebase
 DOMAIN-SUFFIX,firebaseio.com
 DOMAIN-SUFFIX,firebaseapp.com
 DOMAIN-SUFFIX,web.app
-
-# Google Cloud
 DOMAIN-SUFFIX,googlecloud.com
 DOMAIN-SUFFIX,cloud.google
 DOMAIN-SUFFIX,pkg.dev
@@ -104,22 +82,32 @@ DOMAIN-SUFFIX,pki.goog
 DOMAIN-SUFFIX,appspot.com
 DOMAIN-SUFFIX,run.app
 DOMAIN-SUFFIX,cloudfunctions.net
-
-# Gemini / DeepMind
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
-
-# Blogger
 DOMAIN-SUFFIX,blogger.com
 DOMAIN-SUFFIX,blogspot.com
-
-# Misc
 DOMAIN-SUFFIX,withgoogle.com
 DOMAIN-SUFFIX,withyoutube.com
 DOMAIN-SUFFIX,googlesource.com
 DOMAIN-SUFFIX,recaptcha.net
-
-# Waze
 DOMAIN-SUFFIX,waze.com
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN,ai.google.dev
+DOMAIN,aistudio.google.com
+DOMAIN,generativelanguage.googleapis.com
+DOMAIN,geller-pa.googleapis.com
+DOMAIN,proactivebackend-pa.googleapis.com
+DOMAIN,jnn-pa.googleapis.com
+DOMAIN,optimizationguide-pa.googleapis.com
+DOMAIN,robinfrontend-pa.googleapis.com
+DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN,cloudcode-pa.googleapis.com
+DOMAIN,makersuite.google.com
+DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN,ogads-pa.clients6.google.com
+DOMAIN,waa-pa.clients6.google.com
+DOMAIN,bard.google.com
