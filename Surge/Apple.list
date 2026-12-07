@@ -48,3 +48,11 @@ IP-CIDR6,2620:149::/32,no-resolve
 IP-CIDR6,2a01:b740::/32,no-resolve
 IP-CIDR6,2a01:b747::/32,no-resolve
 DOMAIN-SUFFIX,shazam.com
+DOMAIN-SUFFIX,itunes-apple.com.akadns.net
+DOMAIN-SUFFIX,push-apple.com.akadns.net
+DOMAIN-SUFFIX,origin-apple.com.akadns.net
+DOMAIN-SUFFIX,ls-apple.com.akadns.net
+DOMAIN-SUFFIX,cdn-apple.com.akadns.net
+DOMAIN-SUFFIX,beatsbydre.com
+DOMAIN-SUFFIX,swift.org
+DOMAIN-SUFFIX,webkit.org

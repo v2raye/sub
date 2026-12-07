@@ -14,13 +14,7 @@
 | Global.list | 海外通用服务、Samsung 海外、Sony/PlayStation、原 Porn 清单 |
 | CN.list | 国内服务、微信域名与已保留的明确 IP、Samsung 与 Apple 中国端点 |
 
-在所有分类清单之前放置精确直连例外：
-
-```ini
-DOMAIN,upos-hz-mirrorakam.akamaized.net,DIRECT
-```
-
-然后按 AI → Apple → Microsoft → Telegram → Google → Spotify → Paypal → Global → CN 引用，再配置 GEOIP 和 FINAL。专用规则优先于通用规则；Global 中明确列出的 Sony/PlayStation 中国端点优先于 CN 的 `.cn` 兜底。不同清单仍存在通用域名后缀和第三方基础设施的范围重叠。
+建议按 AI → Apple → Microsoft → Telegram → Google → Spotify → Paypal → Global → CN 引用，再配置 GEOIP 和 FINAL。专用规则优先于通用规则；Global 中明确列出的 Sony/PlayStation 中国端点优先于 CN 的 `.cn` 兜底。不同清单仍存在通用域名后缀和第三方基础设施的范围重叠。
 
 `YouTube.list` 已更名为 `Google.list`，`ai.list` 已更名为 `AI.list`，引用 URL 必须同步大小写。Samsung、WeChat、Porn 不再作为独立清单。
 
@@ -43,3 +37,13 @@ python3 Surge/tools/validate.py
 ```
 
 本地另使用 `surge-cli --check` 检查完整引用配置，不改变正在使用的配置。
+
+## 复查修正
+
+OpenAI 的 cdn.openaimerge.com、chatgpt.livekit.cloud 和 xAI 专属租户端点归 AI，pscdn.co 归 Spotify。CN 中明确的海外版服务（Bilibili 国际版、CapCut、Lark、iQIYI 国际版、Kwai、vivo 海外）归 Global。Google 使用品牌顶级域 .google 覆盖新的服务入口，Gemini 仍归 Google；Google 的 .cn 与 Paypal 的 paypal.cn 继续按专用策略处理。
+
+Wi-Fi Calling 分别匹配 mnc260/mnc240 的普通与 geo ePDG 后缀，后者不在前者的子域范围内。不扩大到整个 3gppnetwork.org 或 T-Mobile，也不自动加入 Venmo、Xoom、Honey 等独立产品。
+
+补充域名参考 v2fly/domain-list-community 的既有服务归属，未整批引入可选金融、交易所、成人或新兴 AI 服务。仅 DNS 异常或疑似拼写错误的存量域名暂不据此删除。
+
+候选域名归属参考 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/3b638b55da25c985a89e9e00fe124030dea87eab/data)，保留其 [MIT 许可](SingleNode/LICENSE-v2fly.txt)。Microsoft 认证域名另参考 [Entra 官方端点说明](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-faqs)，.google 品牌顶级域归属参考 [IANA](https://www.iana.org/domains/root/db/google.html)。

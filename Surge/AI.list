@@ -619,3 +619,7 @@ DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN,cdn.openaimerge.com
+DOMAIN,xai.chronosphere.io
+DOMAIN,chatgpt.livekit.cloud
+DOMAIN-SUFFIX,clau.de

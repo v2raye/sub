@@ -225,7 +225,10 @@ china.delete('.battle.net');
 const ultraMobile = ['.ultramobile.com', 'my.ultra.me', 'paygo.ultra.me'];
 // T-Mobile's documented ePDG host and Wi-Fi Calling 2.0 IPv4 firewall scope.
 const ultraWifiCalling = [
-  'DOMAIN,ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org',
+  'DOMAIN-SUFFIX,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org',
+  'DOMAIN-SUFFIX,epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org',
+  'DOMAIN-SUFFIX,epdg.epc.mnc240.mcc310.pub.3gppnetwork.org',
+  'DOMAIN-SUFFIX,epdg.epc.geo.mnc240.mcc310.pub.3gppnetwork.org',
   'AND,((PROTOCOL,UDP),(OR,((DEST-PORT,500),(DEST-PORT,4500))),(IP-CIDR,208.54.0.0/16,no-resolve))',
 ];
 const global = new Set([
