@@ -28,11 +28,24 @@ assert not covered_wildcard('prefix-*notazurefd.net',{'azurefd.net'})
 for name,ls in top.items():
  suffixes={l.split(',')[1] for l in ls if l.startswith('DOMAIN-SUFFIX,')}
  for l in ls:
+  kind, value, *_ = l.split(',')
+  if kind in ('DOMAIN','DOMAIN-SUFFIX'):
+   labels = value.split('.')
+   start = 1 if kind == 'DOMAIN-SUFFIX' else 0
+   for i in range(start, len(labels)):
+    parent = '.'.join(labels[i:])
+    assert parent not in suffixes, (name, l, 'covered by '+parent)
   if l.startswith('DOMAIN-WILDCARD,'):assert not covered_wildcard(l.split(',')[1],suffixes),(name,l)
 order=['AI','Apple','Microsoft','Telegram','Google','Spotify','Paypal','Global','CN']
 def route(h):return next((n for n in order if match(top[n],h)),None)
 for h,n in {'chatgpt.com':'AI','api.anthropic.com':'AI','grok.com':'AI','bridge.claudeusercontent.com':'AI','gemini.google.com':'Google','selfie.app.google':'Google','gmail.com':'Google','github.com':'Microsoft','t.me':'Telegram','spotify.com':'Spotify','www.paypal.com':'Paypal','my.ultra.me':'Paypal','upos-hz-mirrorakam.akamaized.net':'CN','www.apple.com.cn':'CN','humb.apple.com':'Apple','twitter.com':'Global','qq.com':'CN','playstation.com.cn':'Global','challenges.cloudflare.com':'Global','js.stripe.com':'Global'}.items():assert route(h)==n,(h,route(h),n)
 for h,n in {'cdn.openaimerge.com':'AI','xai.chronosphere.io':'AI','chatgpt.livekit.cloud':'AI','clau.de':'AI','p.pscdn.co':'Spotify','audio-ak-spotify-com.akamaized.net':'Spotify','spoti.fi':'Spotify','login.msauth.net':'Microsoft','aadcdn.msauthimages.net':'Microsoft','github.ai':'Microsoft','labs.google':'Google','notebooklm.google':'Google','antigravity.google':'Google','capcut.com':'Global','bilibili.tv':'Global','larksuite.com':'Global','iq.com':'Global','kwai.com':'Global','vivoglobal.com':'Global','api.deepseek.com':'CN','kimi.com':'CN'}.items():assert route(h)==n,(h,route(h),n)
+for host in ['bilibili.co','bilibiligame.co','biligame.co','biliintl.co','api.biliintl.com','cdn.bstarstatic.com']:
+ assert route(host)=='Global',host
+for host in ['doubleclick.cn','ggpht.cn','2mdn-cn.net','admob-cn.com','app-measurement-cn.com','doubleclick-cn.net','gstatic-cn.com']:
+ assert route(host)=='CN',host
+assert route('pki.goog')=='Google' and route('x.team')=='Google'
+assert 'IP-ASN,132203,no-resolve' not in top['CN']
 for mnc in ['260','240']:
  for geo in ['','geo.']:
   host='epdg.epc.'+geo+'mnc'+mnc+'.mcc310.pub.3gppnetwork.org'

@@ -11,7 +11,6 @@ DOMAIN,images.workoscdn.com
 DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,setup.workos.com
 DOMAIN,time.is
-DOMAIN,tims.is
 DOMAIN,workos.imgix.net
 DOMAIN-SUFFIX,1password.com
 DOMAIN-SUFFIX,1passwordservices.com
@@ -59,7 +58,12 @@ DOMAIN-SUFFIX,battle.net
 DOMAIN-SUFFIX,bbc.co.uk
 DOMAIN-SUFFIX,bbc.com
 DOMAIN-SUFFIX,bcvcdn.com
+DOMAIN-SUFFIX,bilibili.co
 DOMAIN-SUFFIX,bilibili.tv
+DOMAIN-SUFFIX,bilibiligame.co
+DOMAIN-SUFFIX,biligame.co
+DOMAIN-SUFFIX,biliintl.co
+DOMAIN-SUFFIX,biliintl.com
 DOMAIN-SUFFIX,bim360.com
 DOMAIN-SUFFIX,bitbucket.org
 DOMAIN-SUFFIX,bitdefender.com
@@ -78,6 +82,7 @@ DOMAIN-SUFFIX,broadcom.com
 DOMAIN-SUFFIX,broadcomsupport.com
 DOMAIN-SUFFIX,bsky.app
 DOMAIN-SUFFIX,bsky.social
+DOMAIN-SUFFIX,bstarstatic.com
 DOMAIN-SUFFIX,buildkite.com
 DOMAIN-SUFFIX,byteoversea.com
 DOMAIN-SUFFIX,cambridge.org

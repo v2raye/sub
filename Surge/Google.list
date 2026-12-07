@@ -2,10 +2,8 @@
 # Updated: 2026-12-07
 
 DOMAIN-SUFFIX,1e100.net
-DOMAIN-SUFFIX,2mdn-cn.net
 DOMAIN-SUFFIX,2mdn.net
 DOMAIN-SUFFIX,abc.xyz
-DOMAIN-SUFFIX,admob-cn.com
 DOMAIN-SUFFIX,admob.com
 DOMAIN-SUFFIX,adsense.com
 DOMAIN-SUFFIX,adsensecustomsearchads.com
@@ -17,7 +15,6 @@ DOMAIN-SUFFIX,androidify.com
 DOMAIN-SUFFIX,angular.dev
 DOMAIN-SUFFIX,apigee.com
 DOMAIN-SUFFIX,app-analytics-services.com
-DOMAIN-SUFFIX,app-measurement-cn.com
 DOMAIN-SUFFIX,app-measurement.com
 DOMAIN-SUFFIX,appspot.com
 DOMAIN-SUFFIX,bazel.build
@@ -41,8 +38,6 @@ DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,dialogflow.com
 DOMAIN-SUFFIX,digitalassetlinks.org
 DOMAIN-SUFFIX,docs.new
-DOMAIN-SUFFIX,doubleclick-cn.net
-DOMAIN-SUFFIX,doubleclick.cn
 DOMAIN-SUFFIX,doubleclick.com
 DOMAIN-SUFFIX,doubleclick.net
 DOMAIN-SUFFIX,feedburner.com
@@ -63,9 +58,7 @@ DOMAIN-SUFFIX,gbiz
 DOMAIN-SUFFIX,gcr.io
 DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,gerritcodereview.com
-DOMAIN-SUFFIX,ggpht.cn
 DOMAIN-SUFFIX,ggpht.com
-DOMAIN-SUFFIX,gke.goog
 DOMAIN-SUFFIX,gle
 DOMAIN-SUFFIX,gmail
 DOMAIN-SUFFIX,gmail.com
@@ -124,7 +117,6 @@ DOMAIN-SUFFIX,googletagservices.com
 DOMAIN-SUFFIX,googleusercontent.com
 DOMAIN-SUFFIX,googlevideo.com
 DOMAIN-SUFFIX,googlezip.net
-DOMAIN-SUFFIX,gstatic-cn.com
 DOMAIN-SUFFIX,gstatic.cn
 DOMAIN-SUFFIX,gstatic.com
 DOMAIN-SUFFIX,gsuite.com
@@ -138,21 +130,18 @@ DOMAIN-SUFFIX,gvt7.com
 DOMAIN-SUFFIX,gvt9.com
 DOMAIN-SUFFIX,idx.dev
 DOMAIN-SUFFIX,kaggle.com
-DOMAIN-SUFFIX,ltsapis.goog
 DOMAIN-SUFFIX,material.io
 DOMAIN-SUFFIX,meet.new
 DOMAIN-SUFFIX,nest.com
 DOMAIN-SUFFIX,openthread.io
 DOMAIN-SUFFIX,openxla.org
 DOMAIN-SUFFIX,pkg.dev
-DOMAIN-SUFFIX,pki.goog
 DOMAIN-SUFFIX,privacysandbox.com
 DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,run.app
 DOMAIN-SUFFIX,sheets.new
 DOMAIN-SUFFIX,slides.new
 DOMAIN-SUFFIX,snapseed.com
-DOMAIN-SUFFIX,syndicatedsearch.goog
 DOMAIN-SUFFIX,tensorflow.org
 DOMAIN-SUFFIX,tfhub.dev
 DOMAIN-SUFFIX,v8.dev

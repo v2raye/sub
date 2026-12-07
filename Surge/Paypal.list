@@ -5,10 +5,6 @@ DOMAIN,my.ultra.me
 DOMAIN,paygo.ultra.me
 DOMAIN,paypal.com.fpc.datadome.co
 DOMAIN,venmo.s3.amazonaws.com
-DOMAIN-SUFFIX,billmelater.com
-DOMAIN-SUFFIX,billmelater.info
-DOMAIN-SUFFIX,billmelater.net
-DOMAIN-SUFFIX,bml.info
 DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,braintree.com
 DOMAIN-SUFFIX,braintree.tools
@@ -20,14 +16,12 @@ DOMAIN-SUFFIX,braintreepayments.org
 DOMAIN-SUFFIX,braintreepayments.tv
 DOMAIN-SUFFIX,braintreepaymentsolutions.com
 DOMAIN-SUFFIX,braintreeps.com
-DOMAIN-SUFFIX,card.io
 DOMAIN-SUFFIX,cardinalcommerce.com
 DOMAIN-SUFFIX,devtools-paypal.com
 DOMAIN-SUFFIX,epdg.epc.geo.mnc240.mcc310.pub.3gppnetwork.org
 DOMAIN-SUFFIX,epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
 DOMAIN-SUFFIX,epdg.epc.mnc240.mcc310.pub.3gppnetwork.org
 DOMAIN-SUFFIX,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
-DOMAIN-SUFFIX,experiencebillmelater.com
 DOMAIN-SUFFIX,getbraintree.com
 DOMAIN-SUFFIX,hyperwallet.com
 DOMAIN-SUFFIX,loanbuilder.com
@@ -66,8 +60,6 @@ DOMAIN-SUFFIX,paypal-support.com
 DOMAIN-SUFFIX,paypal-survey.com
 DOMAIN-SUFFIX,paypal.cn
 DOMAIN-SUFFIX,paypal.com
-DOMAIN-SUFFIX,paypal.com.hk
-DOMAIN-SUFFIX,paypal.jp
 DOMAIN-SUFFIX,paypal.me
 DOMAIN-SUFFIX,paypal.us
 DOMAIN-SUFFIX,paypalbeacon.com
@@ -104,10 +96,8 @@ DOMAIN-SUFFIX,venmo.com
 DOMAIN-SUFFIX,venmo.info
 DOMAIN-SUFFIX,venmo.net
 DOMAIN-SUFFIX,venmo.org
-DOMAIN-SUFFIX,wwwxoom.com
 DOMAIN-SUFFIX,xoom-experience.com
 DOMAIN-SUFFIX,xoom.com
 DOMAIN-SUFFIX,xoom.io
 DOMAIN-SUFFIX,xoom.us
-DOMAIN-SUFFIX,xoomcom.com
 AND,((PROTOCOL,UDP),(OR,((DEST-PORT,500),(DEST-PORT,4500))),(IP-CIDR,208.54.0.0/16,no-resolve))
