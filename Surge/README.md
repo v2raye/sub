@@ -40,7 +40,7 @@ python3 Surge/tools/validate.py
 
 ## 复查修正
 
-OpenAI 的 cdn.openaimerge.com、chatgpt.livekit.cloud 和 xAI 专属租户端点归 AI，pscdn.co 归 Spotify。CN 中明确的海外版服务（Bilibili 国际版、CapCut、Lark、iQIYI 国际版、Kwai、vivo 海外）归 Global。Google 使用品牌顶级域 .google 覆盖新的服务入口，Gemini 仍归 Google；Google 中国广告与静态资源域名 doubleclick.cn、ggpht.cn、2mdn-cn.net、admob-cn.com、app-measurement-cn.com、doubleclick-cn.net、gstatic-cn.com 归 CN；paypal.cn 继续归 Paypal。
+OpenAI 的 cdn.openaimerge.com、chatgpt.livekit.cloud 和 xAI 专属租户端点归 AI，pscdn.co 归 Spotify。CN 中明确的海外版服务（Bilibili 国际版、CapCut、Lark、iQIYI 国际版、Kwai、vivo 海外）归 Global。所有 Google 相关域名（含品牌顶级域 `.google`/`.goog`、Gemini、Go 语言官网 `go.dev`/`golang.org` 及中国区广告与静态资源域名 `doubleclick.cn`、`ggpht.cn`、`2mdn-cn.net`、`admob-cn.com`、`app-measurement-cn.com`、`doubleclick-cn.net`、`gstatic-cn.com` 等）统一归 Google；`paypal.cn` 继续归 Paypal。
 
 Wi-Fi Calling 分别匹配 mnc260/mnc240 的普通与 geo ePDG 后缀，后者不在前者的子域范围内。不扩大到整个 3gppnetwork.org 或 T-Mobile，本机合并的 Venmo、Xoom、Hyperwallet 等关联业务归 Paypal。
 

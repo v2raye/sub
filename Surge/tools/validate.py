@@ -42,8 +42,8 @@ for h,n in {'chatgpt.com':'AI','api.anthropic.com':'AI','grok.com':'AI','bridge.
 for h,n in {'cdn.openaimerge.com':'AI','xai.chronosphere.io':'AI','chatgpt.livekit.cloud':'AI','clau.de':'AI','p.pscdn.co':'Spotify','audio-ak-spotify-com.akamaized.net':'Spotify','spoti.fi':'Spotify','login.msauth.net':'Microsoft','aadcdn.msauthimages.net':'Microsoft','github.ai':'Microsoft','labs.google':'Google','notebooklm.google':'Google','antigravity.google':'Google','capcut.com':'Global','bilibili.tv':'Global','larksuite.com':'Global','iq.com':'Global','kwai.com':'Global','vivoglobal.com':'Global','api.deepseek.com':'CN','kimi.com':'CN'}.items():assert route(h)==n,(h,route(h),n)
 for host in ['bilibili.co','bilibiligame.co','biligame.co','biliintl.co','api.biliintl.com','cdn.bstarstatic.com']:
  assert route(host)=='Global',host
-for host in ['doubleclick.cn','ggpht.cn','2mdn-cn.net','admob-cn.com','app-measurement-cn.com','doubleclick-cn.net','gstatic-cn.com']:
- assert route(host)=='CN',host
+for host in ['doubleclick.cn','ggpht.cn','2mdn-cn.net','admob-cn.com','app-measurement-cn.com','doubleclick-cn.net','gstatic-cn.com','go.dev','golang.org']:
+ assert route(host)=='Google',host
 assert route('pki.goog')=='Google' and route('x.team')=='Google'
 assert 'IP-ASN,132203,no-resolve' not in top['CN']
 for mnc in ['260','240']:
