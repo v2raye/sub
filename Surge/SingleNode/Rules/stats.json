@@ -1,5 +1,5 @@
 {
-  "revision": "9841dd80a8f23c0281e7c8f1d568037694b3b40c",
+  "revision": "af726614e140010acaafbc8f2c26899ba048de1e",
   "sukka": {
     "domestic": {
       "sha256": "2db55c064ee39f3dbde572d995939efb75e75444a8a8318618318d52747c709d",
@@ -370,8 +370,8 @@
       "sources": [
         "cn"
       ],
-      "candidates": 8685,
-      "published": 6761,
+      "candidates": 8684,
+      "published": 6760,
       "unsupported": 3,
       "invalid": []
     },
