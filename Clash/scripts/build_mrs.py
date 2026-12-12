@@ -713,12 +713,6 @@ def main() -> None:
         for url in links:
             build_one(url, tmpdir, staging_dir, used_outputs)
 
-        # Keep legacy providers until their Surge sources are restored.
-        for stem in ("Samsung", "YouTube"):
-            for suffix in (".txt", ".mrs"):
-                target = staging_dir / (stem + suffix)
-                if not target.exists():
-                    shutil.copy2(OUT_DIR / target.name, target)
         publish_output(staging_dir)
 
     log("全部完成")
