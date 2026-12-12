@@ -2,7 +2,6 @@
 """Build Mihomo providers from a checked-out sub repository."""
 
 from __future__ import annotations
-import json
 import yaml
 import gzip
 import hashlib
@@ -67,7 +66,6 @@ def read_links() -> list[str]:
 
         if not line.startswith(("https://", "http://")):
             die(f"无效链接: {line}")
-            continue
 
         links.append(line)
 
@@ -155,7 +153,7 @@ def download(url: str, dst: Path) -> None:
 
     data = fetch_bytes(url)
 
-    if url.lower().endswith((".gz", ".gzip")):
+    if urlparse(url).path.lower().endswith((".gz", ".gzip")):
         try:
             data = gzip.decompress(data)
         except OSError as error:
@@ -199,6 +197,12 @@ def domain(value):
     return value.lower()
 
 
+def network(value):
+    if value.upper() not in ("TCP", "UDP"):
+        raise ValueError("unsupported network protocol: " + value)
+    return "NETWORK," + value.upper()
+
+
 def convert(line):
     if line.startswith("||"):
         if not re.fullmatch(r"\|\|[\w.-]+\^", line):
@@ -218,20 +222,29 @@ def convert(line):
     if head in ("AND", "OR", "NOT"):
         if not line.endswith(")") or line.count("(") != line.count(")"):
             raise ValueError("invalid logical expression")
-        return "classical", re.sub(
-            r"(?<=\()(PROTOCOL|DEST-PORT),",
-            lambda m: "NETWORK," if m[1] == "PROTOCOL" else "DST-PORT,",
-            line,
+
+        def normalize(match):
+            key, value = match.groups()
+            key = key.upper().replace("HOST", "DOMAIN", 1)
+            value = value.strip()
+            if key in ("PROTOCOL", "NETWORK"):
+                return network(value)
+            return {"DEST-PORT": "DST-PORT"}.get(key, key) + "," + value
+
+        return "classical", head + "," + re.sub(
+            r"(?<=\()\s*([a-zA-Z-]+)\s*,\s*([^(),]+)",
+            normalize,
+            line.split(",", 1)[1].strip(),
         )
     if head in ("IP-CIDR", "IP-CIDR6", "IP-ASN"):
-        if len(fields) == 3 and fields[-1] == "no-resolve":
+        if len(fields) == 3 and fields[-1].lower() == "no-resolve":
             fields.pop()
         if len(fields) != 2:
             raise ValueError("unexpected IP rule parameters")
         if head == "IP-ASN":
             if not fields[1].isdigit():
                 raise ValueError("invalid ASN")
-            return "classical", line
+            return "classical", f"IP-ASN,{int(fields[1])},no-resolve"
         net = ipaddress.ip_network(fields[1])
         if net.version != (6 if head == "IP-CIDR6" else 4):
             raise ValueError("wrong IP family")
@@ -240,6 +253,8 @@ def convert(line):
         return "ipcidr", str(ipaddress.ip_network(fields[0]))
     if len(fields) == 2:
         v = fields[1]
+        if head in ("NETWORK", "PROTOCOL"):
+            return "classical", network(v)
         if head == "DOMAIN":
             return "domain", domain(v)
         if head == "DOMAIN-SUFFIX":
@@ -280,16 +295,22 @@ def convert(line):
 
 def parse_rules(path):
     text = path.read_text(encoding="utf-8-sig")
-    lines = (
-        yaml.safe_load(text)["payload"]
-        if path.suffix in (".yaml", ".yml")
-        else text.splitlines()
-    )
+    lines = text.splitlines()
+    if path.suffix.lower() in (".yaml", ".yml"):
+        try:
+            data = yaml.safe_load(text)
+        except yaml.YAMLError as exc:
+            die(f"{path.name}: invalid YAML: {exc}")
+        if not isinstance(data, dict) or "payload" not in data:
+            die(f"{path.name}: missing YAML payload")
+        lines = data["payload"]
     if not isinstance(lines, list):
         die(f"{path.name}: expected payload list")
     result = {}
     errors = []
     for number, raw in enumerate(lines, 1):
+        if not isinstance(raw, str):
+            die(f"{path.name}:{number}: expected a string")
         line = raw.split(" #", 1)[0].strip()
         if not line or line.startswith(("#", ";", "!", "//")):
             continue
@@ -354,12 +375,16 @@ def check_core(stage):
                 type="file", behavior=behavior, format=fmt, path=file.name
             )
             rules.append("RULE-SET," + key + ",DIRECT,no-resolve")
-        if kind == "domain" and any(x.startswith(("IP-CIDR,", "IP-CIDR6,")) for x in payload):
+        if kind == "domain" and any(
+            x.startswith(("IP-CIDR,", "IP-CIDR6,")) for x in payload
+        ):
             key = path.stem + "-ipcidr"
             file = stage / (key + ".mrs")
             if not file.stat().st_size:
                 die("empty IP provider " + file.name)
-            providers[key] = dict(type="file", behavior="ipcidr", format="mrs", path=file.name)
+            providers[key] = dict(
+                type="file", behavior="ipcidr", format="mrs", path=file.name
+            )
             rules.append("RULE-SET," + key + ",DIRECT,no-resolve")
         for line in payload:
             base = line.removesuffix(",no-resolve")
@@ -369,29 +394,43 @@ def check_core(stage):
     spec = stage / "check-config.tmp"
     spec.write_text(yaml.safe_dump({"rule-providers": providers, "rules": rules}))
     result = subprocess.run(
-        [str(Path(MIHOMO_BIN).resolve()), "-t", "-d", str(stage), "-f", str(spec)],
+        [MIHOMO_BIN, "-t", "-d", str(stage), "-f", str(spec)],
         capture_output=True,
         text=True,
         timeout=60,
     )
     spec.unlink()
     asn.unlink()
-    if result.returncode or "level=error" in result.stdout:
+    if result.returncode or "level=error" in (result.stdout + result.stderr).lower():
         die(result.stdout + result.stderr)
 
 
-def validate(stage):
-    check_core(stage)
+def validate_counts(stage, active):
+    override = os.environ.get("ALLOW_DROP", "").strip()
+    if override and override not in active:
+        die("unknown ALLOW_DROP: " + override)
+
     for old in OUT_DIR.glob("*.yaml"):
+        if old.stem not in active:
+            log("Retiring " + old.stem)
+            continue
         new = stage / old.name
         if not new.exists():
             die("missing provider: " + old.name)
         counts = [len(yaml.safe_load(p.read_text())["payload"]) for p in (old, new)]
-        if counts[1] < counts[0] * 0.7:
+        if counts[1] < counts[0] * 0.7 and old.stem != override:
             die(f"{old.name}: unexpected drop {counts}")
     for old in OUT_DIR.glob("*.mrs"):
-        if not (stage / old.name).exists():
+        if (
+            old.stem.removesuffix("-ipcidr") in active
+            and not (stage / old.name).exists()
+        ):
             die("missing MRS: " + old.name)
+
+
+def validate(stage, active):
+    validate_counts(stage, active)
+    check_core(stage)
     for config in ("config.yaml", "smart.yaml"):
         data = yaml.safe_load((ROOT_DIR / config).read_text())
         defined = data["rule-providers"]
@@ -422,7 +461,8 @@ def main():
         root = Path(tmp)
         stage = root / "new"
         stage.mkdir()
-        for url in read_links():
+        links = read_links()
+        for url in links:
             local = LOCAL.fullmatch(url)
             if local:
                 source = ROOT_DIR.parent / local[1] / local[2]
@@ -431,7 +471,7 @@ def main():
                 download(url, source)
             stem = stem_from_url(url)
             emit(stage, stem, parse_rules(source))
-        validate(stage)
+        validate(stage, {stem_from_url(url) for url in links})
         # Roll back if the second rename fails.
         backup = OUT_DIR.parent / ".mihomo-previous"
         if backup.exists():

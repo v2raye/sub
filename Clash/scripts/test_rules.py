@@ -36,3 +36,80 @@ class Conversion(unittest.TestCase):
                 "payload:\n  - IP-CIDR,10.0.0.0/8,no-resolve\n  - 10.0.0.0/8\n"
             )
             self.assertEqual(b.parse_rules(p), {"ipcidr": ["10.0.0.0/8"]})
+
+
+from unittest.mock import patch
+
+
+class Pipeline(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def test_logical_rules(self):
+        self.assertEqual(
+            b.convert("OR,((HOST,a.com),(HOST-SUFFIX,b.com))")[1],
+            "OR,((DOMAIN,a.com),(DOMAIN-SUFFIX,b.com))",
+        )
+        for proto in ("HTTP", "HTTPS", "QUIC"):
+            for line in ("PROTOCOL," + proto, "NOT,((PROTOCOL," + proto + "))"):
+                with self.assertRaisesRegex(ValueError, "protocol"):
+                    b.convert(line)
+
+    def test_bad_yaml(self):
+        p = self.root / "Bad.YAML"
+        for data in ("bad: 1", "payload: [2]", "payload: ["):
+            p.write_text(data)
+            with self.assertRaisesRegex(SystemExit, "Bad.YAML"):
+                b.parse_rules(p)
+
+    def test_asn(self):
+        p = self.root / "Test.list"
+        p.write_text("ip-asn, 714\nIP-ASN,714,NO-RESOLVE\n")
+        self.assertEqual(b.parse_rules(p), {"classical": ["IP-ASN,714,no-resolve"]})
+
+    def test_links_and_gzip(self):
+        url = "https://example.org/example.YAML.gz?revision=1"
+        p = self.root / "links.txt"
+        p.write_text("# comment\n" + url + " # note")
+        with (
+            patch.object(b, "LINKS_FILE", p),
+            patch.object(b, "fetch_bytes", return_value=b.gzip.compress(b"data")),
+        ):
+            self.assertEqual(b.read_links(), [url])
+            b.download(url, self.root / "out")
+            self.assertEqual((self.root / "out").read_bytes(), b"data")
+
+    def test_drop_and_retirement(self):
+        stage = self.root / "stage"
+        stage.mkdir()
+        (self.root / "A.yaml").write_text("payload: [a,b,c,d]")
+        (self.root / "A.mrs").touch()
+        with (
+            patch.object(b, "OUT_DIR", self.root),
+            patch.dict(b.os.environ, {"ALLOW_DROP": ""}),
+        ):
+            b.validate_counts(stage, set())
+            with self.assertRaisesRegex(SystemExit, "missing provider"):
+                b.validate_counts(stage, {"A"})
+            (stage / "A.yaml").write_text("payload: [a]")
+            (stage / "A.mrs").touch()
+            with self.assertRaisesRegex(SystemExit, "unexpected drop"):
+                b.validate_counts(stage, {"A"})
+            with patch.dict(b.os.environ, {"ALLOW_DROP": "A"}):
+                b.validate_counts(stage, {"A"})
+
+    def test_emit(self):
+        stage = self.root / "stage"
+        stage.mkdir()
+
+        def convert(kind, src, dst):
+            dst.write_text(kind)
+
+        with patch.object(b, "run_convert", convert):
+            b.emit(
+                stage, "Test", {"domain": ["+.example.org"], "ipcidr": ["10.0.0.0/8"]}
+            )
+        self.assertEqual((stage / "Test-ipcidr.mrs").read_text(), "ipcidr")
+        self.assertEqual((stage / "Test.mrs").read_text(), "domain")
