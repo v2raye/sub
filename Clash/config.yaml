@@ -157,26 +157,26 @@ rule-providers:
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/private.mrs"
   CN_domain:
     <<: *domain
-    url: "https://raw.githubusercontent.com/v2raye/mihomo-rule/refs/heads/main/rule/mihomo/CN.mrs"
+    url: "https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/CN.mrs"
   Samsung_domain:
     <<: *domain
-    url: "https://raw.githubusercontent.com/v2raye/mihomo-rule/refs/heads/main/rule/mihomo/Samsung.mrs"
+    url: "https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/Samsung.mrs"
   Telegram:
     <<: *domain
-    url: "https://raw.githubusercontent.com/v2raye/mihomo-rule/refs/heads/main/rule/mihomo/Telegram-domain.mrs"
+    url: "https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/Telegram-domain.mrs"
   Proxy:
     <<: *domain
-    url: "https://raw.githubusercontent.com/v2raye/mihomo-rule/refs/heads/main/rule/mihomo/Global.mrs"
+    url: "https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/Global.mrs"
   Google_domain:
     <<: *domain
-    url: "https://raw.githubusercontent.com/v2raye/mihomo-rule/refs/heads/main/rule/mihomo/YouTube.mrs"  
+    url: "https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/YouTube.mrs"  
 #IP类
   Private_ip:
     <<: *ip
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/private.mrs"
   CN_ip:
     <<: *ip
-    url: "https://raw.githubusercontent.com/v2raye/mihomo-rule/refs/heads/main/rule/mihomo/cncidr.mrs" 
+    url: "https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/cncidr.mrs" 
   Telegram_ip:
     <<: *ip
-    url: "https://raw.githubusercontent.com/v2raye/mihomo-rule/refs/heads/main/rule/mihomo/Telegram-ipcidr.mrs"  
+    url: "https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/Telegram-ipcidr.mrs"  
