@@ -160,17 +160,16 @@ jobs:
 
           ./bin/mihomo -v
 
-      - name: Build MRS and TXT rules
+      - name: Validate and build MRS and YAML rules
         shell: bash
         env:
           MIHOMO_BIN: ./bin/mihomo
         run: |
           set -euo pipefail
 
+          curl -fsSL --retry 4 --max-time 120 https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb -o bin/ASN.mmdb
+          python -m unittest discover -s scripts
           python scripts/build_mrs.py
-
-          # 不允许 manifest.json 进入 rule/mihomo
-          rm -f rule/mihomo/manifest.json
 
       - name: Commit and push rule changes
         shell: bash
@@ -180,22 +179,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # 如果旧版本提交过 manifest.json，自动从 Git 跟踪中删除
-          git rm --ignore-unmatch rule/mihomo/manifest.json || true
-          rm -f rule/mihomo/manifest.json
-
-          # 提交 rule/mihomo 下新增、修改、删除
-          # 这样 links.txt 删除某个链接后，对应旧 .mrs/.txt 也会被删除
           git add -A rule/mihomo
-
-          # 双保险：不允许 manifest.json 进入提交
-          git reset -- rule/mihomo/manifest.json 2>/dev/null || true
-
           if git diff --cached --quiet; then
-            echo "没有 .mrs 或 .txt 规则变化，不需要提交。"
+            echo "YAML and MRS providers unchanged."
             exit 0
           fi
-
-          git status --short rule/mihomo
           git commit -m "chore: update mihomo rules"
           git push

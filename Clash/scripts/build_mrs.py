@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
+"""Build Mihomo providers from a checked-out sub repository."""
 
-# 后缀专项修复版（基于用户上传脚本，不是全类型无损转换器）。
-# 已修复：DOMAIN/HOST-SUFFIX、geosite domain:、ABP 基础域名锚定的 +. 映射；
-#         +.google / .google 等单标签后缀的合法性过滤。
-# 未改动：旧 KEYWORD/WILDCARD 近似处理、ABP 选项/例外处理、复杂规则跳过、
-#         下载/命名/发布流程。含上述规则的源须另外审阅，不应声称全量无损。
-# 使用方法：以本文件内容替换仓库原脚本，保留原脚本路径与工作流调用方式。
-
+from __future__ import annotations
+import json
+import yaml
 import gzip
 import hashlib
 import ipaddress
@@ -31,62 +27,6 @@ MIHOMO_BIN = os.environ.get("MIHOMO_BIN", str(ROOT_DIR / "bin" / "mihomo"))
 DOWNLOAD_RETRIES = 4
 DOWNLOAD_TIMEOUT = 90
 RETRY_BASE_DELAY = 5
-SKIPPED_SAMPLE_LIMIT = 10
-GENERATED_PATTERNS = ("*.mrs", "*.txt", "*.tmp", "manifest.json")
-
-
-# 可识别的 classical 域名类型；KEYWORD/WILDCARD 的旧逻辑不是无损转换
-DOMAIN_RULE_TYPES = {
-    "DOMAIN",
-    "DOMAIN-SUFFIX",
-    "DOMAIN-KEYWORD",
-    "DOMAIN-WILDCARD",
-    "HOST",
-    "HOST-SUFFIX",
-    "HOST-KEYWORD",
-}
-
-
-# 只转换目标 IP CIDR。
-# SRC-IP-CIDR 是源地址匹配，不能混进普通 ipcidr.mrs。
-IP_RULE_TYPES = {
-    "IP-CIDR",
-    "IP-CIDR6",
-}
-
-
-# 这些规则无法完整表达为 mrs domain/ipcidr，统一跳过
-SKIP_RULE_TYPES = {
-    "GEOIP",
-    "GEOSITE",
-    "IP-ASN",
-    "SRC-GEOIP",
-    "SRC-IP-ASN",
-    "SRC-IP-CIDR",
-    "SRC-IP-CIDR6",
-    "SRC-IP-SUFFIX",
-    "IP-SUFFIX",
-    "DOMAIN-REGEX",
-    "URL-REGEX",
-    "PROCESS-NAME",
-    "PROCESS-PATH",
-    "PROCESS-PATH-WILDCARD",
-    "PROCESS-PATH-REGEX",
-    "PROCESS-NAME-WILDCARD",
-    "PROCESS-NAME-REGEX",
-    "DST-PORT",
-    "SRC-PORT",
-    "IN-PORT",
-    "IN-TYPE",
-    "IN-USER",
-    "IN-NAME",
-    "NETWORK",
-    "UID",
-    "DSCP",
-    "RULE-SET",
-    "SUB-RULE",
-    "MATCH",
-}
 
 
 def log(message: str) -> None:
@@ -126,7 +66,7 @@ def read_links() -> list[str]:
         line = line.split("|", 1)[0].strip()
 
         if not line.startswith(("https://", "http://")):
-            log(f"跳过非链接行: {line}")
+            die(f"无效链接: {line}")
             continue
 
         links.append(line)
@@ -167,31 +107,6 @@ def stem_from_url(url: str) -> str:
             return filename[: -len(suffix)]
 
     return Path(filename).stem or filename
-
-
-def unique_path(path: Path, used: set[Path]) -> Path:
-    """
-    同一次运行内避免多个链接生成同名文件。
-    已存在的同名文件允许覆盖，这样每天更新不会变成 xxx-2.mrs。
-    """
-    if path not in used:
-        used.add(path)
-        return path
-
-    stem = path.stem
-    suffix = path.suffix
-    parent = path.parent
-
-    index = 2
-
-    while True:
-        candidate = parent / f"{stem}-{index}{suffix}"
-
-        if candidate not in used:
-            used.add(candidate)
-            return candidate
-
-        index += 1
 
 
 def is_retryable_http_error(error: urllib.error.HTTPError) -> bool:
@@ -249,367 +164,7 @@ def download(url: str, dst: Path) -> None:
     dst.write_bytes(data)
 
 
-def strip_inline_comment(line: str) -> str:
-    # 只去掉空格后的 # 注释，避免误伤正则、通配符或特殊规则
-    return line.split(" #", 1)[0].strip()
-
-
-def strip_yaml_quote(line: str) -> str:
-    line = line.strip()
-
-    if len(line) >= 2 and line[0] == line[-1] and line[0] in ("'", '"'):
-        return line[1:-1].strip()
-
-    return line
-
-
-def normalize_yaml_or_text_line(raw: str) -> str:
-    line = raw.strip().lstrip("\ufeff")
-
-    if not line:
-        return ""
-
-    if line.startswith(("#", ";", "!", "//")):
-        return ""
-
-    line = strip_inline_comment(line)
-
-    if not line:
-        return ""
-
-    # YAML:
-    # payload:
-    #   - DOMAIN-SUFFIX,example.com
-    #   - '192.168.0.0/16'
-    if line.lower() in {"payload:", "payload: []"}:
-        return ""
-
-    if line.startswith("- "):
-        line = line[2:].strip()
-
-    line = strip_yaml_quote(line)
-    line = strip_yaml_quote(line)
-
-    return line.strip()
-
-
-def is_ip_cidr(value: str) -> bool:
-    value = value.strip()
-
-    try:
-        ipaddress.ip_network(value, strict=False)
-        return "/" in value
-    except ValueError:
-        return False
-
-
-def is_ip_address(value: str) -> bool:
-    value = value.strip()
-
-    try:
-        ipaddress.ip_address(value)
-        return True
-    except ValueError:
-        return False
-
-
-def is_domain_provider_item(value: str) -> bool:
-    """
-    mihomo domain provider 文本规则：
-    - example.com
-    - .example.com
-    - *.example.com
-    - *.*.example.com
-    - *keyword*
-    这里做基础合法性过滤，真正语法由 mihomo convert-ruleset 再校验。
-    """
-    value = value.strip()
-
-    if not value:
-        return False
-
-    if "," in value or " " in value or "\t" in value or "/" in value:
-        return False
-
-    if value.startswith(("http://", "https://")):
-        return False
-
-    if is_ip_address(value):
-        return False
-
-    # 根域及任意层级子域；允许 +.google / +.lan 等单标签后缀
-    if value.startswith("+."):
-        return bool(re.fullmatch(r"[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*", value[2:]))
-
-    # 原生 domain 集合的 .example.com 仅匹配子域，不自动改成 +.
-    if value.startswith("."):
-        return bool(re.fullmatch(r"[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*", value[1:]))
-
-    # wildcard / keyword 近似写法
-    if "*" in value:
-        return bool(re.search(r"[A-Za-z0-9]", value)) and bool(
-            re.fullmatch(r"[A-Za-z0-9*_.+\-]+", value)
-        )
-
-    # 普通完整域名
-    return bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.\-]*\.[A-Za-z0-9_.\-]+", value))
-
-
-def convert_classical_domain(rule_type: str, value: str) -> str | None:
-    rule_type = rule_type.upper()
-    value = value.strip()
-
-    if not value:
-        return None
-
-    if rule_type in {"DOMAIN", "HOST"}:
-        item = value
-
-    elif rule_type in {"DOMAIN-SUFFIX", "HOST-SUFFIX"}:
-        value = value.lstrip(".")
-        item = f"+.{value}"
-
-    elif rule_type in {"DOMAIN-KEYWORD", "HOST-KEYWORD"}:
-        # 近似转换：DOMAIN-KEYWORD,google -> *google*
-        # mihomo domain provider 使用 Clash wildcard。
-        # 这不是 classical 的 100% 等价，但比直接丢弃更适合自动转换场景。
-        if any(ch in value for ch in (" ", ",", "/", "\\")):
-            return None
-        item = f"*{value}*"
-
-    elif rule_type == "DOMAIN-WILDCARD":
-        item = value
-
-    else:
-        return None
-
-    if is_domain_provider_item(item):
-        return item
-
-    return None
-
-
-def convert_geosite_like_line(line: str) -> str | None:
-    """
-    兼容部分 geosite 源格式：
-    full:example.com
-    domain:example.com
-    keyword:google
-    """
-    lower = line.lower()
-
-    if lower.startswith("full:"):
-        item = line.split(":", 1)[1].strip()
-
-    elif lower.startswith("domain:"):
-        item = "+." + line.split(":", 1)[1].strip().lstrip(".")
-
-    elif lower.startswith("keyword:"):
-        keyword = line.split(":", 1)[1].strip()
-
-        if any(ch in keyword for ch in (" ", ",", "/", "\\")):
-            return None
-
-        item = f"*{keyword}*"
-
-    elif lower.startswith("regexp:"):
-        return None
-
-    else:
-        return None
-
-    if is_domain_provider_item(item):
-        return item
-
-    return None
-
-
-def convert_adblock_like_line(line: str) -> str | None:
-    """
-    简单兼容 AdGuard / ABP 域名锚定规则：
-    ||example.com^ -> +.example.com
-
-    只转换最常见、可安全映射的域名锚定形式；
-    复杂 cosmetic / regex / allowlist 规则全部跳过。
-    """
-    if line.startswith("@@"):
-        return None
-
-    if not line.startswith("||"):
-        return None
-
-    body = line[2:]
-
-    # 去掉 ABP 结尾锚点和参数
-    body = body.split("^", 1)[0]
-    body = body.split("$", 1)[0]
-    body = body.strip()
-
-    if not body:
-        return None
-
-    if body.startswith("*") or "/" in body or ":" in body:
-        return None
-
-    item = "+." + body.lstrip(".")
-
-    if is_domain_provider_item(item):
-        return item
-
-    return None
-
-
-def convert_hosts_line(line: str) -> str | None:
-    """
-    兼容 hosts 格式：
-    0.0.0.0 example.com
-    127.0.0.1 example.com
-    """
-    parts = line.split()
-
-    if len(parts) < 2:
-        return None
-
-    first = parts[0].strip()
-    second = parts[1].strip()
-
-    if not is_ip_address(first):
-        return None
-
-    if is_domain_provider_item(second):
-        return second
-
-    return None
-
-
-def parse_rules(path: Path) -> tuple[list[str], list[str], list[str]]:
-    domains: list[str] = []
-    ipcidrs: list[str] = []
-    skipped: list[str] = []
-
-    seen_domains: set[str] = set()
-    seen_ipcidrs: set[str] = set()
-
-    for raw in path.read_text(encoding="utf-8", errors="ignore").splitlines():
-        line = normalize_yaml_or_text_line(raw)
-
-        if not line:
-            continue
-
-        # 兼容 Surge / Clash classical：
-        # DOMAIN-SUFFIX,example.com
-        # IP-CIDR,1.1.1.0/24,no-resolve
-        parts = [p.strip() for p in line.split(",")]
-        head = parts[0].upper() if parts else ""
-
-        if head in DOMAIN_RULE_TYPES and len(parts) >= 2:
-            item = convert_classical_domain(head, parts[1])
-
-            if item and item not in seen_domains:
-                domains.append(item)
-                seen_domains.add(item)
-            elif not item:
-                skipped.append(line)
-
-            continue
-
-        if head in IP_RULE_TYPES and len(parts) >= 2:
-            item = parts[1].strip()
-
-            if is_ip_cidr(item) and item not in seen_ipcidrs:
-                ipcidrs.append(item)
-                seen_ipcidrs.add(item)
-            else:
-                skipped.append(line)
-
-            continue
-
-        if head in SKIP_RULE_TYPES:
-            skipped.append(line)
-            continue
-
-        # 兼容：192.168.0.0/16,no-resolve
-        if len(parts) >= 2 and is_ip_cidr(parts[0]):
-            item = parts[0]
-
-            if item not in seen_ipcidrs:
-                ipcidrs.append(item)
-                seen_ipcidrs.add(item)
-
-            continue
-
-        # 兼容 geosite-like 行
-        geosite_item = convert_geosite_like_line(line)
-
-        if geosite_item:
-            if geosite_item not in seen_domains:
-                domains.append(geosite_item)
-                seen_domains.add(geosite_item)
-
-            continue
-
-        # 兼容 AdGuard / ABP 简单域名规则
-        adblock_item = convert_adblock_like_line(line)
-
-        if adblock_item:
-            if adblock_item not in seen_domains:
-                domains.append(adblock_item)
-                seen_domains.add(adblock_item)
-
-            continue
-
-        # 兼容 hosts
-        hosts_item = convert_hosts_line(line)
-
-        if hosts_item:
-            if hosts_item not in seen_domains:
-                domains.append(hosts_item)
-                seen_domains.add(hosts_item)
-
-            continue
-
-        # 纯 CIDR
-        if is_ip_cidr(line):
-            if line not in seen_ipcidrs:
-                ipcidrs.append(line)
-                seen_ipcidrs.add(line)
-
-            continue
-
-        # 纯 domain provider item
-        if is_domain_provider_item(line):
-            if line not in seen_domains:
-                domains.append(line)
-                seen_domains.add(line)
-
-            continue
-
-        skipped.append(line)
-
-    return domains, ipcidrs, skipped
-
-
-def write_text_rules(path: Path, rules: list[str]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(rules) + "\n", encoding="utf-8")
-
-
-def log_skipped_samples(filename: str, skipped: list[str]) -> None:
-    if not skipped:
-        return
-
-    log(f"{filename}: 已跳过 {len(skipped)} 条无法转换为 domain/ipcidr mrs 的规则")
-
-    for index, item in enumerate(skipped[:SKIPPED_SAMPLE_LIMIT], start=1):
-        log(f"{filename}: skipped[{index}] {item}")
-
-    remaining = len(skipped) - SKIPPED_SAMPLE_LIMIT
-
-    if remaining > 0:
-        log(f"{filename}: 还有 {remaining} 条 skipped 未展示")
-
-
-def run_convert(behavior: str, txt_file: Path, mrs_file: Path) -> None:
+def run_convert(behavior: str, yaml_file: Path, mrs_file: Path) -> None:
     tmp_file = mrs_file.with_suffix(".mrs.tmp")
 
     if tmp_file.exists():
@@ -619,8 +174,8 @@ def run_convert(behavior: str, txt_file: Path, mrs_file: Path) -> None:
         MIHOMO_BIN,
         "convert-ruleset",
         behavior,
-        "text",
-        str(txt_file),
+        "yaml",
+        str(yaml_file),
         str(tmp_file),
     ]
 
@@ -633,89 +188,258 @@ def run_convert(behavior: str, txt_file: Path, mrs_file: Path) -> None:
     log(f"生成: {display_path(mrs_file)}")
 
 
-def build_one(url: str, tmpdir: Path, output_dir: Path, used_outputs: set[Path]) -> None:
-    filename = filename_from_url(url)
-    stem = "ai" if filename == "AI.list" else stem_from_url(url)
-    source_file = tmpdir / filename
+# Existing MRS URLs remain valid when another behavior appears.
+LEGACY = {
+    "Paypal": "domain",
+    "Global": "domain",
+    "Microsoft": "domain",
+    "cncidr": "ipcidr",
+    "CN": "domain",
+}
+LOCAL = re.compile(
+    r"https://raw\.githubusercontent\.com/v2raye/sub/(?:refs/heads/)?main/(Surge|Clash/sources)/([\w.-]+)$"
+)
 
-    download(url, source_file)
 
-    domains, ipcidrs, skipped = parse_rules(source_file)
+def domain(value):
+    if not re.fullmatch(r"[\w-]+(?:\.[\w-]+)*", value, re.ASCII):
+        raise ValueError("invalid domain")
+    return value.lower()
 
-    log(
-        f"{filename}: domain={len(domains)}, ipcidr={len(ipcidrs)}, skipped={len(skipped)}"
+
+def convert(line):
+    if line.startswith("||"):
+        if not re.fullmatch(r"\|\|[\w.-]+\^", line):
+            raise ValueError("conditional ABP rule")
+        return "domain", "+." + domain(line[2:-1])
+    for prefix, kind in [
+        ("full:", "DOMAIN"),
+        ("domain:", "DOMAIN-SUFFIX"),
+        ("keyword:", "DOMAIN-KEYWORD"),
+    ]:
+        if line.startswith(prefix):
+            line = kind + "," + line[len(prefix) :]
+    if re.fullmatch(r"(0\.0\.0\.0|127\.0\.0\.1|::1)\s+[\w.-]+", line):
+        return "domain", domain(line.split()[1])
+    fields = [part.strip() for part in line.split(",")]
+    head = fields[0].upper().replace("HOST", "DOMAIN", 1)
+    if head in ("AND", "OR", "NOT"):
+        if not line.endswith(")") or line.count("(") != line.count(")"):
+            raise ValueError("invalid logical expression")
+        return "classical", re.sub(
+            r"(?<=\()(PROTOCOL|DEST-PORT),",
+            lambda m: "NETWORK," if m[1] == "PROTOCOL" else "DST-PORT,",
+            line,
+        )
+    if head in ("IP-CIDR", "IP-CIDR6", "IP-ASN"):
+        if len(fields) == 3 and fields[-1] == "no-resolve":
+            fields.pop()
+        if len(fields) != 2:
+            raise ValueError("unexpected IP rule parameters")
+        if head == "IP-ASN":
+            if not fields[1].isdigit():
+                raise ValueError("invalid ASN")
+            return "classical", line
+        net = ipaddress.ip_network(fields[1])
+        if net.version != (6 if head == "IP-CIDR6" else 4):
+            raise ValueError("wrong IP family")
+        return "ipcidr", str(net)
+    if len(fields) == 2 and fields[1] == "no-resolve" and "/" in fields[0]:
+        return "ipcidr", str(ipaddress.ip_network(fields[0]))
+    if len(fields) == 2:
+        v = fields[1]
+        if head == "DOMAIN":
+            return "domain", domain(v)
+        if head == "DOMAIN-SUFFIX":
+            return "domain", "+." + domain(v.lstrip("."))
+        if (
+            head
+            in (
+                "DOMAIN-KEYWORD",
+                "DOMAIN-WILDCARD",
+                "DOMAIN-REGEX",
+                "PROCESS-NAME",
+                "PROCESS-PATH",
+                "SRC-IP-CIDR",
+                "NETWORK",
+                "DST-PORT",
+                "SRC-PORT",
+                "PROTOCOL",
+                "DEST-PORT",
+            )
+            and v
+        ):
+            return "classical", {"PROTOCOL": "NETWORK", "DEST-PORT": "DST-PORT"}.get(
+                head, head
+            ) + "," + v
+    if len(fields) == 1:
+        if "/" in line:
+            return "ipcidr", str(ipaddress.ip_network(line))
+        for prefix in ("+.", "*.", "."):
+            if line.startswith(prefix):
+                return "domain", prefix + domain(line[len(prefix) :])
+        if "." in line:
+            try:
+                ipaddress.ip_address(line)
+            except ValueError:
+                return "domain", domain(line)
+    raise ValueError("unsupported or ambiguous rule")
+
+
+def parse_rules(path):
+    text = path.read_text(encoding="utf-8-sig")
+    lines = (
+        yaml.safe_load(text)["payload"]
+        if path.suffix in (".yaml", ".yml")
+        else text.splitlines()
     )
-
-    log_skipped_samples(filename, skipped)
-
-    outputs: list[tuple[str, list[str], str]] = []
-
-    if domains and ipcidrs:
-        outputs.append(("domain", domains, f"{stem}-domain"))
-        outputs.append(("ipcidr", ipcidrs, f"{stem}-ipcidr"))
-    elif domains:
-        outputs.append(("domain", domains, stem))
-    elif ipcidrs:
-        outputs.append(("ipcidr", ipcidrs, stem))
-    else:
-        die(f"{filename} 没有解析到可转换的 domain/ipcidr 规则")
-
-    for behavior, rules, out_stem in outputs:
-        txt_file = unique_path(output_dir / f"{out_stem}.txt", used_outputs)
-        mrs_file = txt_file.with_suffix(".mrs")
-
-        used_outputs.add(mrs_file)
-
-        write_text_rules(txt_file, rules)
-
-        log(f"生成: {display_path(txt_file)}，共 {len(rules)} 条，behavior={behavior}")
-
-        run_convert(behavior, txt_file, mrs_file)
+    if not isinstance(lines, list):
+        die(f"{path.name}: expected payload list")
+    result = {}
+    errors = []
+    for number, raw in enumerate(lines, 1):
+        line = raw.split(" #", 1)[0].strip()
+        if not line or line.startswith(("#", ";", "!", "//")):
+            continue
+        try:
+            kind, value = convert(line)
+            result.setdefault(kind, {})[value] = None
+        except ValueError as err:
+            errors.append(f"{path.name}:{number}: {err}: {line[:120]}")
+    if errors:
+        die("\n".join(errors[:20]))
+    if not result:
+        die(f"{path.name}: empty input")
+    return {k: list(v) for k, v in result.items()}
 
 
-def publish_output(staging_dir: Path) -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    generated_files = sorted(path for path in staging_dir.iterdir() if path.is_file())
-
-    if not generated_files:
-        die("staging 输出目录为空，拒绝发布")
-
-    for pattern in GENERATED_PATTERNS:
-        for old_file in OUT_DIR.glob(pattern):
-            if old_file.is_file():
-                old_file.unlink()
-                log(f"删除旧文件: {display_path(old_file)}")
-
-    for generated in generated_files:
-        target = OUT_DIR / generated.name
-        shutil.copy2(generated, target)
-        log(f"发布: {display_path(target)}")
+def emit(stage, name, kind, values):
+    path = stage / (name + ".yaml")
+    if path.exists():
+        die("duplicate provider " + name)
+    path.write_text(
+        yaml.safe_dump({"payload": values}, sort_keys=False, allow_unicode=True),
+        encoding="utf-8",
+    )
+    if kind != "classical":
+        dest = path.with_suffix(".mrs")
+        run_convert(kind, path, dest)
+        if not dest.stat().st_size:
+            die("empty MRS: " + name)
 
 
-def main() -> None:
-    mihomo_path = Path(MIHOMO_BIN)
+def check_core(stage):
+    # Local providers only: never fetch a user's proxy subscription in CI.
+    providers = {}
+    rules = []
+    for path in sorted(stage.glob("*.yaml")):
+        name = path.stem
+        kind = name.rsplit("-", 1)[1]
+        fmt = "yaml" if kind == "classical" else "mrs"
+        providers[name] = dict(
+            type="file", behavior=kind, format=fmt, path=name + "." + fmt
+        )
+        rules.append("RULE-SET," + name + ",DIRECT,no-resolve")
+    for path in stage.glob("*-classical.yaml"):
+        for line in yaml.safe_load(path.read_text())["payload"]:
+            base = line.removesuffix(",no-resolve")
+            rules.append(base + ",DIRECT" + line[len(base) :])
+    asn = stage / "ASN.mmdb"
+    shutil.copyfile(ROOT_DIR / "bin" / "ASN.mmdb", asn)
+    spec = stage / "check-config.tmp"
+    spec.write_text(yaml.safe_dump({"rule-providers": providers, "rules": rules}))
+    result = subprocess.run(
+        [str(Path(MIHOMO_BIN).resolve()), "-t", "-d", str(stage), "-f", str(spec)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    spec.unlink()
+    asn.unlink()
+    if result.returncode or "level=error" in result.stdout:
+        die(result.stdout + result.stderr)
 
-    if not mihomo_path.exists():
-        die(f"找不到 mihomo: {MIHOMO_BIN}")
 
-    if not os.access(mihomo_path, os.X_OK):
-        die(f"mihomo 没有执行权限: {MIHOMO_BIN}")
+def validate(stage):
+    check_core(stage)
+    for old in OUT_DIR.glob("*.yaml"):
+        new = stage / old.name
+        if not new.exists():
+            die("missing provider: " + old.name)
+        counts = [len(yaml.safe_load(p.read_text())["payload"]) for p in (old, new)]
+        if counts[1] < counts[0] * 0.7:
+            die(f"{old.name}: unexpected drop {counts}")
+    for old in OUT_DIR.glob("*.mrs"):
+        if not (stage / old.name).exists():
+            die("missing MRS: " + old.name)
+    for config in ("config.yaml", "smart.yaml"):
+        data = yaml.safe_load((ROOT_DIR / config).read_text())
+        defined = data["rule-providers"]
+        targets = {g["name"] for g in data["proxy-groups"]} | {"DIRECT", "REJECT"}
+        used = set()
+        for rule in data["rules"]:
+            if rule.startswith("RULE-SET,"):
+                _, key, policy, *opts = rule.split(",")
+                if key not in defined or policy not in targets:
+                    die("bad rule: " + rule)
+                used.add(key)
+        for key, provider in defined.items():
+            url = provider.get("url", "")
+            if "/sub/" in url and "/Clash/rule/mihomo/" in url:
+                file = stage / url.split("/")[-1]
+                if (
+                    not file.exists()
+                    or key not in used
+                    or provider["behavior"] != file.stem.rsplit("-", 1)[-1]
+                ):
+                    die("broken subscription: " + url)
 
-    links = read_links()
-    used_outputs: set[Path] = set()
 
-    with tempfile.TemporaryDirectory() as td:
-        tmpdir = Path(td)
-        staging_dir = tmpdir / "rule-mihomo"
-        staging_dir.mkdir(parents=True, exist_ok=True)
+def main():
+    OUT_DIR.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=OUT_DIR.parent) as tmp:
+        root = Path(tmp)
+        stage = root / "new"
+        stage.mkdir()
+        for url in read_links():
+            local = LOCAL.fullmatch(url)
+            if local:
+                source = ROOT_DIR.parent / local[1] / local[2]
+            else:
+                source = root / filename_from_url(url)
+                download(url, source)
+            stem = stem_from_url(url)
+            if stem == "AI":
+                stem = "ai"
+            groups = parse_rules(source)
+            for kind, values in groups.items():
+                name = f"{stem}-{kind}"
+                log(f"{name}: {len(values)}")
+                emit(stage, name, kind, values)
+                aliases = []
+                if LEGACY.get(stem) == kind:
+                    aliases.append(stem)
 
-        for url in links:
-            build_one(url, tmpdir, staging_dir, used_outputs)
-
-        publish_output(staging_dir)
-
-    log("全部完成")
+                for alias in aliases:
+                    dst = stage / (alias + ".mrs")
+                    if dst.exists():
+                        die("duplicate alias " + alias)
+                    shutil.copy2(stage / (name + ".mrs"), dst)
+        validate(stage)
+        # Roll back if the second rename fails.
+        backup = OUT_DIR.parent / ".mihomo-previous"
+        if backup.exists():
+            die("review previous backup before publishing")
+        if OUT_DIR.exists():
+            OUT_DIR.rename(backup)
+        try:
+            stage.rename(OUT_DIR)
+        except BaseException:
+            if backup.exists():
+                backup.rename(OUT_DIR)
+            raise
+        if backup.exists():
+            shutil.rmtree(backup)
 
 
 if __name__ == "__main__":
