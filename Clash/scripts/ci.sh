@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-python -m pip install -r requirements.txt
 mkdir -p bin
+if ! sha256sum --check --status bin/requirements.sha256 2>/dev/null; then
+  python -m pip install -r requirements.txt
+  sha256sum requirements.txt > bin/requirements.sha256
+fi
 fetch() {
+  if [[ -f "$2" ]] && echo "$3  $2" | sha256sum -c --status -; then
+    return 0
+  fi
   curl -fsSL --retry 4 --max-time 150 "$1" -o "$2"
   echo "$3  $2" | sha256sum -c -
 }

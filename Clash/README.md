@@ -13,6 +13,6 @@
 
 修改 Surge/*.list、Clash 目录或构建工作流会触发检查。PR 只读，main 推送、每天北京时间 06:00 和 main 手动运行可发布。推送失败时从远端最新提交重新构建，最多尝试三次。
 
-有意下线时从 links.txt 移除链接，并同步删除 config.yaml、smart.yaml 中对应的 provider 和规则。仍有引用时会阻止发布。修改已存在的规则集导致数量下降超过 30% 时，先核实差异，再在 Actions 手动运行 build-mrs，allow_drop 填单个文件名（如 AI，不含扩展名）。不会跳过缺失文件、内容解析或内核校验。
+有意下线时从 links.txt 移除链接，并同步删除 config.yaml、smart.yaml 中对应的 provider 和规则。仍有引用时会阻止发布。修改已存在的规则集导致数量下降超过 30% 时，先核实差异，再在 Actions 手动运行 build-mrs，allow_drop 填单个文件名（如 AI，不含扩展名）。当混合组刻意删除最后一条独立 IP 网段时，同样需要手动填写该组名（例如 Spotify），确认停止发布对应的 -ipcidr.mrs。主 MRS 缺失、仍有独立 IP 网段、解析或内核校验失败时不能放行。
 
 Clash/scripts/ci.sh 固定 Mihomo 版本、ASN 数据提交及 SHA256。升级时同时更新下载地址和摘要。PROTOCOL 仅支持 TCP、UDP，其他协议会报告文件名及行号并停止，避免改变原意。

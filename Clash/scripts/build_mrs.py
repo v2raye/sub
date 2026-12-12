@@ -226,13 +226,15 @@ def convert(line):
         def normalize(match):
             key, value = match.groups()
             key = key.upper().replace("HOST", "DOMAIN", 1)
+            if key in ("AND", "OR", "NOT"):
+                return key + ","
             value = value.strip()
             if key in ("PROTOCOL", "NETWORK"):
                 return network(value)
             return {"DEST-PORT": "DST-PORT"}.get(key, key) + "," + value
 
         return "classical", head + "," + re.sub(
-            r"(?<=\()\s*([a-zA-Z-]+)\s*,\s*([^(),]+)",
+            r"(?<=\()\s*([a-zA-Z0-9-]+)\s*,\s*([^(),]*)",
             normalize,
             line.split(",", 1)[1].strip(),
         )
@@ -249,7 +251,7 @@ def convert(line):
         if net.version != (6 if head == "IP-CIDR6" else 4):
             raise ValueError("wrong IP family")
         return "ipcidr", str(net)
-    if len(fields) == 2 and fields[1] == "no-resolve" and "/" in fields[0]:
+    if len(fields) == 2 and fields[1].lower() == "no-resolve" and "/" in fields[0]:
         return "ipcidr", str(ipaddress.ip_network(fields[0]))
     if len(fields) == 2:
         v = fields[1]
@@ -268,17 +270,13 @@ def convert(line):
                 "PROCESS-NAME",
                 "PROCESS-PATH",
                 "SRC-IP-CIDR",
-                "NETWORK",
                 "DST-PORT",
                 "SRC-PORT",
-                "PROTOCOL",
                 "DEST-PORT",
             )
             and v
         ):
-            return "classical", {"PROTOCOL": "NETWORK", "DEST-PORT": "DST-PORT"}.get(
-                head, head
-            ) + "," + v
+            return "classical", {"DEST-PORT": "DST-PORT"}.get(head, head) + "," + v
     if len(fields) == 1:
         if "/" in line:
             return "ipcidr", str(ipaddress.ip_network(line))
@@ -421,11 +419,23 @@ def validate_counts(stage, active):
         if counts[1] < counts[0] * 0.7 and old.stem != override:
             die(f"{old.name}: unexpected drop {counts}")
     for old in OUT_DIR.glob("*.mrs"):
-        if (
-            old.stem.removesuffix("-ipcidr") in active
-            and not (stage / old.name).exists()
-        ):
+        if (stage / old.name).exists():
+            continue
+        if old.stem in active:
             die("missing MRS: " + old.name)
+        group = old.stem.removesuffix("-ipcidr")
+        if group not in active:
+            continue
+        if group == override:
+            payload = yaml.safe_load((stage / (group + ".yaml")).read_text())["payload"]
+            if payload and not any(
+                line.startswith(("IP-CIDR,", "IP-CIDR6,")) for line in payload
+            ):
+                log("Approved retirement: " + old.name)
+                continue
+        die(
+            f"missing MRS: {old.name}; if all CIDRs were intentionally removed, set ALLOW_DROP={group}"
+        )
 
 
 def validate(stage, active):

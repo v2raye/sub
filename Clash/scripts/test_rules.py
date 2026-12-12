@@ -113,3 +113,35 @@ class Pipeline(unittest.TestCase):
             )
         self.assertEqual((stage / "Test-ipcidr.mrs").read_text(), "ipcidr")
         self.assertEqual((stage / "Test.mrs").read_text(), "domain")
+
+    def test_nested_lowercase_and_ipv6(self):
+        value = "and,((or,((ip-cidr6,2001:db8::/32),(host,example.org))),(not,((protocol,tcp))))"
+        self.assertEqual(
+            b.convert(value)[1],
+            "AND,((OR,((IP-CIDR6,2001:db8::/32),(DOMAIN,example.org))),(NOT,((NETWORK,TCP))))",
+        )
+        self.assertEqual(b.convert("10.0.0.0/8,NO-RESOLVE"), ("ipcidr", "10.0.0.0/8"))
+
+    def test_remove_ip_split_only(self):
+        stage = self.root / "stage"
+        stage.mkdir()
+        (self.root / "A-ipcidr.mrs").touch()
+        (self.root / "A.mrs").touch()
+        (stage / "A.mrs").touch()
+        payload = stage / "A.yaml"
+        payload.write_text("payload: ['DOMAIN,example.org']")
+        with (
+            patch.object(b, "OUT_DIR", self.root),
+            patch.dict(b.os.environ, {"ALLOW_DROP": ""}),
+        ):
+            with self.assertRaisesRegex(SystemExit, "missing MRS"):
+                b.validate_counts(stage, {"A"})
+            with patch.dict(b.os.environ, {"ALLOW_DROP": "A"}):
+                b.validate_counts(stage, {"A"})
+                payload.write_text("payload: ['IP-CIDR6,2001:db8::/32,no-resolve']")
+                with self.assertRaisesRegex(SystemExit, "missing MRS"):
+                    b.validate_counts(stage, {"A"})
+                payload.write_text("payload: ['DOMAIN,example.org']")
+                (stage / "A.mrs").unlink()
+                with self.assertRaisesRegex(SystemExit, "missing MRS: A.mrs"):
+                    b.validate_counts(stage, {"A"})
