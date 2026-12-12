@@ -188,14 +188,6 @@ def run_convert(behavior: str, yaml_file: Path, mrs_file: Path) -> None:
     log(f"生成: {display_path(mrs_file)}")
 
 
-# Existing MRS URLs remain valid when another behavior appears.
-LEGACY = {
-    "Paypal": "domain",
-    "Global": "domain",
-    "Microsoft": "domain",
-    "cncidr": "ipcidr",
-    "CN": "domain",
-}
 LOCAL = re.compile(
     r"https://raw\.githubusercontent\.com/v2raye/sub/(?:refs/heads/)?main/(Surge|Clash/sources)/([\w.-]+)$"
 )
@@ -313,35 +305,52 @@ def parse_rules(path):
     return {k: list(v) for k, v in result.items()}
 
 
-def emit(stage, name, kind, values):
+def emit(stage, name, groups):
     path = stage / (name + ".yaml")
     if path.exists():
         die("duplicate provider " + name)
-    path.write_text(
-        yaml.safe_dump({"payload": values}, sort_keys=False, allow_unicode=True),
-        encoding="utf-8",
-    )
-    if kind != "classical":
-        dest = path.with_suffix(".mrs")
-        run_convert(kind, path, dest)
-        if not dest.stat().st_size:
-            die("empty MRS: " + name)
+    payload = []
+    for value in groups.get("domain", []):
+        if value.startswith("+."):
+            payload.append("DOMAIN-SUFFIX," + value[2:])
+        elif value.startswith((".", "*.")):
+            die("ambiguous domain pattern " + value)
+        else:
+            payload.append("DOMAIN," + value)
+    for value in groups.get("ipcidr", []):
+        prefix = "IP-CIDR6" if ":" in value else "IP-CIDR"
+        payload.append(f"{prefix},{value},no-resolve")
+    payload.extend(groups.get("classical", []))
+    path.write_text(yaml.safe_dump({"payload": payload}, sort_keys=False, width=4096))
+    kind = "domain" if "domain" in groups else "ipcidr"
+    if not groups.get(kind):
+        die("no MRS-compatible rules for " + name)
+    source = stage.parent / (name + ".input.yaml")
+    source.write_text(yaml.safe_dump({"payload": groups[kind]}))
+    run_convert(kind, source, path.with_suffix(".mrs"))
+    log(f"{name}: YAML {len(payload)}, MRS {kind} {len(groups[kind])}")
 
 
 def check_core(stage):
-    # Local providers only: never fetch a user's proxy subscription in CI.
     providers = {}
     rules = []
     for path in sorted(stage.glob("*.yaml")):
-        name = path.stem
-        kind = name.rsplit("-", 1)[1]
-        fmt = "yaml" if kind == "classical" else "mrs"
-        providers[name] = dict(
-            type="file", behavior=kind, format=fmt, path=name + "." + fmt
+        payload = yaml.safe_load(path.read_text())["payload"]
+        kind = (
+            "domain"
+            if any(x.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")) for x in payload)
+            else "ipcidr"
         )
-        rules.append("RULE-SET," + name + ",DIRECT,no-resolve")
-    for path in stage.glob("*-classical.yaml"):
-        for line in yaml.safe_load(path.read_text())["payload"]:
+        for fmt, behavior in [("yaml", "classical"), ("mrs", kind)]:
+            key = path.stem + "-" + fmt
+            file = path.with_suffix("." + fmt)
+            if not file.stat().st_size:
+                die("empty provider " + file.name)
+            providers[key] = dict(
+                type="file", behavior=behavior, format=fmt, path=file.name
+            )
+            rules.append("RULE-SET," + key + ",DIRECT,no-resolve")
+        for line in payload:
             base = line.removesuffix(",no-resolve")
             rules.append(base + ",DIRECT" + line[len(base) :])
     asn = stage / "ASN.mmdb"
@@ -390,7 +399,8 @@ def validate(stage):
                 if (
                     not file.exists()
                     or key not in used
-                    or provider["behavior"] != file.stem.rsplit("-", 1)[-1]
+                    or provider["behavior"] != "classical"
+                    or provider["format"] != "yaml"
                 ):
                     die("broken subscription: " + url)
 
@@ -409,22 +419,7 @@ def main():
                 source = root / filename_from_url(url)
                 download(url, source)
             stem = stem_from_url(url)
-            if stem == "AI":
-                stem = "ai"
-            groups = parse_rules(source)
-            for kind, values in groups.items():
-                name = f"{stem}-{kind}"
-                log(f"{name}: {len(values)}")
-                emit(stage, name, kind, values)
-                aliases = []
-                if LEGACY.get(stem) == kind:
-                    aliases.append(stem)
-
-                for alias in aliases:
-                    dst = stage / (alias + ".mrs")
-                    if dst.exists():
-                        die("duplicate alias " + alias)
-                    shutil.copy2(stage / (name + ".mrs"), dst)
+            emit(stage, stem, parse_rules(source))
         validate(stage)
         # Roll back if the second rename fails.
         backup = OUT_DIR.parent / ".mihomo-previous"

@@ -143,53 +143,33 @@ rules:
     - DOMAIN,injections.adguard.org,Outside
     - OR,((DOMAIN,media.micu.hk),(DOMAIN,emby.as174.de),(DOMAIN,cf.bili.rip),(DOMAIN,cdn.sexemby.com)),HK
 
-    - RULE-SET,local-Telegram-domain,Telegram
-    - RULE-SET,local-Telegram-ipcidr,Telegram,no-resolve
-    - RULE-SET,local-Paypal-domain,Paypal
-    - RULE-SET,local-Paypal-classical,Paypal,no-resolve
-    - RULE-SET,local-X-domain,X
-    - RULE-SET,local-X-ipcidr,X,no-resolve
-    - RULE-SET,local-ai-domain,AI
-    - RULE-SET,local-ai-ipcidr,AI,no-resolve
-    - RULE-SET,local-Apple-domain,Apple
-    - RULE-SET,local-Apple-ipcidr,Apple,no-resolve
-    - RULE-SET,local-Apple-classical,Apple,no-resolve
-    - RULE-SET,local-Microsoft-domain,Microsoft
-    - RULE-SET,local-Spotify-domain,Spotify
-    - RULE-SET,local-Spotify-ipcidr,Spotify,no-resolve
-    - RULE-SET,local-Google-domain,Google
-    - RULE-SET,local-Google-ipcidr,Google,no-resolve
-    - RULE-SET,local-Google-classical,Google,no-resolve
-    - RULE-SET,CN_domain,DIRECT
-    - RULE-SET,local-CN-ipcidr,DIRECT,no-resolve
-    - RULE-SET,local-cncidr-ipcidr,DIRECT,no-resolve
-    - RULE-SET,local-Global-domain,Outside
+    - RULE-SET,local-Telegram,Telegram,no-resolve
+    - RULE-SET,local-Paypal,Paypal,no-resolve
+    - RULE-SET,local-X,X,no-resolve
+    - RULE-SET,local-AI,AI,no-resolve
+    - RULE-SET,local-Apple,Apple,no-resolve
+    - RULE-SET,local-Microsoft,Microsoft,no-resolve
+    - RULE-SET,local-Spotify,Spotify,no-resolve
+    - RULE-SET,local-Google,Google,no-resolve
+    - RULE-SET,local-CN,DIRECT,no-resolve
+    - RULE-SET,local-cncidr,DIRECT,no-resolve
+    - RULE-SET,local-Global,Outside,no-resolve
     - MATCH,Outside
 rule-anchor:
   ip: &ip {type: http, interval: 43200, behavior: ipcidr, format: mrs}
   domain: &domain {type: http, interval: 43200, behavior: domain, format: mrs}
 rule-providers:
-  local-Telegram-domain: {type: http, interval: 43200, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Telegram-domain.mrs"}
-  local-Telegram-ipcidr: {type: http, interval: 43200, behavior: ipcidr, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Telegram-ipcidr.mrs"}
-  local-Paypal-domain: {type: http, interval: 43200, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Paypal-domain.mrs"}
-  local-Paypal-classical: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Paypal-classical.yaml"}
-  local-X-domain: {type: http, interval: 43200, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/X-domain.mrs"}
-  local-X-ipcidr: {type: http, interval: 43200, behavior: ipcidr, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/X-ipcidr.mrs"}
-  local-ai-domain: {type: http, interval: 43200, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/ai-domain.mrs"}
-  local-ai-ipcidr: {type: http, interval: 43200, behavior: ipcidr, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/ai-ipcidr.mrs"}
-  local-Apple-domain: {type: http, interval: 43200, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple-domain.mrs"}
-  local-Apple-ipcidr: {type: http, interval: 43200, behavior: ipcidr, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple-ipcidr.mrs"}
-  local-Apple-classical: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple-classical.yaml"}
-  local-Microsoft-domain: {type: http, interval: 43200, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Microsoft-domain.mrs"}
-  local-Spotify-domain: {type: http, interval: 43200, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Spotify-domain.mrs"}
-  local-Spotify-ipcidr: {type: http, interval: 43200, behavior: ipcidr, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Spotify-ipcidr.mrs"}
-  local-Google-domain: {type: http, interval: 43200, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Google-domain.mrs"}
-  local-Google-ipcidr: {type: http, interval: 43200, behavior: ipcidr, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Google-ipcidr.mrs"}
-  local-Google-classical: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Google-classical.yaml"}
-  CN_domain: {type: http, interval: 43200, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/CN-domain.mrs"}
-  local-CN-ipcidr: {type: http, interval: 43200, behavior: ipcidr, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/CN-ipcidr.mrs"}
-  local-cncidr-ipcidr: {type: http, interval: 43200, behavior: ipcidr, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/cncidr-ipcidr.mrs"}
-  local-Global-domain: {type: http, interval: 43200, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Global-domain.mrs"}
+  local-Telegram: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Telegram.yaml"}
+  local-Paypal: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Paypal.yaml"}
+  local-X: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/X.yaml"}
+  local-AI: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/AI.yaml"}
+  local-Apple: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple.yaml"}
+  local-Microsoft: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Microsoft.yaml"}
+  local-Spotify: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Spotify.yaml"}
+  local-Google: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Google.yaml"}
+  local-CN: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/CN.yaml"}
+  local-cncidr: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/cncidr.yaml"}
+  local-Global: {type: http, interval: 43200, behavior: classical, format: yaml, url: "https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Global.yaml"}
 #域名类
   Private_domain:
     <<: *domain
