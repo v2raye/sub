@@ -1,22 +1,18 @@
 # AI - Surge Rule Set
-# Updated: 2026-12-07
+# Updated: 2026-12-11
 
 DOMAIN,cdn.openaimerge.com
 DOMAIN,chatgpt.livekit.cloud
-DOMAIN,xai.chronosphere.io
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,clau.de
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,claudeusercontent.com
-DOMAIN-SUFFIX,grok.com
-DOMAIN-SUFFIX,grokusercontent.com
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaistatsig.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,openai.com
-DOMAIN-SUFFIX,x.ai
 # BEGIN CHATGPT VOICE
 # Source: https://openai.com/chatgpt-voice.json
 # Snapshot: 2026-12-09T18:33:43.854133+00:00
