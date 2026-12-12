@@ -157,7 +157,7 @@ rule-providers:
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/private.mrs"
   CN_domain:
     <<: *domain
-    url: "https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/CN.mrs"
+    url: "https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/CN-domain.mrs"
   Samsung_domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/Samsung.mrs"
