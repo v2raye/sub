@@ -328,6 +328,10 @@ def emit(stage, name, groups):
     source = stage.parent / (name + ".input.yaml")
     source.write_text(yaml.safe_dump({"payload": groups[kind]}))
     run_convert(kind, source, path.with_suffix(".mrs"))
+    if kind == "domain" and groups.get("ipcidr"):
+        source.write_text(yaml.safe_dump({"payload": groups["ipcidr"]}))
+        run_convert("ipcidr", source, stage / (name + "-ipcidr.mrs"))
+        log(f"{name}: IP MRS {len(groups['ipcidr'])}")
     log(f"{name}: YAML {len(payload)}, MRS {kind} {len(groups[kind])}")
 
 
@@ -349,6 +353,13 @@ def check_core(stage):
             providers[key] = dict(
                 type="file", behavior=behavior, format=fmt, path=file.name
             )
+            rules.append("RULE-SET," + key + ",DIRECT,no-resolve")
+        if kind == "domain" and any(x.startswith(("IP-CIDR,", "IP-CIDR6,")) for x in payload):
+            key = path.stem + "-ipcidr"
+            file = stage / (key + ".mrs")
+            if not file.stat().st_size:
+                die("empty IP provider " + file.name)
+            providers[key] = dict(type="file", behavior="ipcidr", format="mrs", path=file.name)
             rules.append("RULE-SET," + key + ",DIRECT,no-resolve")
         for line in payload:
             base = line.removesuffix(",no-resolve")
