@@ -43,7 +43,6 @@ DOMAIN-SUFFIX,autocad.com
 DOMAIN-SUFFIX,autodesk.com
 DOMAIN-SUFFIX,autodesk.net
 DOMAIN-SUFFIX,autodesk360.com
-DOMAIN-SUFFIX,autodeskstatic.com
 DOMAIN-SUFFIX,avast.com
 DOMAIN-SUFFIX,avg.com
 DOMAIN-SUFFIX,awsstatic.com
@@ -76,7 +75,6 @@ DOMAIN-SUFFIX,boxcdn.net
 DOMAIN-SUFFIX,brave.com
 DOMAIN-SUFFIX,brew.sh
 DOMAIN-SUFFIX,broadcom.com
-DOMAIN-SUFFIX,broadcomsupport.com
 DOMAIN-SUFFIX,bsky.app
 DOMAIN-SUFFIX,bsky.social
 DOMAIN-SUFFIX,bstarstatic.com
@@ -86,7 +84,6 @@ DOMAIN-SUFFIX,cambridge.org
 DOMAIN-SUFFIX,canonical.com
 DOMAIN-SUFFIX,canva.com
 DOMAIN-SUFFIX,canva.dev
-DOMAIN-SUFFIX,canvacdn.com
 DOMAIN-SUFFIX,capcut.com
 DOMAIN-SUFFIX,capcutapi.com
 DOMAIN-SUFFIX,cbsnews.com
@@ -139,7 +136,6 @@ DOMAIN-SUFFIX,discordapp.com
 DOMAIN-SUFFIX,discordapp.net
 DOMAIN-SUFFIX,disney-plus.net
 DOMAIN-SUFFIX,disneyplus.com
-DOMAIN-SUFFIX,disneypluscdn.com
 DOMAIN-SUFFIX,dler.io
 DOMAIN-SUFFIX,dmcdn.net
 DOMAIN-SUFFIX,dmit.io
@@ -179,7 +175,6 @@ DOMAIN-SUFFIX,fedoraproject.org
 DOMAIN-SUFFIX,figma.app
 DOMAIN-SUFFIX,figma.com
 DOMAIN-SUFFIX,figma.site
-DOMAIN-SUFFIX,figmausercontent.com
 DOMAIN-SUFFIX,firefox.com
 DOMAIN-SUFFIX,flickr.com
 DOMAIN-SUFFIX,flickr.net
@@ -294,7 +289,6 @@ DOMAIN-SUFFIX,mixpanel.com
 DOMAIN-SUFFIX,mojeek.com
 DOMAIN-SUFFIX,moldflow.com
 DOMAIN-SUFFIX,monday.com
-DOMAIN-SUFFIX,mondaycdn.com
 DOMAIN-SUFFIX,mongodb.com
 DOMAIN-SUFFIX,mongodb.net
 DOMAIN-SUFFIX,mozilla.org

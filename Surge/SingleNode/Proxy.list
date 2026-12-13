@@ -19,7 +19,6 @@ DOMAIN,notary-submissions-prod.s3-accelerate.amazonaws.com
 DOMAIN,notary-submissions-prod.s3.us-west-2.amazonaws.com
 DOMAIN,p-events-delivery.akamaized.net
 DOMAIN,paygo.ultra.me
-DOMAIN,paypal.com.fpc.datadome.co
 DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,setup.workos.com
 DOMAIN,time.is
@@ -109,7 +108,6 @@ DOMAIN-SUFFIX,autocad.com
 DOMAIN-SUFFIX,autodesk.com
 DOMAIN-SUFFIX,autodesk.net
 DOMAIN-SUFFIX,autodesk360.com
-DOMAIN-SUFFIX,autodeskstatic.com
 DOMAIN-SUFFIX,avast.com
 DOMAIN-SUFFIX,avg.com
 DOMAIN-SUFFIX,awsstatic.com
@@ -170,7 +168,6 @@ DOMAIN-SUFFIX,braintreeps.com
 DOMAIN-SUFFIX,brave.com
 DOMAIN-SUFFIX,brew.sh
 DOMAIN-SUFFIX,broadcom.com
-DOMAIN-SUFFIX,broadcomsupport.com
 DOMAIN-SUFFIX,brotli.org
 DOMAIN-SUFFIX,bsky.app
 DOMAIN-SUFFIX,bsky.social
@@ -182,7 +179,6 @@ DOMAIN-SUFFIX,cambridge.org
 DOMAIN-SUFFIX,canonical.com
 DOMAIN-SUFFIX,canva.com
 DOMAIN-SUFFIX,canva.dev
-DOMAIN-SUFFIX,canvacdn.com
 DOMAIN-SUFFIX,capcut.com
 DOMAIN-SUFFIX,capcutapi.com
 DOMAIN-SUFFIX,cardinalcommerce.com
@@ -264,7 +260,6 @@ DOMAIN-SUFFIX,discordapp.com
 DOMAIN-SUFFIX,discordapp.net
 DOMAIN-SUFFIX,disney-plus.net
 DOMAIN-SUFFIX,disneyplus.com
-DOMAIN-SUFFIX,disneypluscdn.com
 DOMAIN-SUFFIX,dler.io
 DOMAIN-SUFFIX,dmcdn.net
 DOMAIN-SUFFIX,dmit.io
@@ -317,7 +312,6 @@ DOMAIN-SUFFIX,feedburner.com
 DOMAIN-SUFFIX,figma.app
 DOMAIN-SUFFIX,figma.com
 DOMAIN-SUFFIX,figma.site
-DOMAIN-SUFFIX,figmausercontent.com
 DOMAIN-SUFFIX,filemaker.com
 DOMAIN-SUFFIX,firebase.com
 DOMAIN-SUFFIX,firebase.dev
@@ -586,7 +580,6 @@ DOMAIN-SUFFIX,mojang.com
 DOMAIN-SUFFIX,mojeek.com
 DOMAIN-SUFFIX,moldflow.com
 DOMAIN-SUFFIX,monday.com
-DOMAIN-SUFFIX,mondaycdn.com
 DOMAIN-SUFFIX,mongodb.com
 DOMAIN-SUFFIX,mongodb.net
 DOMAIN-SUFFIX,mozilla.org
@@ -690,7 +683,6 @@ DOMAIN-SUFFIX,paypal-media.com
 DOMAIN-SUFFIX,paypal-merchantloyalty.com
 DOMAIN-SUFFIX,paypal-mktg.com
 DOMAIN-SUFFIX,paypal-prepaid.com
-DOMAIN-SUFFIX,paypal-referral.com
 DOMAIN-SUFFIX,paypal-retail.com
 DOMAIN-SUFFIX,paypal-specialoffers.com
 DOMAIN-SUFFIX,paypal-status.com
@@ -875,7 +867,6 @@ DOMAIN-SUFFIX,spankbang.com
 DOMAIN-SUFFIX,speedtest.net
 DOMAIN-SUFFIX,splashtop.com
 DOMAIN-SUFFIX,spoti.fi
-DOMAIN-SUFFIX,spotify-com.akamaized.net
 DOMAIN-SUFFIX,spotify.com
 DOMAIN-SUFFIX,spotify.link
 DOMAIN-SUFFIX,spotifycdn.com
@@ -980,7 +971,6 @@ DOMAIN-SUFFIX,v2ex.com
 DOMAIN-SUFFIX,v8.dev
 DOMAIN-SUFFIX,venmo-touch.com
 DOMAIN-SUFFIX,venmo.com
-DOMAIN-SUFFIX,venmo.info
 DOMAIN-SUFFIX,venmo.net
 DOMAIN-SUFFIX,venmo.org
 DOMAIN-SUFFIX,vercel.app
