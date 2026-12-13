@@ -1,5 +1,5 @@
 # Google - Surge Rule Set
-# Updated: 2026-12-12
+# Updated: 2026-12-13
 
 DOMAIN-SUFFIX,1e100.net
 DOMAIN-SUFFIX,2mdn.net
@@ -119,6 +119,7 @@ DOMAIN-SUFFIX,snapseed.com
 DOMAIN-SUFFIX,tensorflow.org
 DOMAIN-SUFFIX,tfhub.dev
 DOMAIN-SUFFIX,v8.dev
+DOMAIN-SUFFIX,virustotal.com
 DOMAIN-SUFFIX,waymo.com
 DOMAIN-SUFFIX,waze.com
 DOMAIN-SUFFIX,web.app

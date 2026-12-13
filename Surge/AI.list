@@ -1,5 +1,5 @@
 # AI - Surge Rule Set
-# Updated: 2026-12-11
+# Updated: 2026-12-13
 
 DOMAIN,cdn.openaimerge.com
 DOMAIN,chatgpt.livekit.cloud
@@ -8,6 +8,7 @@ DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,clau.de
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.site
 DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaistatsig.com
