@@ -41,7 +41,6 @@ payload:
 - DOMAIN-SUFFIX,paypal-excelinvoicing.com
 - DOMAIN-SUFFIX,paypal-gift.com
 - DOMAIN-SUFFIX,paypal-gifts.com
-- DOMAIN-SUFFIX,paypal-here.com
 - DOMAIN-SUFFIX,paypal-innovationlab.com
 - DOMAIN-SUFFIX,paypal-integration.com
 - DOMAIN-SUFFIX,paypal-labs.com
@@ -69,11 +68,6 @@ payload:
 - DOMAIN-SUFFIX,paypalcredit.com
 - DOMAIN-SUFFIX,paypalcreditcard.com
 - DOMAIN-SUFFIX,paypalgivingfund.org
-- DOMAIN-SUFFIX,paypalhere.com
-- DOMAIN-SUFFIX,paypalhere.info
-- DOMAIN-SUFFIX,paypalhere.net
-- DOMAIN-SUFFIX,paypalhere.org
-- DOMAIN-SUFFIX,paypalhere.tv
 - DOMAIN-SUFFIX,paypalinc.com
 - DOMAIN-SUFFIX,paypallabs.com
 - DOMAIN-SUFFIX,paypalobjects.com
