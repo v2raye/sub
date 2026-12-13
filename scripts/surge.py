@@ -84,6 +84,43 @@ def voice_update(text):
     return before + "\n".join(block + [end]) + after
 
 
+DATA = Path(__file__).resolve().parent / "direct"
+
+
+def domain_parents(domain):
+    labels = domain.split(".")
+    for index in range(len(labels)):
+        yield ".".join(labels[index:])
+
+
+def merge_direct(local, priority):
+    curated = {line.strip() for line in (DATA / "exclude.txt").read_text().splitlines()
+               if line.strip() and not line.startswith("#")}
+    blocked = {line.split(",")[1] for line in priority if line.startswith("DOMAIN-SUFFIX,")}
+    exact = {line.split(",")[1] for line in priority if line.startswith("DOMAIN,")}
+    combined = []
+    for line in local:
+        if line.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")):
+            if curated.intersection(domain_parents(line.split(",")[1])):
+                continue
+        combined.append(line)
+    snapshot = DATA / "upstream.txt"
+    if snapshot.exists():
+        missing = set((DATA / "unresolved.txt").read_text().splitlines())
+        skip = blocked | curated | missing
+        upstream = snapshot.read_text().splitlines()
+        if len(upstream) < 80000:
+            raise ValueError("Incomplete upstream snapshot")
+        for line in upstream:
+            kind, domain = parse(line)
+            if kind not in ("DOMAIN", "DOMAIN-SUFFIX"):
+                raise ValueError(line)
+            if domain in exact or skip.intersection(domain_parents(domain)):
+                continue
+            combined.append(line)
+    return list(compact(combined))
+
+
 def build(voice=False):
     sources = {p.stem: p.read_text() for p in ROOT.glob("*.list")}
     if set(sources) != SOURCES:
@@ -97,7 +134,7 @@ def build(voice=False):
         if not lines:
             raise ValueError(f"Empty list: {name}")
         groups[dedicated.get(name, "Proxy")].extend(lines)
-    direct = list(compact(groups["Direct"]))
+    direct = merge_direct(groups["Direct"], groups["Proxy"] + groups["Telegram"])
     direct.remove("DOMAIN-SUFFIX,cn")
     direct.append("DOMAIN-SUFFIX,cn")
     proxy = list(compact(groups["Proxy"]))
@@ -121,6 +158,9 @@ def build(voice=False):
     OUTPUT.mkdir(exist_ok=True)
     for name, rules in outputs.items():
         header = f"# Surge {name} | Order: Telegram.list -> Proxy.list -> Direct.list"
+        if name == "Direct" and (DATA / "upstream.txt").exists():
+            header += "\n# Modified domain lists: SukkaW/Surge (AGPL-3.0), Loyalsoldier/surge-rules (GPL-3.0)"
+            header += "\n# Sources and licenses: https://github.com/v2raye/sub/tree/main/scripts/direct"
         (OUTPUT / (name + ".list")).write_text("\n".join([header, *rules, ""]))
         print(name, len(rules))
     if voice:

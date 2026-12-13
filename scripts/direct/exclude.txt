@@ -1,0 +1,41 @@
+# Retired services and old redirects
+mcbbs.net
+mobike.com
+ofo.com
+renren.com
+xiaonei.com
+xiami.com
+xiami.net
+periscope.tv
+pscp.tv
+vine.co
+paypal-here.com
+paypalhere.com
+paypalhere.info
+paypalhere.net
+paypalhere.org
+paypalhere.tv
+# Previously removed after repeated DNS checks
+139yf.com
+apple.com.mwcloudcdn.com
+autodeskstatic.com
+broadcomsupport.com
+canvacdn.com
+cnbeta.com
+disneypluscdn.com
+figmausercontent.com
+lvmama.com
+meituanimg.com
+mondaycdn.com
+paypal-referral.com
+paypal.com.fpc.datadome.co
+spotify-com.akamaized.net
+telegram-cdn.org
+venmo.info
+# Obsolete spelling and previously removed personal endpoints
+cbneta.com
+tims.is
+spotilocal.com
+telega.one
+emby.as174.com
+hxd.bili.rip
