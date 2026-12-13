@@ -13,7 +13,7 @@
 | Spotify.list | Spotify |
 | Paypal.list | PayPal、Fastlane/Braintree、Ultra Mobile 与 Wi-Fi Calling |
 | Global.list | 海外通用服务、Samsung 海外、Sony/PlayStation、原 Porn 清单 |
-| CN.list | 国内服务、微信域名与已保留的明确 IP、Samsung 与 Apple 中国端点 |
+| CN.list | 国内服务、微信域名、Samsung 与 Apple 中国端点 |
 
 建议按 AI → Apple → Microsoft → Telegram → Google → Spotify → X → Paypal → Global → CN 引用，再配置 GEOIP 和 FINAL。专用规则优先于通用规则；Global 中明确列出的 Sony/PlayStation 中国端点优先于 CN 的 `.cn` 兜底。不同清单仍存在通用域名后缀和第三方基础设施的范围重叠。
 
@@ -23,7 +23,7 @@ AI 的语音 IP 标记段由 `python3 scripts/surge.py --voice` 从 [OpenAI 官�
 
 ## 单落地自动维护
 
-只编辑上方十份分类文件。推送到 main 后，[Surge rules](https://github.com/v2raye/sub/actions/workflows/surge-single-node.yml) 将 CN 生成为 Direct（剔除已由 cncidr.txt 覆盖的网段），Telegram 单独生成，其余八份合并为 Proxy。同一策略内去除重复、子域和被完整包含的网段。三个文件一起提交，手改生成文件会被覆盖。按下面顺序引用以保留海外服务的 .cn 例外。
+只编辑上方十份分类文件。推送到 main 后，[Surge rules](https://github.com/v2raye/sub/actions/workflows/surge-single-node.yml) 将 CN 生成为 Direct，Telegram 单独生成，其余八份合并为 Proxy。同一策略内去除重复、子域和被完整包含的网段。三个文件一起提交，手改生成文件会被覆盖。按下面顺序引用以保留海外服务的 .cn 例外。
 
 ```ini
 RULE-SET,https://raw.githubusercontent.com/v2raye/sub/main/Surge/SingleNode/Telegram.list,Telegram
@@ -37,7 +37,7 @@ RULE-SET,https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/rule
 ## 规则维护与检查
 
 - 只调整规则与生成流程，Module 目录不变。顶层十份分类清单和 SingleNode 是两套配置方案，不要混合订阅。
-- CN 已移除旧 IP 前缀关键词和 User-Agent 规则；保留的 CIDR 均规范化并清除包含冗余。未确认归属的 IP 前缀不转换为强制直连网段。
+- CN 维护直连域名。国内 IP 由独立的 cncidr.txt 订阅覆盖。
 - Global 不再将 Amazon AWS、Akamai、CloudFront、Fastly 等共享基础设施整个后缀默认代理；未命中明确域名时由 GEOIP/FINAL 处理。
 - AI 只保留服务专属域名与语音 IP；通用验证码、支付、客服和遥测域名归 Global，`humb.apple.com` 归 Apple。如特定网络出现跨出口问题，应根据实测增加精确例外。
 - Apple 中国域名由 CN 的 `.cn` 兜底，已识别的中国 CDN 域名也归 CN。Apple 的其他域名及 IP 继续由 Apple 策略决定。
