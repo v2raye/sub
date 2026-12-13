@@ -60,6 +60,7 @@ DOMAIN-SUFFIX,amazonvideo.com
 DOMAIN-SUFFIX,amd.com
 DOMAIN-SUFFIX,amplitude.com
 DOMAIN-SUFFIX,ampproject.org
+DOMAIN-SUFFIX,ana.co.jp
 DOMAIN-SUFFIX,android.com
 DOMAIN-SUFFIX,androidify.com
 DOMAIN-SUFFIX,angular.dev
@@ -140,6 +141,7 @@ DOMAIN-SUFFIX,bbc.co.uk
 DOMAIN-SUFFIX,bbc.com
 DOMAIN-SUFFIX,bcvcdn.com
 DOMAIN-SUFFIX,beatsbydre.com
+DOMAIN-SUFFIX,bestbuy.com
 DOMAIN-SUFFIX,bgp.he.net
 DOMAIN-SUFFIX,bgp.tools
 DOMAIN-SUFFIX,bilibili.co
@@ -204,6 +206,7 @@ DOMAIN-SUFFIX,cardinalcommerce.com
 DOMAIN-SUFFIX,carekit.org
 DOMAIN-SUFFIX,carrd.co
 DOMAIN-SUFFIX,catbox.moe
+DOMAIN-SUFFIX,cathaypacific.com
 DOMAIN-SUFFIX,cbsnews.com
 DOMAIN-SUFFIX,cdn-apple.com
 DOMAIN-SUFFIX,cdn-apple.com.akadns.net
@@ -260,6 +263,7 @@ DOMAIN-SUFFIX,coinmarketcap.com
 DOMAIN-SUFFIX,confluence.com
 DOMAIN-SUFFIX,continue.dev
 DOMAIN-SUFFIX,copy.ai
+DOMAIN-SUFFIX,costco.com
 DOMAIN-SUFFIX,coursera.org
 DOMAIN-SUFFIX,crashlytics.com
 DOMAIN-SUFFIX,crates.io
@@ -288,6 +292,7 @@ DOMAIN-SUFFIX,desmos.com
 DOMAIN-SUFFIX,dev.to
 DOMAIN-SUFFIX,deviantart.com
 DOMAIN-SUFFIX,dexscreener.com
+DOMAIN-SUFFIX,dhl.com
 DOMAIN-SUFFIX,dialogflow.com
 DOMAIN-SUFFIX,dify.ai
 DOMAIN-SUFFIX,digitalassetlinks.org
@@ -353,6 +358,7 @@ DOMAIN-SUFFIX,etherscan.io
 DOMAIN-SUFFIX,etsy.com
 DOMAIN-SUFFIX,eu.org
 DOMAIN-SUFFIX,euronews.com
+DOMAIN-SUFFIX,eventbrite.com
 DOMAIN-SUFFIX,evernote.com
 DOMAIN-SUFFIX,exhentai.org
 DOMAIN-SUFFIX,expedia.com
@@ -372,6 +378,7 @@ DOMAIN-SUFFIX,fb.watch
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,fbsbx.com
 DOMAIN-SUFFIX,featureassets.org
+DOMAIN-SUFFIX,fedex.com
 DOMAIN-SUFFIX,fedoraproject.org
 DOMAIN-SUFFIX,feedburner.com
 DOMAIN-SUFFIX,feedly.com
@@ -390,6 +397,7 @@ DOMAIN-SUFFIX,fireworks.ai
 DOMAIN-SUFFIX,fitbit.com
 DOMAIN-SUFFIX,flickr.com
 DOMAIN-SUFFIX,flickr.net
+DOMAIN-SUFFIX,flightradar24.com
 DOMAIN-SUFFIX,flutter.dev
 DOMAIN-SUFFIX,fly.dev
 DOMAIN-SUFFIX,fly.io
@@ -544,6 +552,7 @@ DOMAIN-SUFFIX,ieee.org
 DOMAIN-SUFFIX,ifconfig.co
 DOMAIN-SUFFIX,ifconfig.me
 DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,iherb.com
 DOMAIN-SUFFIX,imdb.com
 DOMAIN-SUFFIX,imgbb.com
 DOMAIN-SUFFIX,imgur.com
@@ -566,6 +575,7 @@ DOMAIN-SUFFIX,itunes-apple.com.akadns.net
 DOMAIN-SUFFIX,itunes.com
 DOMAIN-SUFFIX,itunes.com.edgekey.net
 DOMAIN-SUFFIX,jable.tv
+DOMAIN-SUFFIX,jal.co.jp
 DOMAIN-SUFFIX,japantimes.co.jp
 DOMAIN-SUFFIX,jasper.ai
 DOMAIN-SUFFIX,java.com
@@ -625,6 +635,7 @@ DOMAIN-SUFFIX,ls-apple.com.akadns.net
 DOMAIN-SUFFIX,ls.apple.com.edgesuite.net
 DOMAIN-SUFFIX,lscr.io
 DOMAIN-SUFFIX,ltn.com.tw
+DOMAIN-SUFFIX,lu.ma
 DOMAIN-SUFFIX,luma.ai
 DOMAIN-SUFFIX,lumalabs.ai
 DOMAIN-SUFFIX,lync.com
@@ -649,6 +660,8 @@ DOMAIN-SUFFIX,medium.systems
 DOMAIN-SUFFIX,meet.new
 DOMAIN-SUFFIX,mega.co.nz
 DOMAIN-SUFFIX,mega.nz
+DOMAIN-SUFFIX,mercari.com
+DOMAIN-SUFFIX,mercari.jp
 DOMAIN-SUFFIX,messenger.com
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,meta.com
@@ -711,6 +724,7 @@ DOMAIN-SUFFIX,nest.com
 DOMAIN-SUFFIX,netflix.com
 DOMAIN-SUFFIX,netlify.app
 DOMAIN-SUFFIX,netlify.com
+DOMAIN-SUFFIX,newegg.com
 DOMAIN-SUFFIX,newrelic.com
 DOMAIN-SUFFIX,newyorker.com
 DOMAIN-SUFFIX,nextdns.io
@@ -945,10 +959,12 @@ DOMAIN-SUFFIX,shopifycdn.com
 DOMAIN-SUFFIX,shotgridsoftware.com
 DOMAIN-SUFFIX,signal.me
 DOMAIN-SUFFIX,signal.org
+DOMAIN-SUFFIX,singaporeair.com
 DOMAIN-SUFFIX,sketch.com
 DOMAIN-SUFFIX,sketchbook.com
 DOMAIN-SUFFIX,skype.com
 DOMAIN-SUFFIX,skype.net
+DOMAIN-SUFFIX,skyscanner.com
 DOMAIN-SUFFIX,slack-edge.com
 DOMAIN-SUFFIX,slack-files.com
 DOMAIN-SUFFIX,slack-imgs.com
@@ -1004,6 +1020,7 @@ DOMAIN-SUFFIX,steampowered.com
 DOMAIN-SUFFIX,steamserver.net
 DOMAIN-SUFFIX,steamstatic.com
 DOMAIN-SUFFIX,steamusercontent.com
+DOMAIN-SUFFIX,stockx.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,stripe.network
 DOMAIN-SUFFIX,sub.store
@@ -1023,6 +1040,7 @@ DOMAIN-SUFFIX,sync.com
 DOMAIN-SUFFIX,synology.com
 DOMAIN-SUFFIX,t.co
 DOMAIN-SUFFIX,t66y.com
+DOMAIN-SUFFIX,tabelog.com
 DOMAIN-SUFFIX,tailscale.com
 DOMAIN-SUFFIX,taipeitimes.com
 DOMAIN-SUFFIX,teamviewer.com
@@ -1103,8 +1121,10 @@ DOMAIN-SUFFIX,ultramobile.com
 DOMAIN-SUFFIX,unpkg.com
 DOMAIN-SUFFIX,unrealengine.com
 DOMAIN-SUFFIX,unsplash.com
+DOMAIN-SUFFIX,ups.com
 DOMAIN-SUFFIX,urbandictionary.com
 DOMAIN-SUFFIX,usercontent.microsoft
+DOMAIN-SUFFIX,usps.com
 DOMAIN-SUFFIX,uvnv.com
 DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,v2ex.com
@@ -1135,6 +1155,7 @@ DOMAIN-SUFFIX,vscode.dev
 DOMAIN-SUFFIX,vsstatic.com
 DOMAIN-SUFFIX,vultr.com
 DOMAIN-SUFFIX,wa.me
+DOMAIN-SUFFIX,walmart.com
 DOMAIN-SUFFIX,wandb.ai
 DOMAIN-SUFFIX,warp.dev
 DOMAIN-SUFFIX,washingtonpost.com
@@ -1198,6 +1219,7 @@ DOMAIN-SUFFIX,yahoo.co.jp
 DOMAIN-SUFFIX,yahoo.com
 DOMAIN-SUFFIX,yarnpkg.com
 DOMAIN-SUFFIX,ycombinator.com
+DOMAIN-SUFFIX,yelp.com
 DOMAIN-SUFFIX,yimg.jp
 DOMAIN-SUFFIX,youtu.be
 DOMAIN-SUFFIX,youtube-nocookie.com
