@@ -1,5 +1,5 @@
 # Apple - Surge Rule Set
-# Updated: 2026-12-12
+# Updated: 2026-12-13
 
 DOMAIN,appldnld.apple.com.edgesuite.net
 DOMAIN,apple-relay.cloudflare.com
@@ -55,6 +55,7 @@ DOMAIN-SUFFIX,macosforge.org
 DOMAIN-SUFFIX,me.com
 DOMAIN-SUFFIX,musickit.net
 DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,organicfruitapps.com
 DOMAIN-SUFFIX,origin-apple.com.akadns.net
 DOMAIN-SUFFIX,pixelmator.com
 DOMAIN-SUFFIX,push-apple.com.akadns.net

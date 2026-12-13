@@ -4,7 +4,9 @@
 DOMAIN,cdn.openaimerge.com
 DOMAIN,chatgpt.livekit.cloud
 DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,chat.com
 DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,chatgpt.site
 DOMAIN-SUFFIX,clau.de
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
