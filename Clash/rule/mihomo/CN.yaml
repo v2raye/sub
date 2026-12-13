@@ -15,7 +15,6 @@ payload:
 - DOMAIN-SUFFIX,127.net
 - DOMAIN-SUFFIX,139.com
 - DOMAIN-SUFFIX,139cloud.com
-- DOMAIN-SUFFIX,139yf.com
 - DOMAIN-SUFFIX,163.com
 - DOMAIN-SUFFIX,163yun.com
 - DOMAIN-SUFFIX,1688.com
@@ -81,7 +80,6 @@ payload:
 - DOMAIN-SUFFIX,api.mijia.tech
 - DOMAIN-SUFFIX,appchina.com
 - DOMAIN-SUFFIX,appinn.com
-- DOMAIN-SUFFIX,apple.com.mwcloudcdn.com
 - DOMAIN-SUFFIX,apple.com.mwcname.com
 - DOMAIN-SUFFIX,apzones.com
 - DOMAIN-SUFFIX,autonavi.com
@@ -176,7 +174,6 @@ payload:
 - DOMAIN-SUFFIX,cmbchina.com
 - DOMAIN-SUFFIX,cmbimg.com
 - DOMAIN-SUFFIX,cmu1h.com
-- DOMAIN-SUFFIX,cnbeta.com
 - DOMAIN-SUFFIX,cnbetacdn.com
 - DOMAIN-SUFFIX,cnblogs.com
 - DOMAIN-SUFFIX,cnki.net
@@ -371,7 +368,6 @@ payload:
 - DOMAIN-SUFFIX,luckyair.net
 - DOMAIN-SUFFIX,lufax.com
 - DOMAIN-SUFFIX,lufaxcdn.com
-- DOMAIN-SUFFIX,lvmama.com
 - DOMAIN-SUFFIX,lxjttc.com
 - DOMAIN-SUFFIX,ly.com
 - DOMAIN-SUFFIX,maimai.com
@@ -380,7 +376,6 @@ payload:
 - DOMAIN-SUFFIX,meitu.com
 - DOMAIN-SUFFIX,meituan.com
 - DOMAIN-SUFFIX,meituan.net
-- DOMAIN-SUFFIX,meituanimg.com
 - DOMAIN-SUFFIX,meitudata.com
 - DOMAIN-SUFFIX,meituxiuxiu.com
 - DOMAIN-SUFFIX,meizu.com
