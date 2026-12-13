@@ -23,12 +23,13 @@ AI 的语音 IP 标记段由 `python3 scripts/surge.py --voice` 从 [OpenAI 官�
 
 ## 单落地自动维护
 
-只编辑上方十份分类文件。推送到 main 后，[Surge rules](https://github.com/v2raye/sub/actions/workflows/surge-single-node.yml) 将 CN 生成为 Direct，Telegram 单独生成，其余八份合并为 Proxy。同一策略内去除重复、子域和被完整包含的网段。三个文件一起提交，手改生成文件会被覆盖。按下面顺序引用以保留海外服务的 .cn 例外。
+只编辑上方十份分类文件。推送到 main 后，[Surge rules](https://github.com/v2raye/sub/actions/workflows/surge-single-node.yml) 将 CN 生成为 Direct（剔除已由 cncidr.txt 覆盖的网段），Telegram 单独生成，其余八份合并为 Proxy。同一策略内去除重复、子域和被完整包含的网段。三个文件一起提交，手改生成文件会被覆盖。按下面顺序引用以保留海外服务的 .cn 例外。
 
 ```ini
 RULE-SET,https://raw.githubusercontent.com/v2raye/sub/main/Surge/SingleNode/Telegram.list,Telegram
 RULE-SET,https://raw.githubusercontent.com/v2raye/sub/main/Surge/SingleNode/Proxy.list,统一代理
 RULE-SET,https://raw.githubusercontent.com/v2raye/sub/main/Surge/SingleNode/Direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/cncidr.txt,DIRECT,no-resolve
 ```
 
 北京时间每天 04:23 计划更新语音，每周日 04:40 计划检查 DNS。查看运行摘要中的异常列表，人工核实后编辑源清单。Run workflow 可以分别勾选语音更新和 DNS 检查。

@@ -15,6 +15,23 @@ VOICE = "https://openai.com/chatgpt-voice.json"
 CALLING = "AND,((PROTOCOL,UDP),(OR,((DEST-PORT,500),(DEST-PORT,4500))),(IP-CIDR,208.54.0.0/16,no-resolve))"
 
 
+# Covering networks verified in Loyalsoldier release/ruleset/cncidr.txt on 2026-12-12.
+# Limit this exclusion to SingleNode Direct. Clash also consumes the source CN.list.
+DIRECT_COVERAGE = tuple(ipaddress.ip_network(prefix) for prefix in (
+    "111.0.0.0/10", "112.0.0.0/10", "121.8.0.0/13", "2402:4e00::/32",
+    "2408:80f1::/42", "2408:8710::/30", "2408:8752::/32", "2408:8756::/31",
+    "2408:8762::/31", "2409:8000::/20", "240e:900::/26", "240e:940::/27",
+    "240e:960::/28", "240e:97c::/32", "240e:97d::/33", "240e:97e::/31", "240e::/21",
+))
+
+
+def covered_direct_ip(line):
+    if not line.startswith(("IP-CIDR,", "IP-CIDR6,")):
+        return False
+    _, net = parse(line)
+    return any(net.version == parent.version and net.subnet_of(parent) for parent in DIRECT_COVERAGE)
+
+
 def parse(line):
     kind, value, *options = line.split(",")
     if kind in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"):
@@ -97,7 +114,7 @@ def build(voice=False):
         if not lines:
             raise ValueError(f"Empty list: {name}")
         groups[dedicated.get(name, "Proxy")].extend(lines)
-    direct = list(compact(groups["Direct"]))
+    direct = [line for line in compact(groups["Direct"]) if not covered_direct_ip(line)]
     direct.remove("DOMAIN-SUFFIX,cn")
     direct.append("DOMAIN-SUFFIX,cn")
     proxy = list(compact(groups["Proxy"]))
