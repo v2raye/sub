@@ -1,5 +1,5 @@
 # Apple - Surge Rule Set
-# Updated: 2026-12-07
+# Updated: 2026-12-12
 
 DOMAIN,appldnld.apple.com.edgesuite.net
 DOMAIN,apple-relay.cloudflare.com
@@ -79,5 +79,5 @@ IP-CIDR6,2403:300::/32,no-resolve
 IP-CIDR6,2620:149::/32,no-resolve
 IP-CIDR6,2a01:b740::/32,no-resolve
 IP-CIDR6,2a01:b747::/32,no-resolve
-IP-ASN,6185,no-resolve
 IP-ASN,714,no-resolve
+IP-ASN,6185,no-resolve

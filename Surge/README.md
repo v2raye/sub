@@ -15,7 +15,7 @@
 | Global.list | 海外通用服务、Samsung 海外、Sony/PlayStation、原 Porn 清单 |
 | CN.list | 国内服务、微信域名、Samsung 与 Apple 中国端点 |
 
-建议按 AI → Apple → Microsoft → Telegram → Google → Spotify → X → Paypal → Global → CN 引用，再配置 GEOIP 和 FINAL。专用规则优先于通用规则；Global 中明确列出的 Sony/PlayStation 中国端点优先于 CN 的 `.cn` 兜底。不同清单仍存在通用域名后缀和第三方基础设施的范围重叠。
+建议按 AI → Apple → Microsoft → Telegram → Google → Spotify → X → Paypal → Global → CN 引用，再配置 GEOIP 和 FINAL。专用规则优先于通用规则；Sony/PlayStation 的中国站由 CN 的 `.cn` 兜底。不同清单仍存在通用域名后缀和第三方基础设施的范围重叠。
 
 `YouTube.list` 已更名为 `Google.list`，`ai.list` 已更名为 `AI.list`，引用 URL 必须同步大小写。Samsung、WeChat、Porn 不再作为独立清单。
 
@@ -23,13 +23,14 @@ AI 的语音 IP 标记段由 `python3 scripts/surge.py --voice` 从 [OpenAI 官�
 
 ## 单落地自动维护
 
-只编辑上方十份分类文件。推送到 main 后，[Surge rules](https://github.com/v2raye/sub/actions/workflows/surge-single-node.yml) 将 CN 生成为 Direct，Telegram 单独生成，其余八份合并为 Proxy。同一策略内去除重复、子域和被完整包含的网段。三个文件一起提交，手改生成文件会被覆盖。按下面顺序引用以保留海外服务的 .cn 例外。
+只编辑上方十份分类文件。推送到 main 后，[Surge rules](https://github.com/v2raye/sub/actions/workflows/surge-single-node.yml) 将 CN 生成为 Direct，Telegram 单独生成，其余八份合并为 Proxy。同一策略内去除重复、子域和被完整包含的网段。三个文件一起提交，手改生成文件会被覆盖。按下面顺序引用以保留海外服务的 .cn 例外。SingleNode 依赖 FINAL 统一代理接管 ChatGPT Voice、Spotify 的两个单 IP 及 Apple 17.0.0.0/8 中未被其他规则匹配的流量。分类源文件保留这些 IP。
 
 ```ini
 RULE-SET,https://raw.githubusercontent.com/v2raye/sub/main/Surge/SingleNode/Telegram.list,Telegram
 RULE-SET,https://raw.githubusercontent.com/v2raye/sub/main/Surge/SingleNode/Proxy.list,统一代理
 RULE-SET,https://raw.githubusercontent.com/v2raye/sub/main/Surge/SingleNode/Direct.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/cncidr.txt,DIRECT,no-resolve
+FINAL,统一代理
 ```
 
 北京时间每天 04:23 计划更新语音，每周日 04:40 计划检查 DNS。查看运行摘要中的异常列表，人工核实后编辑源清单。Run workflow 可以分别勾选语音更新和 DNS 检查。
@@ -52,9 +53,9 @@ python3 scripts/surge_dns.py
 
 ## 复查修正
 
-OpenAI 的 cdn.openaimerge.com、chatgpt.livekit.cloud 归 AI，xAI 专属租户端点归 X，pscdn.co 归 Spotify。CN 中明确的海外版服务（Bilibili 国际版、CapCut、Lark、iQIYI 国际版、Kwai、vivo 海外）归 Global。所有 Google 相关域名（含品牌顶级域 `.google`/`.goog`、Gemini、Go 语言官网 `go.dev`/`golang.org` 及中国区广告与静态资源域名 `doubleclick.cn`、`ggpht.cn`、`2mdn-cn.net`、`admob-cn.com`、`app-measurement-cn.com`、`doubleclick-cn.net`、`gstatic-cn.com` 等）统一归 Google；`paypal.cn` 继续归 Paypal。
+OpenAI 的 cdn.openaimerge.com、chatgpt.livekit.cloud 归 AI，xAI 专属租户端点归 X，pscdn.co 归 Spotify。CN 中明确的海外版服务（Bilibili 国际版、CapCut、Lark、iQIYI 国际版、Kwai、vivo 海外）归 Global。Google 保留常用地区入口、Gemini、googleapis.cn、gstatic.cn 和 ggpht.cn。gstatic-cn.com 与 doubleclick.cn 走 CN，paypal.cn 继续归 Paypal。
 
-Wi-Fi Calling 分别匹配 mnc260/mnc240 的普通与 geo ePDG 后缀，后者不在前者的子域范围内。不扩大到整个 3gppnetwork.org 或 T-Mobile，本机合并的 Venmo、Xoom、Hyperwallet 等关联业务归 Paypal。
+Wi-Fi Calling 分别匹配 mnc260/mnc240 的普通与 geo ePDG 后缀，后者不在前者的子域范围内。不扩大到整个 3gppnetwork.org 或 T-Mobile，PayPal 分类聚焦主站、支付验证和 Ultra Mobile。
 
 补充域名参考 v2fly/domain-list-community 的既有服务归属，未整批引入可选金融、交易所、成人或新兴 AI 服务。仅 DNS 异常或疑似拼写错误的存量域名暂不据此删除。
 

@@ -1,13 +1,8 @@
 # Global - Surge Rule Set
-# Updated: 2026-12-11
+# Updated: 2026-12-12
 
 DOMAIN,cdn.usefathom.com
-DOMAIN,cdn.workos.com
-DOMAIN,forwarder.workos.com
-DOMAIN,frontend-apps-multi-region.workos.com
-DOMAIN,images.workoscdn.com
 DOMAIN,rum.browser-intake-datadoghq.com
-DOMAIN,setup.workos.com
 DOMAIN,time.is
 DOMAIN,workos.imgix.net
 DOMAIN-SUFFIX,1password.com
@@ -350,7 +345,6 @@ DOMAIN-SUFFIX,plangrid.com
 DOMAIN-SUFFIX,playstation-cloud.com
 DOMAIN-SUFFIX,playstation-cloud.net
 DOMAIN-SUFFIX,playstation.com
-DOMAIN-SUFFIX,playstation.com.cn
 DOMAIN-SUFFIX,playstation.net
 DOMAIN-SUFFIX,playstationnetwork.com
 DOMAIN-SUFFIX,playstationplus.com
@@ -450,9 +444,7 @@ DOMAIN-SUFFIX,snapchat.com
 DOMAIN-SUFFIX,sndcdn.com
 DOMAIN-SUFFIX,snyk.io
 DOMAIN-SUFFIX,softpedia.com
-DOMAIN-SUFFIX,sony.cn
 DOMAIN-SUFFIX,sony.com
-DOMAIN-SUFFIX,sony.com.cn
 DOMAIN-SUFFIX,sony.jp
 DOMAIN-SUFFIX,sony.net
 DOMAIN-SUFFIX,sonyentertainmentnetwork.com
@@ -460,7 +452,6 @@ DOMAIN-SUFFIX,sonyinteractive.com
 DOMAIN-SUFFIX,sonymobile.com
 DOMAIN-SUFFIX,sonypictures.com
 DOMAIN-SUFFIX,sonyselect.com
-DOMAIN-SUFFIX,sonystyle.com.cn
 DOMAIN-SUFFIX,sophos.com
 DOMAIN-SUFFIX,soundcloud.com
 DOMAIN-SUFFIX,sourceforge.net
@@ -561,6 +552,8 @@ DOMAIN-SUFFIX,wixstatic.com
 DOMAIN-SUFFIX,wolframalpha.com
 DOMAIN-SUFFIX,wordpress.com
 DOMAIN-SUFFIX,workers.dev
+DOMAIN-SUFFIX,workos.com
+DOMAIN-SUFFIX,workoscdn.com
 DOMAIN-SUFFIX,wp.com
 DOMAIN-SUFFIX,wrike.com
 DOMAIN-SUFFIX,wsj.com

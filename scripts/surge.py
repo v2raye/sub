@@ -90,12 +90,25 @@ def build(voice=False):
         raise ValueError(f"Check source lists: {set(sources) ^ SOURCES}")
     if voice:
         sources["AI"] = voice_update(sources["AI"])
+    # SingleNode sends unmatched traffic to the same proxy via FINAL.
+    before, section = sources["AI"].split("# BEGIN CHATGPT VOICE")
+    voice_block, after = section.split("# END CHATGPT VOICE")
+    voice_lines = [line for line in voice_block.splitlines() if line and not line.startswith("#")]
+    if len(voice_lines) < 100 or not all(parse(line)[0] in ("IP-CIDR", "IP-CIDR6") for line in voice_lines):
+        raise ValueError("Invalid voice block")
     groups = {"Direct": [], "Proxy": [], "Telegram": []}
     dedicated = {"CN": "Direct", "Telegram": "Telegram"}
     for name, text in sources.items():
+        if name == "AI":
+            text = before + after
         lines = [s.strip() for s in text.splitlines() if s.strip() and not s.strip().startswith("#")]
         if not lines:
             raise ValueError(f"Empty list: {name}")
+        if name == "Apple":
+            lines = [line for line in lines if line != "IP-CIDR,17.0.0.0/8,no-resolve"]
+        if name == "Spotify":
+            lines = [line for line in lines if line not in (
+                "IP-CIDR,35.186.224.47/32,no-resolve", "IP-CIDR,104.154.127.126/32,no-resolve")]
         groups[dedicated.get(name, "Proxy")].extend(lines)
     direct = list(compact(groups["Direct"]))
     direct.remove("DOMAIN-SUFFIX,cn")
@@ -109,15 +122,13 @@ def build(voice=False):
         if conflicts:
             raise ValueError(f"Conflicting rules in {name}: {sorted(conflicts)}")
         seen.update(rules)
-    for line in ("DOMAIN-SUFFIX,yn-tcm-hospital.com", "DOMAIN-SUFFIX,kmjt.net"):
+    for line in ("DOMAIN-SUFFIX,yn-tcm-hospital.com", "DOMAIN-SUFFIX,kmjt.net", "DOMAIN-SUFFIX,gstatic-cn.com"):
         if line not in direct:
             raise ValueError(line)
     for line in (CALLING, "DOMAIN-SUFFIX,ultramobile.com", "DOMAIN-SUFFIX,paypal.cn",
-                 "DOMAIN-SUFFIX,google.cn", "DOMAIN-SUFFIX,sony.cn"):
+                 "DOMAIN-SUFFIX,google.cn", "DOMAIN-SUFFIX,workos.com", "DOMAIN-SUFFIX,workoscdn.com"):
         if line not in proxy:
             raise ValueError(line)
-    if sources["AI"].count("IP-CIDR") < 100:
-        raise ValueError("Missing voice data")
     OUTPUT.mkdir(exist_ok=True)
     for name, rules in outputs.items():
         header = f"# Surge {name} | Order: Telegram.list -> Proxy.list -> Direct.list"
