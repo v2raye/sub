@@ -1,4 +1,4 @@
-"""Build the two Surge subscriptions from the top-level lists."""
+"""Build the three Surge subscriptions from the top-level lists."""
 import argparse
 import ipaddress
 import json
@@ -90,18 +90,25 @@ def build(voice=False):
         raise ValueError(f"Check source lists: {set(sources) ^ SOURCES}")
     if voice:
         sources["AI"] = voice_update(sources["AI"])
-    groups = {"Direct": [], "Proxy": []}
+    groups = {"Direct": [], "Proxy": [], "Telegram": []}
+    dedicated = {"CN": "Direct", "Telegram": "Telegram"}
     for name, text in sources.items():
         lines = [s.strip() for s in text.splitlines() if s.strip() and not s.strip().startswith("#")]
         if not lines:
             raise ValueError(f"Empty list: {name}")
-        groups["Direct" if name == "CN" else "Proxy"].extend(lines)
+        groups[dedicated.get(name, "Proxy")].extend(lines)
     direct = list(compact(groups["Direct"]))
     direct.remove("DOMAIN-SUFFIX,cn")
     direct.append("DOMAIN-SUFFIX,cn")
     proxy = list(compact(groups["Proxy"]))
-    if set(direct).intersection(proxy):
-        raise ValueError("Conflicting Direct and Proxy rules")
+    telegram = list(compact(groups["Telegram"]))
+    outputs = {"Telegram": telegram, "Proxy": proxy, "Direct": direct}
+    seen = set()
+    for name, rules in outputs.items():
+        conflicts = seen.intersection(rules)
+        if conflicts:
+            raise ValueError(f"Conflicting rules in {name}: {sorted(conflicts)}")
+        seen.update(rules)
     for line in ("DOMAIN-SUFFIX,yn-tcm-hospital.com", "DOMAIN-SUFFIX,kmjt.net"):
         if line not in direct:
             raise ValueError(line)
@@ -112,8 +119,8 @@ def build(voice=False):
     if sources["AI"].count("IP-CIDR") < 100:
         raise ValueError("Missing voice data")
     OUTPUT.mkdir(exist_ok=True)
-    for name, rules in [("Direct", direct), ("Proxy", proxy)]:
-        header = f"# Surge {name} | Match Proxy.list before Direct.list"
+    for name, rules in outputs.items():
+        header = f"# Surge {name} | Order: Telegram.list -> Proxy.list -> Direct.list"
         (OUTPUT / (name + ".list")).write_text("\n".join([header, *rules, ""]))
         print(name, len(rules))
     if voice:

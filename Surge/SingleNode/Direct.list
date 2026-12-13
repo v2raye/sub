@@ -1,4 +1,4 @@
-# Surge Direct | Match Proxy.list before Direct.list
+# Surge Direct | Order: Telegram.list -> Proxy.list -> Direct.list
 DOMAIN,ossclient.bwton.com
 DOMAIN,slife.xy-asia.com
 DOMAIN,upos-hz-mirrorakam.akamaized.net

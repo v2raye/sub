@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: main
-      - name: Build and validate both subscriptions
+      - name: Build and validate three subscriptions
         env:
           VOICE: ${{ github.event_name == 'schedule' || inputs.voice }}
         run: |
@@ -58,7 +58,7 @@ jobs:
           else
             python3 scripts/surge.py
           fi
-          git add Surge/AI.list Surge/SingleNode/{Direct,Proxy}.list
+          git add Surge/AI.list Surge/SingleNode/{Direct,Proxy,Telegram}.list
           python3 scripts/surge.py
           git diff --exit-code -- Surge/SingleNode
           git diff --cached --check

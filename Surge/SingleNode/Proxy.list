@@ -1,4 +1,4 @@
-# Surge Proxy | Match Proxy.list before Direct.list
+# Surge Proxy | Order: Telegram.list -> Proxy.list -> Direct.list
 DOMAIN,appldnld.apple.com.edgesuite.net
 DOMAIN,apple-relay.fastly-edge.com
 DOMAIN,audio-ak-spotify-com.akamaized.net
@@ -190,7 +190,6 @@ DOMAIN-SUFFIX,carekit.org
 DOMAIN-SUFFIX,cbsnews.com
 DOMAIN-SUFFIX,cdn-apple.com
 DOMAIN-SUFFIX,cdn-apple.com.akadns.net
-DOMAIN-SUFFIX,cdn-telegram.org
 DOMAIN-SUFFIX,cdn77.com
 DOMAIN-SUFFIX,cdninstagram.com
 DOMAIN-SUFFIX,centos.org
@@ -230,9 +229,7 @@ DOMAIN-SUFFIX,cnn.com
 DOMAIN-SUFFIX,coda.io
 DOMAIN-SUFFIX,codeium.com
 DOMAIN-SUFFIX,cohere.com
-DOMAIN-SUFFIX,comments.app
 DOMAIN-SUFFIX,confluence.com
-DOMAIN-SUFFIX,contest.com
 DOMAIN-SUFFIX,continue.dev
 DOMAIN-SUFFIX,copy.ai
 DOMAIN-SUFFIX,crashlytics.com
@@ -339,7 +336,6 @@ DOMAIN-SUFFIX,force.com
 DOMAIN-SUFFIX,foreignpolicy.com
 DOMAIN-SUFFIX,fosshub.com
 DOMAIN-SUFFIX,foundationdb.org
-DOMAIN-SUFFIX,fragment.com
 DOMAIN-SUFFIX,framer.com
 DOMAIN-SUFFIX,france24.com
 DOMAIN-SUFFIX,freshdesk.com
@@ -448,7 +444,6 @@ DOMAIN-SUFFIX,gotomeeting.com
 DOMAIN-SUFFIX,gotowebinar.com
 DOMAIN-SUFFIX,grammarly.com
 DOMAIN-SUFFIX,grammarly.io
-DOMAIN-SUFFIX,graph.org
 DOMAIN-SUFFIX,gravatar.com
 DOMAIN-SUFFIX,greasyfork.org
 DOMAIN-SUFFIX,grok.com
@@ -767,7 +762,6 @@ DOMAIN-SUFFIX,python.org
 DOMAIN-SUFFIX,pythonhosted.org
 DOMAIN-SUFFIX,quay.io
 DOMAIN-SUFFIX,quillbot.com
-DOMAIN-SUFFIX,quiz.directory
 DOMAIN-SUFFIX,quora.com
 DOMAIN-SUFFIX,qwant.com
 DOMAIN-SUFFIX,r2.dev
@@ -901,7 +895,6 @@ DOMAIN-SUFFIX,steampowered.com
 DOMAIN-SUFFIX,steamserver.net
 DOMAIN-SUFFIX,steamstatic.com
 DOMAIN-SUFFIX,steamusercontent.com
-DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,stripe.network
 DOMAIN-SUFFIX,sub.store
@@ -920,24 +913,14 @@ DOMAIN-SUFFIX,symantec.com
 DOMAIN-SUFFIX,symantecliveupdate.com
 DOMAIN-SUFFIX,sync.com
 DOMAIN-SUFFIX,t.co
-DOMAIN-SUFFIX,t.me
 DOMAIN-SUFFIX,t66y.com
 DOMAIN-SUFFIX,tailscale.com
 DOMAIN-SUFFIX,taipeitimes.com
-DOMAIN-SUFFIX,tdesktop.com
 DOMAIN-SUFFIX,teamviewer.com
-DOMAIN-SUFFIX,telegra.ph
-DOMAIN-SUFFIX,telegram-cdn.org
-DOMAIN-SUFFIX,telegram.dog
-DOMAIN-SUFFIX,telegram.me
-DOMAIN-SUFFIX,telegram.org
-DOMAIN-SUFFIX,telegram.space
-DOMAIN-SUFFIX,telesco.pe
 DOMAIN-SUFFIX,tellapart.com
 DOMAIN-SUFFIX,tensorflow.org
 DOMAIN-SUFFIX,terraform.io
 DOMAIN-SUFFIX,tfhub.dev
-DOMAIN-SUFFIX,tg.dev
 DOMAIN-SUFFIX,theatlantic.com
 DOMAIN-SUFFIX,theguardian.com
 DOMAIN-SUFFIX,theverge.com
@@ -951,7 +934,6 @@ DOMAIN-SUFFIX,time.com
 DOMAIN-SUFFIX,tinkercad.com
 DOMAIN-SUFFIX,tmblr.co
 DOMAIN-SUFFIX,todoist.com
-DOMAIN-SUFFIX,ton.org
 DOMAIN-SUFFIX,toolbox.app
 DOMAIN-SUFFIX,torproject.org
 DOMAIN-SUFFIX,tospotify.com
@@ -987,7 +969,6 @@ DOMAIN-SUFFIX,twtrdns.net
 DOMAIN-SUFFIX,twttr.com
 DOMAIN-SUFFIX,twttr.net
 DOMAIN-SUFFIX,twvid.com
-DOMAIN-SUFFIX,tx.me
 DOMAIN-SUFFIX,ubuntu.com
 DOMAIN-SUFFIX,ultramobile.com
 DOMAIN-SUFFIX,unpkg.com
@@ -1141,7 +1122,6 @@ IP-CIDR,4.245.198.13/32,no-resolve
 IP-CIDR,4.246.114.35/32,no-resolve
 IP-CIDR,4.255.183.181/32,no-resolve
 IP-CIDR,4.255.228.31/32,no-resolve
-IP-CIDR,5.28.192.0/18,no-resolve
 IP-CIDR,8.8.4.4/32,no-resolve
 IP-CIDR,8.8.8.8/32,no-resolve
 IP-CIDR,9.160.35.238/32,no-resolve
@@ -1786,14 +1766,6 @@ IP-CIDR,85.211.245.237/32,no-resolve
 IP-CIDR,85.211.247.9/32,no-resolve
 IP-CIDR,85.211.247.42/32,no-resolve
 IP-CIDR,85.211.248.220/32,no-resolve
-IP-CIDR,91.105.192.0/23,no-resolve
-IP-CIDR,91.108.4.0/22,no-resolve
-IP-CIDR,91.108.8.0/22,no-resolve
-IP-CIDR,91.108.12.0/22,no-resolve
-IP-CIDR,91.108.16.0/22,no-resolve
-IP-CIDR,91.108.20.0/22,no-resolve
-IP-CIDR,91.108.56.0/22,no-resolve
-IP-CIDR,95.161.64.0/20,no-resolve
 IP-CIDR,102.37.57.54/32,no-resolve
 IP-CIDR,103.252.112.0/22,no-resolve
 IP-CIDR,104.42.63.110/32,no-resolve
@@ -1868,7 +1840,6 @@ IP-CIDR,139.178.128.0/18,no-resolve
 IP-CIDR,144.178.0.0/19,no-resolve
 IP-CIDR,144.178.36.0/22,no-resolve
 IP-CIDR,144.178.48.0/20,no-resolve
-IP-CIDR,149.154.160.0/20,no-resolve
 IP-CIDR,157.55.172.231/32,no-resolve
 IP-CIDR,158.158.7.57/32,no-resolve
 IP-CIDR,158.158.7.114/32,no-resolve
@@ -1969,7 +1940,6 @@ IP-CIDR,172.213.138.180/32,no-resolve
 IP-CIDR,172.214.226.198/32,no-resolve
 IP-CIDR,172.214.254.250/32,no-resolve
 IP-CIDR,172.215.136.137/32,no-resolve
-IP-CIDR,185.76.151.0/24,no-resolve
 IP-CIDR,188.64.224.0/21,no-resolve
 IP-CIDR,191.232.51.120/32,no-resolve
 IP-CIDR,191.232.190.216/32,no-resolve
@@ -1988,10 +1958,6 @@ IP-CIDR,199.59.148.0/22,no-resolve
 IP-CIDR,199.96.56.0/23,no-resolve
 IP-CIDR,202.160.128.0/22,no-resolve
 IP-CIDR,205.180.175.0/24,no-resolve
-IP-CIDR6,2001:67c:4e8::/48,no-resolve
-IP-CIDR6,2001:b28:f23c::/48,no-resolve
-IP-CIDR6,2001:b28:f23d::/48,no-resolve
-IP-CIDR6,2001:b28:f23f::/48,no-resolve
 IP-CIDR6,2001:4860:4860::8844/128,no-resolve
 IP-CIDR6,2001:4860:4860::8888/128,no-resolve
 IP-CIDR6,2400:6680:f000::/36,no-resolve
@@ -2001,7 +1967,6 @@ IP-CIDR6,2620:149::/32,no-resolve
 IP-CIDR6,2a01:b740::/32,no-resolve
 IP-CIDR6,2a01:b747::/32,no-resolve
 IP-CIDR6,2a04:9d40:f000::/36,no-resolve
-IP-CIDR6,2a0a:f280::/32,no-resolve
 IP-ASN,714,no-resolve
 IP-ASN,6185,no-resolve
 IP-ASN,15169,no-resolve

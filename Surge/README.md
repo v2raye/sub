@@ -23,9 +23,10 @@ AI 的语音 IP 标记段由 `python3 scripts/surge.py --voice` 从 [OpenAI 官�
 
 ## 单落地自动维护
 
-只编辑上方十份分类文件。推送到 main 后，[Surge rules](https://github.com/v2raye/sub/actions/workflows/surge-single-node.yml) 将 CN 合并为 Direct，其余九份合并为 Proxy。同一策略内去除重复、子域和被完整包含的网段。两个文件一起提交，手改生成文件会被覆盖。按下面顺序引用以保留海外服务的 .cn 例外。
+只编辑上方十份分类文件。推送到 main 后，[Surge rules](https://github.com/v2raye/sub/actions/workflows/surge-single-node.yml) 将 CN 生成为 Direct，Telegram 单独生成，其余八份合并为 Proxy。同一策略内去除重复、子域和被完整包含的网段。三个文件一起提交，手改生成文件会被覆盖。按下面顺序引用以保留海外服务的 .cn 例外。
 
 ```ini
+RULE-SET,https://raw.githubusercontent.com/v2raye/sub/main/Surge/SingleNode/Telegram.list,Telegram
 RULE-SET,https://raw.githubusercontent.com/v2raye/sub/main/Surge/SingleNode/Proxy.list,统一代理
 RULE-SET,https://raw.githubusercontent.com/v2raye/sub/main/Surge/SingleNode/Direct.list,DIRECT
 ```
