@@ -117,6 +117,7 @@ payload:
 - DOMAIN-SUFFIX,tensorflow.org
 - DOMAIN-SUFFIX,tfhub.dev
 - DOMAIN-SUFFIX,v8.dev
+- DOMAIN-SUFFIX,virustotal.com
 - DOMAIN-SUFFIX,waymo.com
 - DOMAIN-SUFFIX,waze.com
 - DOMAIN-SUFFIX,web.app
