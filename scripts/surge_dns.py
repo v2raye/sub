@@ -10,13 +10,13 @@ from surge import ROOT, parse
 local = threading.local()
 
 
-def query(domain, host, path, record_type="A"):
+def query(domain, host, path):
     for _ in range(2):
         try:
             if not hasattr(local, host):
                 setattr(local, host, http.client.HTTPSConnection(host, timeout=8))
             connection = getattr(local, host)
-            connection.request("GET", f"{path}?name={domain}&type={record_type}",
+            connection.request("GET", f"{path}?name={domain}&type=A",
                                headers={"Accept": "application/dns-json"})
             response = connection.getresponse()
             payload = response.read()
