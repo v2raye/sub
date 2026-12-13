@@ -6,6 +6,7 @@ DOMAIN,cdn.usefathom.com
 DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,time.is
 DOMAIN,workos.imgix.net
+DOMAIN-SUFFIX,18comic.vip
 DOMAIN-SUFFIX,1password.ca
 DOMAIN-SUFFIX,1password.com
 DOMAIN-SUFFIX,1password.community
@@ -240,6 +241,8 @@ DOMAIN-SUFFIX,dler.io
 DOMAIN-SUFFIX,dlsite.com
 DOMAIN-SUFFIX,dmcdn.net
 DOMAIN-SUFFIX,dmit.io
+DOMAIN-SUFFIX,dmm.co.jp
+DOMAIN-SUFFIX,dmm.com
 DOMAIN-SUFFIX,dnschecker.org
 DOMAIN-SUFFIX,dnsleaktest.com
 DOMAIN-SUFFIX,docker.com
@@ -277,6 +280,7 @@ DOMAIN-SUFFIX,elevenlabs.io
 DOMAIN-SUFFIX,emby.media
 DOMAIN-SUFFIX,epicgames.com
 DOMAIN-SUFFIX,epicgames.dev
+DOMAIN-SUFFIX,eporner.com
 DOMAIN-SUFFIX,eset.com
 DOMAIN-SUFFIX,esm.sh
 DOMAIN-SUFFIX,etherscan.io
@@ -296,6 +300,7 @@ DOMAIN-SUFFIX,fal.ai
 DOMAIN-SUFFIX,fal.media
 DOMAIN-SUFFIX,fanbox.cc
 DOMAIN-SUFFIX,fandom.com
+DOMAIN-SUFFIX,fansly.com
 DOMAIN-SUFFIX,fast.com
 DOMAIN-SUFFIX,fastmail.com
 DOMAIN-SUFFIX,fb.com
@@ -304,6 +309,7 @@ DOMAIN-SUFFIX,fb.watch
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,fbmessenger.com
 DOMAIN-SUFFIX,fbsbx.com
+DOMAIN-SUFFIX,fc2.com
 DOMAIN-SUFFIX,featureassets.org
 DOMAIN-SUFFIX,featuregates.org
 DOMAIN-SUFFIX,fedex.com
@@ -366,7 +372,9 @@ DOMAIN-SUFFIX,groq.com
 DOMAIN-SUFFIX,gumroad.com
 DOMAIN-SUFFIX,hackmd.io
 DOMAIN-SUFFIX,hailuoai.video
+DOMAIN-SUFFIX,hanime1.me
 DOMAIN-SUFFIX,hashicorp.com
+DOMAIN-SUFFIX,hath.network
 DOMAIN-SUFFIX,hbo.com
 DOMAIN-SUFFIX,hbogo.com
 DOMAIN-SUFFIX,hbomax.com
@@ -378,6 +386,7 @@ DOMAIN-SUFFIX,herokuapp.com
 DOMAIN-SUFFIX,hetzner.com
 DOMAIN-SUFFIX,heygen.com
 DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,hitomi.la
 DOMAIN-SUFFIX,hk01.com
 DOMAIN-SUFFIX,home-assistant.io
 DOMAIN-SUFFIX,hostloc.com
@@ -430,6 +439,8 @@ DOMAIN-SUFFIX,jal.co.jp
 DOMAIN-SUFFIX,japantimes.co.jp
 DOMAIN-SUFFIX,jasper.ai
 DOMAIN-SUFFIX,java.com
+DOMAIN-SUFFIX,javbus.com
+DOMAIN-SUFFIX,javdb.com
 DOMAIN-SUFFIX,jellyfin.org
 DOMAIN-SUFFIX,jetbrains.com
 DOMAIN-SUFFIX,jetbrains.space
@@ -513,6 +524,7 @@ DOMAIN-SUFFIX,midjourney.com
 DOMAIN-SUFFIX,minimax.io
 DOMAIN-SUFFIX,miro.com
 DOMAIN-SUFFIX,mirostatic.com
+DOMAIN-SUFFIX,missav.ws
 DOMAIN-SUFFIX,mistral.ai
 DOMAIN-SUFFIX,mixpanel.com
 DOMAIN-SUFFIX,modrinth.com
@@ -588,6 +600,7 @@ DOMAIN-SUFFIX,okx.com
 DOMAIN-SUFFIX,ollama.com
 DOMAIN-SUFFIX,one.one.one
 DOMAIN-SUFFIX,onfido.com
+DOMAIN-SUFFIX,onlyfans.com
 DOMAIN-SUFFIX,onrender.com
 DOMAIN-SUFFIX,ooni.org
 DOMAIN-SUFFIX,op.gg
@@ -806,6 +819,7 @@ DOMAIN-SUFFIX,steamserver.net
 DOMAIN-SUFFIX,steamstatic.com
 DOMAIN-SUFFIX,steamusercontent.com
 DOMAIN-SUFFIX,stockx.com
+DOMAIN-SUFFIX,stripchat.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,stripe.network
 DOMAIN-SUFFIX,stripecdn.com
@@ -964,6 +978,7 @@ DOMAIN-SUFFIX,wp.com
 DOMAIN-SUFFIX,wrike.com
 DOMAIN-SUFFIX,wsj.com
 DOMAIN-SUFFIX,xhamster.com
+DOMAIN-SUFFIX,xhcdn.com
 DOMAIN-SUFFIX,xnxx-cdn.com
 DOMAIN-SUFFIX,xnxx.com
 DOMAIN-SUFFIX,xvideos-cdn.com
@@ -974,6 +989,7 @@ DOMAIN-SUFFIX,yarnpkg.com
 DOMAIN-SUFFIX,ycombinator.com
 DOMAIN-SUFFIX,yelp.com
 DOMAIN-SUFFIX,yimg.jp
+DOMAIN-SUFFIX,youporn.com
 DOMAIN-SUFFIX,ypncdn.com
 DOMAIN-SUFFIX,z-library.sk
 DOMAIN-SUFFIX,zaobao.com
