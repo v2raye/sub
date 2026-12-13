@@ -33,6 +33,7 @@ payload:
 - DOMAIN-SUFFIX,amazonvideo.com
 - DOMAIN-SUFFIX,amd.com
 - DOMAIN-SUFFIX,amplitude.com
+- DOMAIN-SUFFIX,ana.co.jp
 - DOMAIN-SUFFIX,anilist.co
 - DOMAIN-SUFFIX,ankiweb.net
 - DOMAIN-SUFFIX,anydesk.com
@@ -71,6 +72,7 @@ payload:
 - DOMAIN-SUFFIX,bbc.co.uk
 - DOMAIN-SUFFIX,bbc.com
 - DOMAIN-SUFFIX,bcvcdn.com
+- DOMAIN-SUFFIX,bestbuy.com
 - DOMAIN-SUFFIX,bgp.he.net
 - DOMAIN-SUFFIX,bgp.tools
 - DOMAIN-SUFFIX,bilibili.co
@@ -121,6 +123,7 @@ payload:
 - DOMAIN-SUFFIX,capcutapi.com
 - DOMAIN-SUFFIX,carrd.co
 - DOMAIN-SUFFIX,catbox.moe
+- DOMAIN-SUFFIX,cathaypacific.com
 - DOMAIN-SUFFIX,cbsnews.com
 - DOMAIN-SUFFIX,cdn77.com
 - DOMAIN-SUFFIX,cdninstagram.com
@@ -156,6 +159,7 @@ payload:
 - DOMAIN-SUFFIX,confluence.com
 - DOMAIN-SUFFIX,continue.dev
 - DOMAIN-SUFFIX,copy.ai
+- DOMAIN-SUFFIX,costco.com
 - DOMAIN-SUFFIX,coursera.org
 - DOMAIN-SUFFIX,crates.io
 - DOMAIN-SUFFIX,creativecloud.com
@@ -180,6 +184,7 @@ payload:
 - DOMAIN-SUFFIX,dev.to
 - DOMAIN-SUFFIX,deviantart.com
 - DOMAIN-SUFFIX,dexscreener.com
+- DOMAIN-SUFFIX,dhl.com
 - DOMAIN-SUFFIX,dify.ai
 - DOMAIN-SUFFIX,digitalocean.com
 - DOMAIN-SUFFIX,dis.gd
@@ -233,6 +238,7 @@ payload:
 - DOMAIN-SUFFIX,etsy.com
 - DOMAIN-SUFFIX,eu.org
 - DOMAIN-SUFFIX,euronews.com
+- DOMAIN-SUFFIX,eventbrite.com
 - DOMAIN-SUFFIX,evernote.com
 - DOMAIN-SUFFIX,exhentai.org
 - DOMAIN-SUFFIX,expedia.com
@@ -252,6 +258,7 @@ payload:
 - DOMAIN-SUFFIX,fbcdn.net
 - DOMAIN-SUFFIX,fbsbx.com
 - DOMAIN-SUFFIX,featureassets.org
+- DOMAIN-SUFFIX,fedex.com
 - DOMAIN-SUFFIX,fedoraproject.org
 - DOMAIN-SUFFIX,feedly.com
 - DOMAIN-SUFFIX,felo.ai
@@ -262,6 +269,7 @@ payload:
 - DOMAIN-SUFFIX,fireworks.ai
 - DOMAIN-SUFFIX,flickr.com
 - DOMAIN-SUFFIX,flickr.net
+- DOMAIN-SUFFIX,flightradar24.com
 - DOMAIN-SUFFIX,fly.dev
 - DOMAIN-SUFFIX,fly.io
 - DOMAIN-SUFFIX,flygarmin.com
@@ -331,6 +339,7 @@ payload:
 - DOMAIN-SUFFIX,ifconfig.co
 - DOMAIN-SUFFIX,ifconfig.me
 - DOMAIN-SUFFIX,ig.me
+- DOMAIN-SUFFIX,iherb.com
 - DOMAIN-SUFFIX,imdb.com
 - DOMAIN-SUFFIX,imgbb.com
 - DOMAIN-SUFFIX,imgur.com
@@ -350,6 +359,7 @@ payload:
 - DOMAIN-SUFFIX,itch.io
 - DOMAIN-SUFFIX,iterm2.com
 - DOMAIN-SUFFIX,jable.tv
+- DOMAIN-SUFFIX,jal.co.jp
 - DOMAIN-SUFFIX,japantimes.co.jp
 - DOMAIN-SUFFIX,jasper.ai
 - DOMAIN-SUFFIX,java.com
@@ -400,6 +410,7 @@ payload:
 - DOMAIN-SUFFIX,lovable.dev
 - DOMAIN-SUFFIX,lscr.io
 - DOMAIN-SUFFIX,ltn.com.tw
+- DOMAIN-SUFFIX,lu.ma
 - DOMAIN-SUFFIX,luma.ai
 - DOMAIN-SUFFIX,lumalabs.ai
 - DOMAIN-SUFFIX,m.me
@@ -418,6 +429,8 @@ payload:
 - DOMAIN-SUFFIX,medium.systems
 - DOMAIN-SUFFIX,mega.co.nz
 - DOMAIN-SUFFIX,mega.nz
+- DOMAIN-SUFFIX,mercari.com
+- DOMAIN-SUFFIX,mercari.jp
 - DOMAIN-SUFFIX,messenger.com
 - DOMAIN-SUFFIX,meta.ai
 - DOMAIN-SUFFIX,meta.com
@@ -452,6 +465,7 @@ payload:
 - DOMAIN-SUFFIX,netflix.com
 - DOMAIN-SUFFIX,netlify.app
 - DOMAIN-SUFFIX,netlify.com
+- DOMAIN-SUFFIX,newegg.com
 - DOMAIN-SUFFIX,newrelic.com
 - DOMAIN-SUFFIX,newyorker.com
 - DOMAIN-SUFFIX,nextdns.io
@@ -638,8 +652,10 @@ payload:
 - DOMAIN-SUFFIX,shotgridsoftware.com
 - DOMAIN-SUFFIX,signal.me
 - DOMAIN-SUFFIX,signal.org
+- DOMAIN-SUFFIX,singaporeair.com
 - DOMAIN-SUFFIX,sketch.com
 - DOMAIN-SUFFIX,sketchbook.com
+- DOMAIN-SUFFIX,skyscanner.com
 - DOMAIN-SUFFIX,slack-edge.com
 - DOMAIN-SUFFIX,slack-files.com
 - DOMAIN-SUFFIX,slack-imgs.com
@@ -687,6 +703,7 @@ payload:
 - DOMAIN-SUFFIX,steamserver.net
 - DOMAIN-SUFFIX,steamstatic.com
 - DOMAIN-SUFFIX,steamusercontent.com
+- DOMAIN-SUFFIX,stockx.com
 - DOMAIN-SUFFIX,stripe.com
 - DOMAIN-SUFFIX,stripe.network
 - DOMAIN-SUFFIX,sub.store
@@ -703,6 +720,7 @@ payload:
 - DOMAIN-SUFFIX,sync.com
 - DOMAIN-SUFFIX,synology.com
 - DOMAIN-SUFFIX,t66y.com
+- DOMAIN-SUFFIX,tabelog.com
 - DOMAIN-SUFFIX,tailscale.com
 - DOMAIN-SUFFIX,taipeitimes.com
 - DOMAIN-SUFFIX,teamviewer.com
@@ -759,7 +777,9 @@ payload:
 - DOMAIN-SUFFIX,unpkg.com
 - DOMAIN-SUFFIX,unrealengine.com
 - DOMAIN-SUFFIX,unsplash.com
+- DOMAIN-SUFFIX,ups.com
 - DOMAIN-SUFFIX,urbandictionary.com
+- DOMAIN-SUFFIX,usps.com
 - DOMAIN-SUFFIX,v0.dev
 - DOMAIN-SUFFIX,v2ex.com
 - DOMAIN-SUFFIX,vercel.app
@@ -780,6 +800,7 @@ payload:
 - DOMAIN-SUFFIX,vrchat.com
 - DOMAIN-SUFFIX,vultr.com
 - DOMAIN-SUFFIX,wa.me
+- DOMAIN-SUFFIX,walmart.com
 - DOMAIN-SUFFIX,wandb.ai
 - DOMAIN-SUFFIX,warp.dev
 - DOMAIN-SUFFIX,washingtonpost.com
@@ -817,6 +838,7 @@ payload:
 - DOMAIN-SUFFIX,yahoo.com
 - DOMAIN-SUFFIX,yarnpkg.com
 - DOMAIN-SUFFIX,ycombinator.com
+- DOMAIN-SUFFIX,yelp.com
 - DOMAIN-SUFFIX,yimg.jp
 - DOMAIN-SUFFIX,ypncdn.com
 - DOMAIN-SUFFIX,z-library.sk
