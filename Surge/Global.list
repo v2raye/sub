@@ -20,11 +20,13 @@ DOMAIN-SUFFIX,adobe.com
 DOMAIN-SUFFIX,adobe.io
 DOMAIN-SUFFIX,adobelogin.com
 DOMAIN-SUFFIX,adtidy.org
+DOMAIN-SUFFIX,adyen.com
 DOMAIN-SUFFIX,agoda.com
 DOMAIN-SUFFIX,ahcdn.com
 DOMAIN-SUFFIX,airbnb.com
 DOMAIN-SUFFIX,airtable.com
 DOMAIN-SUFFIX,aiv-cdn.net
+DOMAIN-SUFFIX,aiv-delivery.net
 DOMAIN-SUFFIX,alfredapp.com
 DOMAIN-SUFFIX,algolia.com
 DOMAIN-SUFFIX,algolianet.com
@@ -35,10 +37,13 @@ DOMAIN-SUFFIX,amazon.com
 DOMAIN-SUFFIX,amazonvideo.com
 DOMAIN-SUFFIX,amd.com
 DOMAIN-SUFFIX,amplitude.com
+DOMAIN-SUFFIX,amzn.to
 DOMAIN-SUFFIX,ana.co.jp
 DOMAIN-SUFFIX,anilist.co
 DOMAIN-SUFFIX,ankiweb.net
 DOMAIN-SUFFIX,anydesk.com
+DOMAIN-SUFFIX,anysphere.co
+DOMAIN-SUFFIX,anysphere.inc
 DOMAIN-SUFFIX,apkmirror.com
 DOMAIN-SUFFIX,apkpure.com
 DOMAIN-SUFFIX,apnews.com
@@ -48,6 +53,7 @@ DOMAIN-SUFFIX,archive.ph
 DOMAIN-SUFFIX,archive.today
 DOMAIN-SUFFIX,archiveofourown.org
 DOMAIN-SUFFIX,archlinux.org
+DOMAIN-SUFFIX,arkoselabs.com
 DOMAIN-SUFFIX,arstechnica.com
 DOMAIN-SUFFIX,arxiv.org
 DOMAIN-SUFFIX,asana.com
@@ -191,6 +197,7 @@ DOMAIN-SUFFIX,dhl.com
 DOMAIN-SUFFIX,dify.ai
 DOMAIN-SUFFIX,digitalocean.com
 DOMAIN-SUFFIX,dis.gd
+DOMAIN-SUFFIX,discomax.com
 DOMAIN-SUFFIX,discord.co
 DOMAIN-SUFFIX,discord.com
 DOMAIN-SUFFIX,discord.gg
@@ -199,6 +206,7 @@ DOMAIN-SUFFIX,discord.media
 DOMAIN-SUFFIX,discord.new
 DOMAIN-SUFFIX,discordapp.com
 DOMAIN-SUFFIX,discordapp.net
+DOMAIN-SUFFIX,discordstatus.com
 DOMAIN-SUFFIX,disney-plus.net
 DOMAIN-SUFFIX,disneyplus.com
 DOMAIN-SUFFIX,dler.io
@@ -219,11 +227,13 @@ DOMAIN-SUFFIX,dssott.com
 DOMAIN-SUFFIX,duck.com
 DOMAIN-SUFFIX,duckduckgo.com
 DOMAIN-SUFFIX,duolingo.com
+DOMAIN-SUFFIX,duosecurity.com
 DOMAIN-SUFFIX,dw.com
 DOMAIN-SUFFIX,dwango.jp
 DOMAIN-SUFFIX,dynadot.com
 DOMAIN-SUFFIX,e-hentai.org
 DOMAIN-SUFFIX,ea.com
+DOMAIN-SUFFIX,easebar.com
 DOMAIN-SUFFIX,ebay.com
 DOMAIN-SUFFIX,ebayimg.com
 DOMAIN-SUFFIX,economist.com
@@ -261,6 +271,7 @@ DOMAIN-SUFFIX,fb.watch
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,fbsbx.com
 DOMAIN-SUFFIX,featureassets.org
+DOMAIN-SUFFIX,featuregates.org
 DOMAIN-SUFFIX,fedex.com
 DOMAIN-SUFFIX,fedoraproject.org
 DOMAIN-SUFFIX,feedly.com
@@ -285,6 +296,9 @@ DOMAIN-SUFFIX,france24.com
 DOMAIN-SUFFIX,freshdesk.com
 DOMAIN-SUFFIX,freshworks.com
 DOMAIN-SUFFIX,ft.com
+DOMAIN-SUFFIX,funcaptcha.com
+DOMAIN-SUFFIX,futu5.com
+DOMAIN-SUFFIX,futunn.com
 DOMAIN-SUFFIX,gaikai.com
 DOMAIN-SUFFIX,galaxyappstore.com
 DOMAIN-SUFFIX,galaxystore.com
@@ -317,7 +331,9 @@ DOMAIN-SUFFIX,hashicorp.com
 DOMAIN-SUFFIX,hbo.com
 DOMAIN-SUFFIX,hbogo.com
 DOMAIN-SUFFIX,hbomax.com
+DOMAIN-SUFFIX,hbomaxcdn.com
 DOMAIN-SUFFIX,hbonow.com
+DOMAIN-SUFFIX,hcaptcha.com
 DOMAIN-SUFFIX,heroku.com
 DOMAIN-SUFFIX,herokuapp.com
 DOMAIN-SUFFIX,hetzner.com
@@ -362,6 +378,7 @@ DOMAIN-SUFFIX,ipleak.net
 DOMAIN-SUFFIX,iq.com
 DOMAIN-SUFFIX,itch.io
 DOMAIN-SUFFIX,iterm2.com
+DOMAIN-SUFFIX,itiger.com
 DOMAIN-SUFFIX,jable.tv
 DOMAIN-SUFFIX,jal.co.jp
 DOMAIN-SUFFIX,japantimes.co.jp
@@ -404,6 +421,7 @@ DOMAIN-SUFFIX,line-apps.com
 DOMAIN-SUFFIX,line-scdn.net
 DOMAIN-SUFFIX,line.me
 DOMAIN-SUFFIX,linear.app
+DOMAIN-SUFFIX,linecorp.com
 DOMAIN-SUFFIX,linktr.ee
 DOMAIN-SUFFIX,linode.com
 DOMAIN-SUFFIX,linux.do
@@ -464,6 +482,7 @@ DOMAIN-SUFFIX,n8n.io
 DOMAIN-SUFFIX,namecheap.com
 DOMAIN-SUFFIX,namesilo.com
 DOMAIN-SUFFIX,nature.com
+DOMAIN-SUFFIX,naver.jp
 DOMAIN-SUFFIX,navionics.com
 DOMAIN-SUFFIX,nbcnews.com
 DOMAIN-SUFFIX,ndmdhs.com
@@ -510,6 +529,7 @@ DOMAIN-SUFFIX,obsidian.md
 DOMAIN-SUFFIX,okta.com
 DOMAIN-SUFFIX,okx.com
 DOMAIN-SUFFIX,ollama.com
+DOMAIN-SUFFIX,onfido.com
 DOMAIN-SUFFIX,onrender.com
 DOMAIN-SUFFIX,ooni.org
 DOMAIN-SUFFIX,op.gg
@@ -543,6 +563,7 @@ DOMAIN-SUFFIX,pinimg.com
 DOMAIN-SUFFIX,pinterest.com
 DOMAIN-SUFFIX,pixeldrain.com
 DOMAIN-SUFFIX,pixiv.net
+DOMAIN-SUFFIX,plaid.com
 DOMAIN-SUFFIX,planetscale.com
 DOMAIN-SUFFIX,plangrid.com
 DOMAIN-SUFFIX,playstation-cloud.com
@@ -611,6 +632,7 @@ DOMAIN-SUFFIX,revenuecat.com
 DOMAIN-SUFFIX,revolut.com
 DOMAIN-SUFFIX,rfa.org
 DOMAIN-SUFFIX,rfi.fr
+DOMAIN-SUFFIX,riotcdn.net
 DOMAIN-SUFFIX,riotgames.com
 DOMAIN-SUFFIX,roblox.com
 DOMAIN-SUFFIX,rockstargames.com
@@ -691,6 +713,7 @@ DOMAIN-SUFFIX,speedtest.net
 DOMAIN-SUFFIX,splashtop.com
 DOMAIN-SUFFIX,springer.com
 DOMAIN-SUFFIX,squarespace.com
+DOMAIN-SUFFIX,ssl-images-amazon.com
 DOMAIN-SUFFIX,sstatic.net
 DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,stablediffusionweb.com
@@ -700,6 +723,8 @@ DOMAIN-SUFFIX,stackoverflow.com
 DOMAIN-SUFFIX,starlink.com
 DOMAIN-SUFFIX,startpage.com
 DOMAIN-SUFFIX,staticflickr.com
+DOMAIN-SUFFIX,statsig.com
+DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,statuspage.io
 DOMAIN-SUFFIX,steamcommunity.com
 DOMAIN-SUFFIX,steamcontent.com
@@ -712,9 +737,11 @@ DOMAIN-SUFFIX,steamusercontent.com
 DOMAIN-SUFFIX,stockx.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,stripe.network
+DOMAIN-SUFFIX,stripecdn.com
 DOMAIN-SUFFIX,sub.store
 DOMAIN-SUFFIX,substack.com
 DOMAIN-SUFFIX,substackcdn.com
+DOMAIN-SUFFIX,sumsub.com
 DOMAIN-SUFFIX,suno.ai
 DOMAIN-SUFFIX,suno.com
 DOMAIN-SUFFIX,supabase.co
@@ -743,10 +770,13 @@ DOMAIN-SUFFIX,threads.com
 DOMAIN-SUFFIX,threads.net
 DOMAIN-SUFFIX,ticktick.com
 DOMAIN-SUFFIX,tidal.com
+DOMAIN-SUFFIX,tigerbrokers.com
 DOMAIN-SUFFIX,tiktok.com
 DOMAIN-SUFFIX,tiktokcdn-us.com
 DOMAIN-SUFFIX,tiktokcdn.com
 DOMAIN-SUFFIX,tiktokv.com
+DOMAIN-SUFFIX,tiktokv.us
+DOMAIN-SUFFIX,tiktokw.us
 DOMAIN-SUFFIX,time.com
 DOMAIN-SUFFIX,tinkercad.com
 DOMAIN-SUFFIX,tinyurl.com
@@ -792,6 +822,7 @@ DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,v2ex.com
 DOMAIN-SUFFIX,vercel.app
 DOMAIN-SUFFIX,vercel.com
+DOMAIN-SUFFIX,veriff.com
 DOMAIN-SUFFIX,vice.com
 DOMAIN-SUFFIX,vimeo.com
 DOMAIN-SUFFIX,vimeocdn.com
@@ -816,6 +847,8 @@ DOMAIN-SUFFIX,webex.com
 DOMAIN-SUFFIX,webflow.com
 DOMAIN-SUFFIX,webflow.io
 DOMAIN-SUFFIX,wetransfer.com
+DOMAIN-SUFFIX,wetv.vip
+DOMAIN-SUFFIX,wetvinfo.com
 DOMAIN-SUFFIX,whatsapp.com
 DOMAIN-SUFFIX,whatsapp.net
 DOMAIN-SUFFIX,whereby.com
@@ -827,6 +860,7 @@ DOMAIN-SUFFIX,windsurf.com
 DOMAIN-SUFFIX,windy.com
 DOMAIN-SUFFIX,wired.com
 DOMAIN-SUFFIX,wise.com
+DOMAIN-SUFFIX,withpersona.com
 DOMAIN-SUFFIX,wix.com
 DOMAIN-SUFFIX,wixstatic.com
 DOMAIN-SUFFIX,wolframalpha.com

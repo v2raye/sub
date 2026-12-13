@@ -69,10 +69,6 @@ SingleNode 按 DOMAIN → DOMAIN-SUFFIX → DOMAIN-KEYWORD → IP-CIDR → IP-CI
 
 Paypal 包含 Braintree 官网、PayPal 营销/通信/企业域名及 pypl.com，作为关联站点覆盖，不表示每笔支付都依赖这些域名。CardinalCommerce 的 3DS 域名参考 [Braintree 官方 CSP 文档](https://developer.paypal.com/braintree/docs/reference/client-reference/javascript/v2/best-practices)；它是共享服务，其他商户使用该域名时也会命中 Paypal 策略。PayPal 关联域名归属参考 [Netify](https://www.netify.ai/resources/applications/paypal) 与上述 v2fly 来源。
 
-如实际绑卡/银行验证流程使用 Plaid，可自行在 Paypal.list 的域名后缀段加入以下规则并重新排序。默认不启用；该后缀同样影响其他应用中的 Plaid 请求，且不能覆盖所有银行自己的登录或验证域名。
-
-```ini
-DOMAIN-SUFFIX,plaid.com
-```
+共享验证服务 plaid.com 归 Global，单节点版归 Proxy。其他应用调用 Plaid 时也会匹配此规则。
 
 [Braintree 美国银行账户验证说明](https://developer.paypal.com/braintree/docs/reference/response/us-bank-account/node/)确认其部分银行账户验证使用 Plaid，并不表示所有 PayPal 个人账户绑银行流程都使用它。

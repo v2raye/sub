@@ -1,5 +1,5 @@
 # X / Twitter / xAI - Surge Rule Set
-# Updated: 2026-12-12
+# Updated: 2026-12-13
 
 DOMAIN,twitter.map.fastly.net
 DOMAIN,xai.chronosphere.io
@@ -8,6 +8,7 @@ DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,grokbot.com
 DOMAIN-SUFFIX,grokipedia.com
 DOMAIN-SUFFIX,grokusercontent.com
+DOMAIN-SUFFIX,pscp.tv
 DOMAIN-SUFFIX,t.co
 DOMAIN-SUFFIX,tellapart.com
 DOMAIN-SUFFIX,tweetdeck.com
