@@ -41,6 +41,7 @@ payload:
 - DOMAIN-SUFFIX,58img.com
 - DOMAIN-SUFFIX,71.am
 - DOMAIN-SUFFIX,71edge.com
+- DOMAIN-SUFFIX,71edge.net
 - DOMAIN-SUFFIX,95504.net
 - DOMAIN-SUFFIX,95516.com
 - DOMAIN-SUFFIX,95588.com
@@ -319,6 +320,7 @@ payload:
 - DOMAIN-SUFFIX,gitcode.com
 - DOMAIN-SUFFIX,gitcode.net
 - DOMAIN-SUFFIX,gitee.com
+- DOMAIN-SUFFIX,gitv.tv
 - DOMAIN-SUFFIX,goofish.com
 - DOMAIN-SUFFIX,gotokeep.com
 - DOMAIN-SUFFIX,gpstool.com
@@ -383,6 +385,8 @@ payload:
 - DOMAIN-SUFFIX,insta360.com
 - DOMAIN-SUFFIX,iot-tencent.com
 - DOMAIN-SUFFIX,iqiyi.com
+- DOMAIN-SUFFIX,iqiyiedge.com
+- DOMAIN-SUFFIX,iqiyiedge.net
 - DOMAIN-SUFFIX,iqiyipic.com
 - DOMAIN-SUFFIX,ithome.com
 - DOMAIN-SUFFIX,ixgvideo.com
@@ -543,7 +547,9 @@ payload:
 - DOMAIN-SUFFIX,pinduoduo.net
 - DOMAIN-SUFFIX,pingan.com
 - DOMAIN-SUFFIX,poizon.com
+- DOMAIN-SUFFIX,pps.tv
 - DOMAIN-SUFFIX,ppsimg.com
+- DOMAIN-SUFFIX,ppstream.com
 - DOMAIN-SUFFIX,processon.com
 - DOMAIN-SUFFIX,psbc.com
 - DOMAIN-SUFFIX,pstatp.com
@@ -580,6 +586,7 @@ payload:
 - DOMAIN-SUFFIX,qweather.com
 - DOMAIN-SUFFIX,qweather.net
 - DOMAIN-SUFFIX,qwen.ai
+- DOMAIN-SUFFIX,qy.com
 - DOMAIN-SUFFIX,qy.net
 - DOMAIN-SUFFIX,qyer.com
 - DOMAIN-SUFFIX,qzone.com
