@@ -125,7 +125,10 @@ def build(voice=False):
     for line in ("DOMAIN-SUFFIX,yn-tcm-hospital.com", "DOMAIN-SUFFIX,kmjt.net", "DOMAIN-SUFFIX,gstatic-cn.com"):
         if line not in direct:
             raise ValueError(line)
-    for line in (CALLING, "DOMAIN-SUFFIX,ultramobile.com", "DOMAIN-SUFFIX,paypal.cn",
+    for domain in ("paypal.cn", "googleapis.cn", "gstatic.cn"):
+        if any(f"{kind},{domain}" in proxy for kind in ("DOMAIN", "DOMAIN-SUFFIX")):
+            raise ValueError(f"{domain} should use the Direct .cn fallback")
+    for line in (CALLING, "DOMAIN-SUFFIX,ultramobile.com",
                  "DOMAIN-SUFFIX,google.cn", "DOMAIN-SUFFIX,workos.com", "DOMAIN-SUFFIX,workoscdn.com"):
         if line not in proxy:
             raise ValueError(line)

@@ -53,7 +53,7 @@ python3 scripts/surge_dns.py
 
 ## 复查修正
 
-OpenAI 的 cdn.openaimerge.com、chatgpt.livekit.cloud 归 AI，xAI 专属租户端点归 X，pscdn.co 归 Spotify。CN 中明确的海外版服务（Bilibili 国际版、CapCut、Lark、iQIYI 国际版、Kwai、vivo 海外）归 Global。Google 保留常用地区入口、Gemini、googleapis.cn、gstatic.cn 和 ggpht.cn。gstatic-cn.com 与 doubleclick.cn 走 CN，paypal.cn 继续归 Paypal。
+OpenAI 的 cdn.openaimerge.com、chatgpt.livekit.cloud 归 AI，xAI 专属租户端点归 X，pscdn.co 归 Spotify。CN 中明确的海外版服务（Bilibili 国际版、CapCut、Lark、iQIYI 国际版、Kwai、vivo 海外）归 Global。Google 保留 google.cn、g.cn 和 ggpht.cn 三条例外。paypal.cn、googleapis.cn、gstatic.cn 和 doubleclick.cn 由 CN 的 .cn 后缀直连，gstatic-cn.com 单独走 CN。
 
 Wi-Fi Calling 分别匹配 mnc260/mnc240 的普通与 geo ePDG 后缀，后者不在前者的子域范围内。不扩大到整个 3gppnetwork.org 或 T-Mobile，PayPal 分类聚焦主站、支付验证和 Ultra Mobile。
 

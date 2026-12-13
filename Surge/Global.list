@@ -163,6 +163,7 @@ DOMAIN-SUFFIX,continue.dev
 DOMAIN-SUFFIX,copy.ai
 DOMAIN-SUFFIX,costco.com
 DOMAIN-SUFFIX,coursera.org
+DOMAIN-SUFFIX,coze.com
 DOMAIN-SUFFIX,crates.io
 DOMAIN-SUFFIX,creativecloud.com
 DOMAIN-SUFFIX,crowdstrike.com
@@ -311,6 +312,7 @@ DOMAIN-SUFFIX,gravatar.com
 DOMAIN-SUFFIX,greasyfork.org
 DOMAIN-SUFFIX,groq.com
 DOMAIN-SUFFIX,gumroad.com
+DOMAIN-SUFFIX,hailuoai.video
 DOMAIN-SUFFIX,hashicorp.com
 DOMAIN-SUFFIX,hbo.com
 DOMAIN-SUFFIX,hbogo.com
@@ -381,6 +383,7 @@ DOMAIN-SUFFIX,kaspersky.com
 DOMAIN-SUFFIX,kde.org
 DOMAIN-SUFFIX,keepersecurity.com
 DOMAIN-SUFFIX,kick.com
+DOMAIN-SUFFIX,klingai.com
 DOMAIN-SUFFIX,klook.com
 DOMAIN-SUFFIX,knowyourmeme.com
 DOMAIN-SUFFIX,ko-fi.com
@@ -438,6 +441,7 @@ DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,metamask.io
 DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,minimax.io
 DOMAIN-SUFFIX,miro.com
 DOMAIN-SUFFIX,mirostatic.com
 DOMAIN-SUFFIX,mistral.ai
@@ -740,6 +744,7 @@ DOMAIN-SUFFIX,threads.net
 DOMAIN-SUFFIX,ticktick.com
 DOMAIN-SUFFIX,tidal.com
 DOMAIN-SUFFIX,tiktok.com
+DOMAIN-SUFFIX,tiktokcdn-us.com
 DOMAIN-SUFFIX,tiktokcdn.com
 DOMAIN-SUFFIX,tiktokv.com
 DOMAIN-SUFFIX,time.com
@@ -762,6 +767,7 @@ DOMAIN-SUFFIX,trendmicro.com
 DOMAIN-SUFFIX,tripadvisor.com
 DOMAIN-SUFFIX,trycloudflare.com
 DOMAIN-SUFFIX,ttvnw.net
+DOMAIN-SUFFIX,ttwstatic.com
 DOMAIN-SUFFIX,tumblr.co
 DOMAIN-SUFFIX,tumblr.com
 DOMAIN-SUFFIX,tuta.com

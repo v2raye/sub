@@ -265,6 +265,7 @@ DOMAIN-SUFFIX,continue.dev
 DOMAIN-SUFFIX,copy.ai
 DOMAIN-SUFFIX,costco.com
 DOMAIN-SUFFIX,coursera.org
+DOMAIN-SUFFIX,coze.com
 DOMAIN-SUFFIX,crashlytics.com
 DOMAIN-SUFFIX,crates.io
 DOMAIN-SUFFIX,creativecloud.com
@@ -476,7 +477,6 @@ DOMAIN-SUFFIX,google.com.hk
 DOMAIN-SUFFIX,google.com.sg
 DOMAIN-SUFFIX,google.com.tw
 DOMAIN-SUFFIX,google.dev
-DOMAIN-SUFFIX,googleapis.cn
 DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,googlechrome.com
 DOMAIN-SUFFIX,googlecloud.com
@@ -504,7 +504,6 @@ DOMAIN-SUFFIX,grokbot.com
 DOMAIN-SUFFIX,grokipedia.com
 DOMAIN-SUFFIX,grokusercontent.com
 DOMAIN-SUFFIX,groq.com
-DOMAIN-SUFFIX,gstatic.cn
 DOMAIN-SUFFIX,gstatic.com
 DOMAIN-SUFFIX,gsuite.com
 DOMAIN-SUFFIX,gumroad.com
@@ -516,6 +515,7 @@ DOMAIN-SUFFIX,gvt5.com
 DOMAIN-SUFFIX,gvt6.com
 DOMAIN-SUFFIX,gvt7.com
 DOMAIN-SUFFIX,gvt9.com
+DOMAIN-SUFFIX,hailuoai.video
 DOMAIN-SUFFIX,hashicorp.com
 DOMAIN-SUFFIX,hbo.com
 DOMAIN-SUFFIX,hbogo.com
@@ -596,6 +596,7 @@ DOMAIN-SUFFIX,kaspersky.com
 DOMAIN-SUFFIX,kde.org
 DOMAIN-SUFFIX,keepersecurity.com
 DOMAIN-SUFFIX,kick.com
+DOMAIN-SUFFIX,klingai.com
 DOMAIN-SUFFIX,klook.com
 DOMAIN-SUFFIX,knowyourmeme.com
 DOMAIN-SUFFIX,ko-fi.com
@@ -679,6 +680,7 @@ DOMAIN-SUFFIX,microsoftupdate.com
 DOMAIN-SUFFIX,midjourney.com
 DOMAIN-SUFFIX,minecraft.net
 DOMAIN-SUFFIX,minecraftservices.com
+DOMAIN-SUFFIX,minimax.io
 DOMAIN-SUFFIX,miro.com
 DOMAIN-SUFFIX,mirostatic.com
 DOMAIN-SUFFIX,mistral.ai
@@ -802,7 +804,6 @@ DOMAIN-SUFFIX,parsec.app
 DOMAIN-SUFFIX,patreon.com
 DOMAIN-SUFFIX,paypal-communication.com
 DOMAIN-SUFFIX,paypal-mktg.com
-DOMAIN-SUFFIX,paypal.cn
 DOMAIN-SUFFIX,paypal.com
 DOMAIN-SUFFIX,paypal.me
 DOMAIN-SUFFIX,paypalcorp.com
@@ -1061,6 +1062,7 @@ DOMAIN-SUFFIX,threads.net
 DOMAIN-SUFFIX,ticktick.com
 DOMAIN-SUFFIX,tidal.com
 DOMAIN-SUFFIX,tiktok.com
+DOMAIN-SUFFIX,tiktokcdn-us.com
 DOMAIN-SUFFIX,tiktokcdn.com
 DOMAIN-SUFFIX,tiktokv.com
 DOMAIN-SUFFIX,time.com
@@ -1086,6 +1088,7 @@ DOMAIN-SUFFIX,tripadvisor.com
 DOMAIN-SUFFIX,trycloudflare.com
 DOMAIN-SUFFIX,tryrating.com
 DOMAIN-SUFFIX,ttvnw.net
+DOMAIN-SUFFIX,ttwstatic.com
 DOMAIN-SUFFIX,tumblr.co
 DOMAIN-SUFFIX,tumblr.com
 DOMAIN-SUFFIX,tuta.com
