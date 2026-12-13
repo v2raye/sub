@@ -39,6 +39,8 @@ DOMAIN-SUFFIX,adguard.com
 DOMAIN-SUFFIX,adguard.org
 DOMAIN-SUFFIX,admob.com
 DOMAIN-SUFFIX,adobe.com
+DOMAIN-SUFFIX,adobe.io
+DOMAIN-SUFFIX,adobelogin.com
 DOMAIN-SUFFIX,adtidy.org
 DOMAIN-SUFFIX,agoda.com
 DOMAIN-SUFFIX,ahcdn.com
@@ -47,12 +49,15 @@ DOMAIN-SUFFIX,airbnb.com
 DOMAIN-SUFFIX,airtable.com
 DOMAIN-SUFFIX,aiv-cdn.net
 DOMAIN-SUFFIX,aka.ms
+DOMAIN-SUFFIX,alfredapp.com
 DOMAIN-SUFFIX,algolia.com
 DOMAIN-SUFFIX,algolianet.com
 DOMAIN-SUFFIX,aljazeera.com
+DOMAIN-SUFFIX,alternativeto.net
 DOMAIN-SUFFIX,amazon.co.jp
 DOMAIN-SUFFIX,amazon.com
 DOMAIN-SUFFIX,amazonvideo.com
+DOMAIN-SUFFIX,amd.com
 DOMAIN-SUFFIX,amplitude.com
 DOMAIN-SUFFIX,ampproject.org
 DOMAIN-SUFFIX,android.com
@@ -63,6 +68,8 @@ DOMAIN-SUFFIX,ankiweb.net
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,anydesk.com
 DOMAIN-SUFFIX,apigee.com
+DOMAIN-SUFFIX,apkmirror.com
+DOMAIN-SUFFIX,apkpure.com
 DOMAIN-SUFFIX,apnews.com
 DOMAIN-SUFFIX,app-analytics-services.com
 DOMAIN-SUFFIX,app-measurement.com
@@ -89,7 +96,10 @@ DOMAIN-SUFFIX,applewallet.com
 DOMAIN-SUFFIX,appspot.com
 DOMAIN-SUFFIX,appsto.re
 DOMAIN-SUFFIX,appstore.com
+DOMAIN-SUFFIX,archive.is
 DOMAIN-SUFFIX,archive.org
+DOMAIN-SUFFIX,archive.ph
+DOMAIN-SUFFIX,archive.today
 DOMAIN-SUFFIX,archiveofourown.org
 DOMAIN-SUFFIX,archlinux.org
 DOMAIN-SUFFIX,arstechnica.com
@@ -253,6 +263,7 @@ DOMAIN-SUFFIX,copy.ai
 DOMAIN-SUFFIX,coursera.org
 DOMAIN-SUFFIX,crashlytics.com
 DOMAIN-SUFFIX,crates.io
+DOMAIN-SUFFIX,creativecloud.com
 DOMAIN-SUFFIX,crowdstrike.com
 DOMAIN-SUFFIX,crunchyroll.com
 DOMAIN-SUFFIX,ct.sendgrid.net
@@ -273,6 +284,7 @@ DOMAIN-SUFFIX,deepl.com
 DOMAIN-SUFFIX,deeplcdn.com
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deno.land
+DOMAIN-SUFFIX,desmos.com
 DOMAIN-SUFFIX,dev.to
 DOMAIN-SUFFIX,deviantart.com
 DOMAIN-SUFFIX,dexscreener.com
@@ -315,6 +327,7 @@ DOMAIN-SUFFIX,duckduckgo.com
 DOMAIN-SUFFIX,duolingo.com
 DOMAIN-SUFFIX,dw.com
 DOMAIN-SUFFIX,dwango.jp
+DOMAIN-SUFFIX,dynadot.com
 DOMAIN-SUFFIX,dynamics.com
 DOMAIN-SUFFIX,dynamics365.com
 DOMAIN-SUFFIX,e-hentai.org
@@ -338,16 +351,19 @@ DOMAIN-SUFFIX,eset.com
 DOMAIN-SUFFIX,esm.sh
 DOMAIN-SUFFIX,etherscan.io
 DOMAIN-SUFFIX,etsy.com
+DOMAIN-SUFFIX,eu.org
 DOMAIN-SUFFIX,euronews.com
 DOMAIN-SUFFIX,evernote.com
 DOMAIN-SUFFIX,exhentai.org
 DOMAIN-SUFFIX,expedia.com
+DOMAIN-SUFFIX,f-droid.org
 DOMAIN-SUFFIX,f-secure.com
 DOMAIN-SUFFIX,facebook.com
 DOMAIN-SUFFIX,facebook.net
 DOMAIN-SUFFIX,fal.ai
 DOMAIN-SUFFIX,fal.media
 DOMAIN-SUFFIX,fanbox.cc
+DOMAIN-SUFFIX,fandom.com
 DOMAIN-SUFFIX,fast.com
 DOMAIN-SUFFIX,fastmail.com
 DOMAIN-SUFFIX,fb.com
@@ -436,6 +452,7 @@ DOMAIN-SUFFIX,gmail.com
 DOMAIN-SUFFIX,gmodules.com
 DOMAIN-SUFFIX,gnome.org
 DOMAIN-SUFFIX,go.dev
+DOMAIN-SUFFIX,godaddy.com
 DOMAIN-SUFFIX,gofile.io
 DOMAIN-SUFFIX,gog.com
 DOMAIN-SUFFIX,golang.org
@@ -502,6 +519,7 @@ DOMAIN-SUFFIX,hetzner.com
 DOMAIN-SUFFIX,heygen.com
 DOMAIN-SUFFIX,hf.co
 DOMAIN-SUFFIX,hk01.com
+DOMAIN-SUFFIX,home-assistant.io
 DOMAIN-SUFFIX,hotmail.com
 DOMAIN-SUFFIX,hoyolab.com
 DOMAIN-SUFFIX,hoyoverse.com
@@ -543,6 +561,7 @@ DOMAIN-SUFFIX,ipinfo.io
 DOMAIN-SUFFIX,ipleak.net
 DOMAIN-SUFFIX,iq.com
 DOMAIN-SUFFIX,itch.io
+DOMAIN-SUFFIX,iterm2.com
 DOMAIN-SUFFIX,itunes-apple.com.akadns.net
 DOMAIN-SUFFIX,itunes.com
 DOMAIN-SUFFIX,itunes.com.edgekey.net
@@ -568,6 +587,7 @@ DOMAIN-SUFFIX,kde.org
 DOMAIN-SUFFIX,keepersecurity.com
 DOMAIN-SUFFIX,kick.com
 DOMAIN-SUFFIX,klook.com
+DOMAIN-SUFFIX,knowyourmeme.com
 DOMAIN-SUFFIX,ko-fi.com
 DOMAIN-SUFFIX,kraken.com
 DOMAIN-SUFFIX,kwai.com
@@ -616,6 +636,7 @@ DOMAIN-SUFFIX,malwarebytes.com
 DOMAIN-SUFFIX,mangadex.org
 DOMAIN-SUFFIX,manus.ai
 DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,mapbox.com
 DOMAIN-SUFFIX,marketwatch.com
 DOMAIN-SUFFIX,material.io
 DOMAIN-SUFFIX,max.com
@@ -679,6 +700,8 @@ DOMAIN-SUFFIX,mypikpak.com
 DOMAIN-SUFFIX,myshopify.com
 DOMAIN-SUFFIX,mzstatic.com
 DOMAIN-SUFFIX,n8n.io
+DOMAIN-SUFFIX,namecheap.com
+DOMAIN-SUFFIX,namesilo.com
 DOMAIN-SUFFIX,nature.com
 DOMAIN-SUFFIX,navionics.com
 DOMAIN-SUFFIX,nbcnews.com
@@ -720,6 +743,7 @@ DOMAIN-SUFFIX,npr.org
 DOMAIN-SUFFIX,nr-data.net
 DOMAIN-SUFFIX,nssurge.com
 DOMAIN-SUFFIX,nuget.org
+DOMAIN-SUFFIX,nvidia.com
 DOMAIN-SUFFIX,nyt.com
 DOMAIN-SUFFIX,nytimes.com
 DOMAIN-SUFFIX,oaistatic.com
@@ -742,15 +766,18 @@ DOMAIN-SUFFIX,op.gg
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,openreview.net
 DOMAIN-SUFFIX,openrouter.ai
+DOMAIN-SUFFIX,openstreetmap.org
 DOMAIN-SUFFIX,opensubtitles.com
 DOMAIN-SUFFIX,opensubtitles.org
 DOMAIN-SUFFIX,opensuse.org
 DOMAIN-SUFFIX,openthread.io
+DOMAIN-SUFFIX,openwrt.org
 DOMAIN-SUFFIX,openxla.org
 DOMAIN-SUFFIX,opera.com
 DOMAIN-SUFFIX,opsgenie.com
 DOMAIN-SUFFIX,oracle.com
 DOMAIN-SUFFIX,oraclecloud.com
+DOMAIN-SUFFIX,orbstack.dev
 DOMAIN-SUFFIX,origin-apple.com.akadns.net
 DOMAIN-SUFFIX,outlook.com
 DOMAIN-SUFFIX,overleaf.com
@@ -795,6 +822,7 @@ DOMAIN-SUFFIX,pnpm.io
 DOMAIN-SUFFIX,poe.com
 DOMAIN-SUFFIX,politico.com
 DOMAIN-SUFFIX,polymarket.com
+DOMAIN-SUFFIX,porkbun.com
 DOMAIN-SUFFIX,pornhub.com
 DOMAIN-SUFFIX,pornhubpremium.com
 DOMAIN-SUFFIX,postman.com
@@ -830,6 +858,7 @@ DOMAIN-SUFFIX,r2.dev
 DOMAIN-SUFFIX,railway.app
 DOMAIN-SUFFIX,raindrop.io
 DOMAIN-SUFFIX,rakuten.co.jp
+DOMAIN-SUFFIX,raspberrypi.com
 DOMAIN-SUFFIX,raycast.com
 DOMAIN-SUFFIX,rbxcdn.com
 DOMAIN-SUFFIX,rdtcdn.com
@@ -945,6 +974,7 @@ DOMAIN-SUFFIX,sonyselect.com
 DOMAIN-SUFFIX,sophos.com
 DOMAIN-SUFFIX,soundcloud.com
 DOMAIN-SUFFIX,sourceforge.net
+DOMAIN-SUFFIX,spaceship.com
 DOMAIN-SUFFIX,spankbang.com
 DOMAIN-SUFFIX,speedtest.net
 DOMAIN-SUFFIX,splashtop.com
@@ -961,6 +991,7 @@ DOMAIN-SUFFIX,stablediffusionweb.com
 DOMAIN-SUFFIX,stackblitz.com
 DOMAIN-SUFFIX,stackexchange.com
 DOMAIN-SUFFIX,stackoverflow.com
+DOMAIN-SUFFIX,starlink.com
 DOMAIN-SUFFIX,startpage.com
 DOMAIN-SUFFIX,static.microsoft
 DOMAIN-SUFFIX,staticflickr.com
@@ -977,6 +1008,7 @@ DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,stripe.network
 DOMAIN-SUFFIX,sub.store
 DOMAIN-SUFFIX,substack.com
+DOMAIN-SUFFIX,substackcdn.com
 DOMAIN-SUFFIX,suno.ai
 DOMAIN-SUFFIX,suno.com
 DOMAIN-SUFFIX,supabase.co
@@ -988,6 +1020,7 @@ DOMAIN-SUFFIX,swift.org
 DOMAIN-SUFFIX,symantec.com
 DOMAIN-SUFFIX,symantecliveupdate.com
 DOMAIN-SUFFIX,sync.com
+DOMAIN-SUFFIX,synology.com
 DOMAIN-SUFFIX,t.co
 DOMAIN-SUFFIX,t66y.com
 DOMAIN-SUFFIX,tailscale.com
@@ -998,6 +1031,7 @@ DOMAIN-SUFFIX,tellapart.com
 DOMAIN-SUFFIX,tensorflow.org
 DOMAIN-SUFFIX,terabox.com
 DOMAIN-SUFFIX,terraform.io
+DOMAIN-SUFFIX,tesla.com
 DOMAIN-SUFFIX,tfhub.dev
 DOMAIN-SUFFIX,theatlantic.com
 DOMAIN-SUFFIX,theguardian.com
@@ -1057,16 +1091,19 @@ DOMAIN-SUFFIX,twtrdns.net
 DOMAIN-SUFFIX,twttr.com
 DOMAIN-SUFFIX,twttr.net
 DOMAIN-SUFFIX,twvid.com
+DOMAIN-SUFFIX,typekit.net
 DOMAIN-SUFFIX,uber.com
 DOMAIN-SUFFIX,ubisoft.com
 DOMAIN-SUFFIX,ubuntu.com
 DOMAIN-SUFFIX,udemy.com
 DOMAIN-SUFFIX,udio.com
 DOMAIN-SUFFIX,udn.com
+DOMAIN-SUFFIX,ui.com
 DOMAIN-SUFFIX,ultramobile.com
 DOMAIN-SUFFIX,unpkg.com
 DOMAIN-SUFFIX,unrealengine.com
 DOMAIN-SUFFIX,unsplash.com
+DOMAIN-SUFFIX,urbandictionary.com
 DOMAIN-SUFFIX,usercontent.microsoft
 DOMAIN-SUFFIX,uvnv.com
 DOMAIN-SUFFIX,v0.dev
@@ -1127,6 +1164,7 @@ DOMAIN-SUFFIX,windows.net
 DOMAIN-SUFFIX,windowsazure.com
 DOMAIN-SUFFIX,windowsupdate.com
 DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,windy.com
 DOMAIN-SUFFIX,wired.com
 DOMAIN-SUFFIX,wise.com
 DOMAIN-SUFFIX,withgoogle.com
