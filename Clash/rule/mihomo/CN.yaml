@@ -695,3 +695,4 @@ payload:
 - DOMAIN-SUFFIX,zto.com
 - DOMAIN-SUFFIX,ztsdyrmyy.com
 - DOMAIN-SUFFIX,cn
+- IP-ASN,132203,no-resolve
