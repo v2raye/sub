@@ -1,49 +1,43 @@
 name: Surge rules
-
 on:
-  pull_request:
-    paths:
-      - 'Surge/SingleNode/**'
-      - 'Surge/*.list'
-      - 'Surge/tools/**'
-      - 'Surge/tests/**'
-      - '.github/workflows/surge-single-node.yml'
   push:
-    paths:
-      - 'Surge/SingleNode/**'
+    branches: [main]
+    paths: &sources
       - 'Surge/*.list'
-      - 'Surge/tools/**'
-      - 'Surge/tests/**'
+      - 'Surge/SingleNode/**'
+      - 'scripts/surge*.py'
       - '.github/workflows/surge-single-node.yml'
+  pull_request:
+    paths: *sources
   schedule:
     - cron: '23 20 * * *'
+    - cron: '40 20 * * 6'
   workflow_dispatch:
+    inputs:
+      voice:
+        description: Refresh ChatGPT Voice
+        type: boolean
+        default: true
+      dns:
+        description: Generate DNS report
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   validate:
-    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Reproduce committed rules
-        shell: bash
-        run: |
-          revision=$(node -p "require('./Surge/SingleNode/Rules/stats.json').revision")
-          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
-          upstream="$RUNNER_TEMP/surge-dlc"
-          git init "$upstream"
-          git -C "$upstream" fetch --depth 1 https://github.com/v2fly/domain-list-community.git "$revision"
-          git -C "$upstream" checkout --detach FETCH_HEAD
-          node Surge/SingleNode/generate.mjs --check "$upstream"
-          node --test Surge/tests/*.test.mjs
-          python3 Surge/tools/validate.py
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 scripts/surge.py
 
-  update:
-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref_name == github.event.repository.default_branch
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event.schedule != '40 20 * * 6'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -52,30 +46,36 @@ jobs:
       group: surge-single-node-publication
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: ${{ github.event.repository.default_branch }}
-      - name: Generate and validate rules
-        shell: bash
+          ref: main
+      - name: Build and validate both subscriptions
+        env:
+          VOICE: ${{ github.event_name == 'schedule' || inputs.voice }}
         run: |
-          upstream="$RUNNER_TEMP/surge-dlc"
-          git clone --depth 1 https://github.com/v2fly/domain-list-community.git "$upstream"
-          sukka="$RUNNER_TEMP/surge-sukka"
-          mkdir "$sukka"
-          for file in domestic.conf global.conf stream.conf ai.conf gitlab.conf; do
-            curl --proto '=https' --fail --silent --show-error --retry 2 --max-time 30 \
-              --max-filesize 1048576 --output "$sukka/$file" "https://ruleset.skk.moe/List/non_ip/$file"
-          done
-          node Surge/tools/update-voice.mjs
-          node Surge/SingleNode/generate.mjs --write "$upstream" "$sukka"
-          cp "$sukka/"*.conf Surge/SingleNode/Sources/Sukka/
-          node Surge/SingleNode/generate.mjs --check "$upstream"
-          node --test Surge/tests/*.test.mjs
-          python3 Surge/tools/validate.py
-      - name: Publish validated snapshot
-        shell: bash
+          if [[ "$VOICE" == true ]]; then
+            python3 scripts/surge.py --voice
+          else
+            python3 scripts/surge.py
+          fi
+          git add Surge/AI.list Surge/SingleNode/{Direct,Proxy}.list
+          python3 scripts/surge.py
+          git diff --exit-code -- Surge/SingleNode
+          git diff --cached --check
+      - name: Publish validated changes
         run: |
-          git add -- Surge/AI.list Surge/SingleNode/Rules Surge/SingleNode/Sources/Sukka
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update Surge rules and ChatGPT Voice IPs'
-          git push origin HEAD
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh Surge single-node subscriptions'
+          git push origin HEAD:main
+
+  dns:
+    if: github.event.schedule == '40 20 * * 6' || inputs.dns
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 scripts/surge_dns.py
