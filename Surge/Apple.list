@@ -1,7 +1,9 @@
 # Apple - Surge Rule Set
-# Updated: 2026-12-13
+# Updated: 2026-12-14
 
 DOMAIN,appldnld.apple.com.edgesuite.net
+DOMAIN,apple-carry-relay.cloudflare.com
+DOMAIN,apple-relay.akamaized.net
 DOMAIN,apple-relay.cloudflare.com
 DOMAIN,apple-relay.fastly-edge.com
 DOMAIN,cp4.cloudflare.com
@@ -11,6 +13,7 @@ DOMAIN,notary-submissions-prod.s3.us-west-2.amazonaws.com
 DOMAIN,p-events-delivery.akamaized.net
 DOMAIN,upload.appleschoolcontent.com
 DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,aaplimg.com.akadns.net
 DOMAIN-SUFFIX,apple
 DOMAIN-SUFFIX,apple-cloudkit.com
 DOMAIN-SUFFIX,apple-dns.net
@@ -34,6 +37,7 @@ DOMAIN-SUFFIX,applewallet.com
 DOMAIN-SUFFIX,appsto.re
 DOMAIN-SUFFIX,appstore.com
 DOMAIN-SUFFIX,asto.re
+DOMAIN-SUFFIX,beats.com
 DOMAIN-SUFFIX,beatsbydre.com
 DOMAIN-SUFFIX,carekit.org
 DOMAIN-SUFFIX,cdn-apple.com
@@ -55,6 +59,7 @@ DOMAIN-SUFFIX,macosforge.org
 DOMAIN-SUFFIX,me.com
 DOMAIN-SUFFIX,musickit.net
 DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,mzstatic.com.akadns.net
 DOMAIN-SUFFIX,organicfruitapps.com
 DOMAIN-SUFFIX,origin-apple.com.akadns.net
 DOMAIN-SUFFIX,pixelmator.com

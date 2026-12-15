@@ -1,6 +1,7 @@
 # Surge Proxy | Order: Telegram.list -> Proxy.list -> Direct.list
 DOMAIN,api.jetbrains.ai
 DOMAIN,appldnld.apple.com.edgesuite.net
+DOMAIN,apple-relay.akamaized.net
 DOMAIN,apple-relay.fastly-edge.com
 DOMAIN,audio-ak-spotify-com.akamaized.net
 DOMAIN,audio4-ak-spotify-com.akamaized.net
@@ -37,6 +38,7 @@ DOMAIN-SUFFIX,9to5google.com
 DOMAIN-SUFFIX,9to5mac.com
 DOMAIN-SUFFIX,aadrm.com
 DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,aaplimg.com.akadns.net
 DOMAIN-SUFFIX,abc.net.au
 DOMAIN-SUFFIX,abc.xyz
 DOMAIN-SUFFIX,abema.io
@@ -164,6 +166,7 @@ DOMAIN-SUFFIX,bbc.co.uk
 DOMAIN-SUFFIX,bbc.com
 DOMAIN-SUFFIX,bbci.co.uk
 DOMAIN-SUFFIX,bcvcdn.com
+DOMAIN-SUFFIX,beats.com
 DOMAIN-SUFFIX,beatsbydre.com
 DOMAIN-SUFFIX,bestbuy.com
 DOMAIN-SUFFIX,bgp.he.net
@@ -811,6 +814,7 @@ DOMAIN-SUFFIX,myanimelist.net
 DOMAIN-SUFFIX,mypikpak.com
 DOMAIN-SUFFIX,myshopify.com
 DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,mzstatic.com.akadns.net
 DOMAIN-SUFFIX,n8n.io
 DOMAIN-SUFFIX,namecheap.com
 DOMAIN-SUFFIX,namesilo.com

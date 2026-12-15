@@ -41,7 +41,7 @@ FINAL,统一代理
 - CN 维护直连域名。国内 IP 由独立的 cncidr.txt 订阅覆盖。
 - Global 不再将 Amazon AWS、Akamai、CloudFront、Fastly 等共享基础设施整个后缀默认代理；未命中明确域名时由 GEOIP/FINAL 处理。
 - AI 只保留服务专属域名与语音 IP；通用验证码、支付、客服和遥测域名归 Global，`humb.apple.com` 归 Apple。如特定网络出现跨出口问题，应根据实测增加精确例外。
-- Apple 中国域名由 CN 的 `.cn` 兜底，已识别的中国 CDN 域名也归 CN。Apple 的其他域名及 IP 继续由 Apple 策略决定。
+- Apple 中国域名由 CN 的 `.cn` 兜底，已识别的中国 CDN 域名也归 CN。Apple 的其他域名及 IP 继续由 Apple 策略决定；补入 Apple 专属中继与 Akamai CNAME/品牌域（`apple-relay.akamaized.net`、`apple-carry-relay.cloudflare.com`、`aaplimg.com.akadns.net`、`mzstatic.com.akadns.net`、`beats.com`）。第三方共享依赖（如 DigiCert/Entrust 等 CA 证书校验 OCSP/CRL、Apple Pay 绑卡涉及的发卡行与卡组织 3DS/Tokenization、Apple Intelligence 调用的外部 AI 扩展如 ChatGPT）不放入 `Apple.list`，继续按各自归属清单（如 `CN.list` 中的 `digicert.com`/`unionpay.com`、`AI.list` 中的 OpenAI 域名）或 `GEOIP`/`FINAL` 处理。
 - 补入 X/Twitter、Gmail、Google 短链与年龄验证、LINE、Pixiv、Nintendo、Shopify、eBay、Hulu 等明确服务入口；按推荐顺序，ChatGPT 语音优先匹配 AI，其余 livekit.cloud 流量归 Global，单节点版合并为一条后缀规则。Sora 停用后的导出入口在现有 chatgpt.com 范围内。
 
 ```sh
