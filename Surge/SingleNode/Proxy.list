@@ -481,6 +481,7 @@ DOMAIN-SUFFIX,fuchsia.dev
 DOMAIN-SUFFIX,funcaptcha.com
 DOMAIN-SUFFIX,futu5.com
 DOMAIN-SUFFIX,futunn.com
+DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,g.cn
 DOMAIN-SUFFIX,g.co
 DOMAIN-SUFFIX,g.dev
@@ -1392,6 +1393,7 @@ DOMAIN-SUFFIX,yelp.com
 DOMAIN-SUFFIX,yimg.jp
 DOMAIN-SUFFIX,youporn.com
 DOMAIN-SUFFIX,youtu.be
+DOMAIN-SUFFIX,youtube-3rd-party.com
 DOMAIN-SUFFIX,youtube-nocookie.com
 DOMAIN-SUFFIX,youtube.com
 DOMAIN-SUFFIX,youtubeeducation.com

@@ -1,5 +1,5 @@
 # Google - Surge Rule Set
-# Updated: 2026-12-13
+# Updated: 2026-12-15
 
 DOMAIN-SUFFIX,1e100.net
 DOMAIN-SUFFIX,2mdn.net
@@ -46,6 +46,7 @@ DOMAIN-SUFFIX,firebaseio.com
 DOMAIN-SUFFIX,fitbit.com
 DOMAIN-SUFFIX,flutter.dev
 DOMAIN-SUFFIX,fuchsia.dev
+DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,g.cn
 DOMAIN-SUFFIX,g.co
 DOMAIN-SUFFIX,g.dev
@@ -133,6 +134,7 @@ DOMAIN-SUFFIX,x.team
 DOMAIN-SUFFIX,xn--flw351e.com
 DOMAIN-SUFFIX,xn--ngstr-lra8j.com
 DOMAIN-SUFFIX,youtu.be
+DOMAIN-SUFFIX,youtube-3rd-party.com
 DOMAIN-SUFFIX,youtube-nocookie.com
 DOMAIN-SUFFIX,youtube.com
 DOMAIN-SUFFIX,youtubeeducation.com

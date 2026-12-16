@@ -1,5 +1,5 @@
 # CN - Surge Rule Set
-# Updated: 2026-12-13
+# Updated: 2026-12-15
 
 DOMAIN,challenges.cloudflare-cn.com
 DOMAIN,dns.pub
@@ -629,6 +629,7 @@ DOMAIN-SUFFIX,qidian.com
 DOMAIN-SUFFIX,qiluhospital.com
 DOMAIN-SUFFIX,qingcdn.com
 DOMAIN-SUFFIX,qingting.fm
+DOMAIN-SUFFIX,qingtingfm.com
 DOMAIN-SUFFIX,qiniu.com
 DOMAIN-SUFFIX,qiniucdn.com
 DOMAIN-SUFFIX,qiniudn.com

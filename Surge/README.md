@@ -59,7 +59,7 @@ Wi-Fi Calling 分别匹配 mnc260/mnc240 的普通与 geo ePDG 后缀，后者�
 
 补充域名参考 v2fly/domain-list-community 的既有服务归属，未整批引入可选金融、交易所、成人或新兴 AI 服务。仅 DNS 异常或疑似拼写错误的存量域名暂不据此删除。
 
-候选域名归属参考 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/3b638b55da25c985a89e9e00fe124030dea87eab/data)，保留其 [MIT 许可](https://github.com/v2fly/domain-list-community/blob/3b638b55da25c985a89e9e00fe124030dea87eab/LICENSE)。Microsoft 认证域名另参考 [Entra 官方端点说明](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-faqs)，.google 品牌顶级域归属参考 [IANA](https://www.iana.org/domains/root/db/google.html)。
+候选域名归属参考 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/ed62611d7bee44136a630e233c29e4cd07cf155c/data)，保留其 [MIT 许可](https://github.com/v2fly/domain-list-community/blob/ed62611d7bee44136a630e233c29e4cd07cf155c/LICENSE)。Microsoft 认证域名另参考 [Entra 官方端点说明](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-faqs)，.google 品牌顶级域归属参考 [IANA](https://www.iana.org/domains/root/db/google.html)。
 
 ## 固定排序
 
