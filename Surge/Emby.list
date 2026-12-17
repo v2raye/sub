@@ -1,7 +1,7 @@
 # Emby - Surge Rule Set
 # Updated: 2026-12-15
 
+DOMAIN-SUFFIX,attemptd.work
 DOMAIN-SUFFIX,dandanplay.com
 DOMAIN-SUFFIX,hxdemby.com
-DOMAIN-SUFFIX,attemptd.work
 DOMAIN-SUFFIX,micu.hk

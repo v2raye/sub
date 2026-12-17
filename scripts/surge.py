@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "Surge"
 OUTPUT = ROOT / "SingleNode"
-SOURCES = set("AI Apple CN Global Google Microsoft Paypal Spotify Telegram X".split())
+SOURCES = set("AI Apple CN Emby Global Google Microsoft Paypal Spotify Telegram X".split())
 ORDER = "DOMAIN DOMAIN-SUFFIX DOMAIN-KEYWORD IP-CIDR IP-CIDR6 IP-ASN AND".split()
 VOICE = "https://openai.com/chatgpt-voice.json"
 CALLING = "AND,((PROTOCOL,UDP),(OR,((DEST-PORT,500),(DEST-PORT,4500))),(IP-CIDR,208.54.0.0/16,no-resolve))"

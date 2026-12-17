@@ -1,4 +1,5 @@
 # Surge:
+https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Surge/AI.list
 https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Surge/Apple.list
 https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Surge/CN.list
 https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Surge/Global.list
