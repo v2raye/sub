@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "Surge"
 OUTPUT = ROOT / "SingleNode"
-SOURCES = set("AI Apple CN Emby Global Google Microsoft Paypal Spotify Telegram X".split())
+REQUIRED = {"CN", "Telegram"}
 ORDER = "DOMAIN DOMAIN-SUFFIX DOMAIN-KEYWORD IP-CIDR IP-CIDR6 IP-ASN AND".split()
 VOICE = "https://openai.com/chatgpt-voice.json"
 CALLING = "AND,((PROTOCOL,UDP),(OR,((DEST-PORT,500),(DEST-PORT,4500))),(IP-CIDR,208.54.0.0/16,no-resolve))"
@@ -86,21 +86,26 @@ def voice_update(text):
 
 def build(voice=False):
     sources = {p.stem: p.read_text() for p in ROOT.glob("*.list")}
-    if set(sources) != SOURCES:
-        raise ValueError(f"Check source lists: {set(sources) ^ SOURCES}")
-    if voice:
-        sources["AI"] = voice_update(sources["AI"])
-    # SingleNode sends unmatched traffic to the same proxy via FINAL.
-    before, section = sources["AI"].split("# BEGIN CHATGPT VOICE")
-    voice_block, after = section.split("# END CHATGPT VOICE")
-    voice_lines = [line for line in voice_block.splitlines() if line and not line.startswith("#")]
-    if len(voice_lines) < 100 or not all(parse(line)[0] in ("IP-CIDR", "IP-CIDR6") for line in voice_lines):
-        raise ValueError("Invalid voice block")
+    missing = REQUIRED - set(sources)
+    if missing:
+        raise ValueError(f"Missing required source lists: {sorted(missing)}")
+    ai_without_voice = None
+    if "AI" in sources:
+        if voice:
+            sources["AI"] = voice_update(sources["AI"])
+        # SingleNode sends unmatched traffic to the same proxy via FINAL.
+        if "# BEGIN CHATGPT VOICE" in sources["AI"]:
+            before, section = sources["AI"].split("# BEGIN CHATGPT VOICE")
+            voice_block, after = section.split("# END CHATGPT VOICE")
+            voice_lines = [line for line in voice_block.splitlines() if line and not line.startswith("#")]
+            if len(voice_lines) < 100 or not all(parse(line)[0] in ("IP-CIDR", "IP-CIDR6") for line in voice_lines):
+                raise ValueError("Invalid voice block")
+            ai_without_voice = before + after
     groups = {"Direct": [], "Proxy": [], "Telegram": []}
     dedicated = {"CN": "Direct", "Telegram": "Telegram"}
     for name, text in sources.items():
-        if name == "AI":
-            text = before + after
+        if name == "AI" and ai_without_voice is not None:
+            text = ai_without_voice
         lines = [s.strip() for s in text.splitlines() if s.strip() and not s.strip().startswith("#")]
         if not lines:
             raise ValueError(f"Empty list: {name}")
@@ -128,8 +133,14 @@ def build(voice=False):
     for domain in ("paypal.cn", "googleapis.cn", "gstatic.cn"):
         if any(f"{kind},{domain}" in proxy for kind in ("DOMAIN", "DOMAIN-SUFFIX")):
             raise ValueError(f"{domain} should use the Direct .cn fallback")
-    for line in (CALLING, "DOMAIN-SUFFIX,ultramobile.com",
-                 "DOMAIN-SUFFIX,google.cn", "DOMAIN-SUFFIX,workos.com", "DOMAIN-SUFFIX,workoscdn.com"):
+    expected_proxy = []
+    if "Paypal" in sources:
+        expected_proxy.extend([CALLING, "DOMAIN-SUFFIX,ultramobile.com"])
+    if "Google" in sources:
+        expected_proxy.append("DOMAIN-SUFFIX,google.cn")
+    if "Global" in sources:
+        expected_proxy.extend(["DOMAIN-SUFFIX,workos.com", "DOMAIN-SUFFIX,workoscdn.com"])
+    for line in expected_proxy:
         if line not in proxy:
             raise ValueError(line)
     OUTPUT.mkdir(exist_ok=True)
@@ -137,7 +148,7 @@ def build(voice=False):
         header = f"# Surge {name} | Order: Telegram.list -> Proxy.list -> Direct.list"
         (OUTPUT / (name + ".list")).write_text("\n".join([header, *rules, ""]))
         print(name, len(rules))
-    if voice:
+    if voice and "AI" in sources:
         (ROOT / "AI.list").write_text(sources["AI"])
 
 

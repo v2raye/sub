@@ -145,3 +145,25 @@ class Pipeline(unittest.TestCase):
                 (stage / "A.mrs").unlink()
                 with self.assertRaisesRegex(SystemExit, "missing MRS: A.mrs"):
                     b.validate_counts(stage, {"A"})
+
+    def test_validate_allows_unlisted_subscription(self):
+        stage = self.root / "stage"
+        stage.mkdir()
+        (stage / "Apple.yaml").write_text("payload: ['DOMAIN,apple.com']")
+        cfg = (
+            "proxy-groups:\n  - name: PROXY\n"
+            "rule-providers:\n"
+            "  local-AI: {behavior: classical, format: yaml, url: 'https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/AI.yaml'}\n"
+            "  local-Apple: {behavior: classical, format: yaml, url: 'https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple.yaml'}\n"
+            "rules:\n"
+            "  - RULE-SET,local-AI,PROXY\n"
+            "  - RULE-SET,local-Apple,PROXY\n"
+        )
+        (self.root / "config.yaml").write_text(cfg)
+        (self.root / "smart.yaml").write_text(cfg)
+        with (
+            patch.object(b, "ROOT_DIR", self.root),
+            patch.object(b, "validate_counts"),
+            patch.object(b, "check_core"),
+        ):
+            b.validate(stage, {"Apple"})

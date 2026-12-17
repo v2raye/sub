@@ -187,7 +187,7 @@ def run_convert(behavior: str, yaml_file: Path, mrs_file: Path) -> None:
 
 
 LOCAL = re.compile(
-    r"https://raw\.githubusercontent\.com/v2raye/sub/(?:refs/heads/)?main/(Surge|Clash/sources)/([\w.-]+)$"
+    r"https://raw\.githubusercontent\.com/v2raye/sub/(?:refs/heads/)?main/(Surge(?:/SingleNode)?|Clash/sources)/([\w.-]+)$"
 )
 
 
@@ -455,7 +455,11 @@ def validate(stage, active):
         for key, provider in defined.items():
             url = provider.get("url", "")
             if "/sub/" in url and "/Clash/rule/mihomo/" in url:
-                file = stage / url.split("/")[-1]
+                filename = url.split("/")[-1]
+                if Path(filename).stem not in active:
+                    log(f"Skipping unlisted subscription in {config}: {filename}")
+                    continue
+                file = stage / filename
                 if (
                     not file.exists()
                     or key not in used
