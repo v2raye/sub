@@ -1,5 +1,4 @@
-# Surge: Samsung is covered by Global/CN, YouTube by Google.
-https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Surge/AI.list
+# Surge:
 https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Surge/Apple.list
 https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Surge/CN.list
 https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Surge/Global.list
