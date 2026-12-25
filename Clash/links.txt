@@ -12,4 +12,4 @@ https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Surge/X.list
 https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Surge/Emby.list
 
 # China IP ranges
-https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/cncidr.txt
+https://github.com/v2raye/cn-ip/blob/main/dist/surge-cn-ip.list
