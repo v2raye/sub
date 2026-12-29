@@ -1,12 +1,7 @@
 # CN - Surge Rule Set
 # Updated: 2026-12-29
 
-DOMAIN,challenges.cloudflare-cn.com
 DOMAIN,dns.pub
-DOMAIN,ossclient.bwton.com
-DOMAIN,slife.xy-asia.com
-DOMAIN,upos-hz-mirrorakam.akamaized.net
-DOMAIN,zx.20130123.com
 DOMAIN-SUFFIX,10000.com
 DOMAIN-SUFFIX,10010.com
 DOMAIN-SUFFIX,114yygh.com
@@ -28,6 +23,7 @@ DOMAIN-SUFFIX,163.com
 DOMAIN-SUFFIX,163yun.com
 DOMAIN-SUFFIX,1688.com
 DOMAIN-SUFFIX,17173.com
+DOMAIN-SUFFIX,20130123.com
 DOMAIN-SUFFIX,21cn.com
 DOMAIN-SUFFIX,21cn.net
 DOMAIN-SUFFIX,263.net
@@ -166,6 +162,7 @@ DOMAIN-SUFFIX,boowayun.com
 DOMAIN-SUFFIX,bosszhipin.com
 DOMAIN-SUFFIX,bosszp.com
 DOMAIN-SUFFIX,bus365.com
+DOMAIN-SUFFIX,bwton.com
 DOMAIN-SUFFIX,byd.com
 DOMAIN-SUFFIX,bytecdn.com
 DOMAIN-SUFFIX,bytecdntp.com
@@ -218,6 +215,7 @@ DOMAIN-SUFFIX,cibntv.net
 DOMAIN-SUFFIX,citicbank.citic
 DOMAIN-SUFFIX,citicbank.com
 DOMAIN-SUFFIX,clouddn.com
+DOMAIN-SUFFIX,cloudflare-cn.com
 DOMAIN-SUFFIX,cmbchina.com
 DOMAIN-SUFFIX,cmbimg.com
 DOMAIN-SUFFIX,cmpassport.com
@@ -791,6 +789,7 @@ DOMAIN-SUFFIX,umetrip.com
 DOMAIN-SUFFIX,unionpay.com
 DOMAIN-SUFFIX,unionpayintl.com
 DOMAIN-SUFFIX,upaiyun.com
+DOMAIN-SUFFIX,upos-hz-mirrorakam.akamaized.net
 DOMAIN-SUFFIX,upyun.com
 DOMAIN-SUFFIX,variflight.com
 DOMAIN-SUFFIX,vip.com
@@ -852,6 +851,7 @@ DOMAIN-SUFFIX,xueqiu.com
 DOMAIN-SUFFIX,xuetangx.com
 DOMAIN-SUFFIX,xunlei.com
 DOMAIN-SUFFIX,xwbank.com
+DOMAIN-SUFFIX,xy-asia.com
 DOMAIN-SUFFIX,yangkeduo.com
 DOMAIN-SUFFIX,yanxuan.com
 DOMAIN-SUFFIX,ydstatic.com
