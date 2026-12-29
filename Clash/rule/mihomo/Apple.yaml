@@ -5,11 +5,12 @@ payload:
 - DOMAIN,apple-relay.cloudflare.com
 - DOMAIN,apple-relay.fastly-edge.com
 - DOMAIN,cp4.cloudflare.com
-- DOMAIN,icons.axm-usercontent-apple.com
+- DOMAIN,crl3.digicert.com
+- DOMAIN,crl4.digicert.com
 - DOMAIN,notary-submissions-prod.s3-accelerate.amazonaws.com
 - DOMAIN,notary-submissions-prod.s3.us-west-2.amazonaws.com
+- DOMAIN,ocsp.digicert.com
 - DOMAIN,p-events-delivery.akamaized.net
-- DOMAIN,upload.appleschoolcontent.com
 - DOMAIN-SUFFIX,aaplimg.com
 - DOMAIN-SUFFIX,aaplimg.com.akadns.net
 - DOMAIN-SUFFIX,apple
@@ -29,12 +30,14 @@ payload:
 - DOMAIN-SUFFIX,applemusic.com
 - DOMAIN-SUFFIX,applepaycash.net
 - DOMAIN-SUFFIX,applepodcasts.com
+- DOMAIN-SUFFIX,appleschoolcontent.com
 - DOMAIN-SUFFIX,applestore.com
 - DOMAIN-SUFFIX,appletv.com
 - DOMAIN-SUFFIX,applewallet.com
 - DOMAIN-SUFFIX,appsto.re
 - DOMAIN-SUFFIX,appstore.com
 - DOMAIN-SUFFIX,asto.re
+- DOMAIN-SUFFIX,axm-usercontent-apple.com
 - DOMAIN-SUFFIX,beats.com
 - DOMAIN-SUFFIX,beatsbydre.com
 - DOMAIN-SUFFIX,carekit.org
@@ -67,6 +70,7 @@ payload:
 - DOMAIN-SUFFIX,shazam.com
 - DOMAIN-SUFFIX,swift.org
 - DOMAIN-SUFFIX,tryrating.com
+- DOMAIN-SUFFIX,vertexsmb.com
 - DOMAIN-SUFFIX,webkit.org
 - DOMAIN-SUFFIX,webobjects.com
 - IP-CIDR,17.0.0.0/8,no-resolve

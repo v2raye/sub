@@ -17,7 +17,6 @@ DOMAIN,docker-pinata-support.s3.amazonaws.com
 DOMAIN,github-cloud.s3.amazonaws.com
 DOMAIN,heads-ak-spotify-com.akamaized.net
 DOMAIN,heads4-ak-spotify-com.akamaized.net
-DOMAIN,icons.axm-usercontent-apple.com
 DOMAIN,ingress.cloudproxy.app
 DOMAIN,login.windows-ppe.net
 DOMAIN,my.ultra.me
@@ -32,7 +31,6 @@ DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,spoprod-a.akamaihd.net
 DOMAIN,time.is
 DOMAIN,twitter.map.fastly.net
-DOMAIN,upload.appleschoolcontent.com
 DOMAIN,workos.imgix.net
 DOMAIN,xai.chronosphere.io
 DOMAIN-SUFFIX,18comic.vip
@@ -123,6 +121,7 @@ DOMAIN-SUFFIX,appleid.com
 DOMAIN-SUFFIX,applemusic.com
 DOMAIN-SUFFIX,applepaycash.net
 DOMAIN-SUFFIX,applepodcasts.com
+DOMAIN-SUFFIX,appleschoolcontent.com
 DOMAIN-SUFFIX,applestore.com
 DOMAIN-SUFFIX,appletv.com
 DOMAIN-SUFFIX,applewallet.com
@@ -160,6 +159,7 @@ DOMAIN-SUFFIX,avast.com
 DOMAIN-SUFFIX,avg.com
 DOMAIN-SUFFIX,awsstatic.com
 DOMAIN-SUFFIX,axios.com
+DOMAIN-SUFFIX,axm-usercontent-apple.com
 DOMAIN-SUFFIX,azmk8s.io
 DOMAIN-SUFFIX,azure-api.net
 DOMAIN-SUFFIX,azure-apim.net
@@ -354,6 +354,7 @@ DOMAIN-SUFFIX,dhl.com
 DOMAIN-SUFFIX,diagrams.net
 DOMAIN-SUFFIX,dialogflow.com
 DOMAIN-SUFFIX,dify.ai
+DOMAIN-SUFFIX,digicert.com
 DOMAIN-SUFFIX,digitalassetlinks.org
 DOMAIN-SUFFIX,digitalocean.com
 DOMAIN-SUFFIX,dis.gd
@@ -1332,6 +1333,7 @@ DOMAIN-SUFFIX,vercel.app
 DOMAIN-SUFFIX,vercel.com
 DOMAIN-SUFFIX,vercel.live
 DOMAIN-SUFFIX,veriff.com
+DOMAIN-SUFFIX,vertexsmb.com
 DOMAIN-SUFFIX,vice.com
 DOMAIN-SUFFIX,videodelivery.net
 DOMAIN-SUFFIX,vimeo.com

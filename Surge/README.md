@@ -42,7 +42,7 @@ FINAL,统一代理
 - CN 维护直连域名。国内 IP 由独立的 cncidr.txt 订阅覆盖。
 - Global 不再将 Amazon AWS、Akamai、CloudFront、Fastly 等共享基础设施整个后缀默认代理；未命中明确域名时由 GEOIP/FINAL 处理。
 - AI 按 [OpenAI 网络要求](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps) 覆盖允许列表和 WebSocket 目标。请将 AI 排在 Apple 和 Global 之前，使 humb.apple.com、challenges.cloudflare.com、js.stripe.com 等精确规则优先。其他应用访问这些共享域名也会走 AI。
-- Apple 中国域名由 CN 的 `.cn` 兜底，已识别的中国 CDN 域名也归 CN。Apple 的其他域名及 IP 继续由 Apple 策略决定；补入 Apple 专属中继与 Akamai CNAME/品牌域（`apple-relay.akamaized.net`、`apple-carry-relay.cloudflare.com`、`aaplimg.com.akadns.net`、`mzstatic.com.akadns.net`、`beats.com`）。第三方共享依赖（如 DigiCert/Entrust 等 CA 证书校验 OCSP/CRL、Apple Pay 绑卡涉及的发卡行与卡组织 3DS/Tokenization、Apple Intelligence 调用的外部 AI 扩展如 ChatGPT）不放入 `Apple.list`，继续按各自归属清单（如 `CN.list` 中的 `digicert.com`/`unionpay.com`、`AI.list` 中的 OpenAI 域名）或 `GEOIP`/`FINAL` 处理。
+- Apple 中国域名由 CN 的 `.cn` 兜底，已识别的中国 CDN 域名也归 CN。Apple 的其他域名及 IP 继续由 Apple 策略决定；补入 Apple 专属中继与 Akamai CNAME/品牌域（`apple-relay.akamaized.net`、`apple-carry-relay.cloudflare.com`、`aaplimg.com.akadns.net`、`mzstatic.com.akadns.net`、`beats.com`）。Apple 清单按 [Apple 官方网络要求](https://support.apple.com/en-us/101555) 精确匹配 crl3.digicert.com、crl4.digicert.com 和 ocsp.digicert.com。其他应用访问这三个共享端点也会走 Apple。其余 digicert.com 域名归 Global，ocsp.digicert.cn 由 CN 的 .cn 后缀直连。单节点版中 digicert.com 走 Proxy。
 - 补入 X/Twitter、Gmail、Google 短链与年龄验证、LINE、Pixiv、Nintendo、Shopify、eBay、Hulu 等明确服务入口；按推荐顺序，ChatGPT 语音优先匹配 AI，其余 livekit.cloud 流量归 Global，单节点版合并为一条后缀规则。Sora 停用后的导出入口在现有 chatgpt.com 范围内。
 
 ```sh
