@@ -22,4 +22,5 @@ payload:
 - DOMAIN-SUFFIX,pypl.com
 - DOMAIN-SUFFIX,ultramobile.com
 - DOMAIN-SUFFIX,uvnv.com
+- DOMAIN-SUFFIX,venmo.com
 - AND,((NETWORK,UDP),(OR,((DST-PORT,500),(DST-PORT,4500))),(IP-CIDR,208.54.0.0/16,no-resolve))

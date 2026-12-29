@@ -67,6 +67,7 @@ payload:
 - DOMAIN-SUFFIX,goo.gl
 - DOMAIN-SUFFIX,goog
 - DOMAIN-SUFFIX,google
+- DOMAIN-SUFFIX,google-analytics.com
 - DOMAIN-SUFFIX,google.cn
 - DOMAIN-SUFFIX,google.co.jp
 - DOMAIN-SUFFIX,google.co.kr

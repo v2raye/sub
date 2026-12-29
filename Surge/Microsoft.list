@@ -1,11 +1,14 @@
 # Microsoft - Surge Rule Set
 # Updated: 2026-12-29
 
+DOMAIN,api.catalog.azureml.ms
 DOMAIN,autologon.microsoftazuread-sso.com
 DOMAIN,clientconfig.microsoftonline-p.net
 DOMAIN,default.exp-tas.com
 DOMAIN,github-cloud.s3.amazonaws.com
+DOMAIN,login.windows-ppe.net
 DOMAIN,officecdn-microsoft-com.akamaized.net
+DOMAIN,partnerservices.getmicrosoftkey.com
 DOMAIN,spoprod-a.akamaihd.net
 DOMAIN-SUFFIX,1drv.com
 DOMAIN-SUFFIX,1drv.ms
@@ -13,10 +16,13 @@ DOMAIN-SUFFIX,aadrm.com
 DOMAIN-SUFFIX,acompli.com
 DOMAIN-SUFFIX,acompli.net
 DOMAIN-SUFFIX,aka.ms
+DOMAIN-SUFFIX,api.azureml.ms
 DOMAIN-SUFFIX,asp.net
 DOMAIN-SUFFIX,aspnetcdn.com
+DOMAIN-SUFFIX,assets-yammer.com
 DOMAIN-SUFFIX,azmk8s.io
 DOMAIN-SUFFIX,azure-api.net
+DOMAIN-SUFFIX,azure-apim.net
 DOMAIN-SUFFIX,azure.com
 DOMAIN-SUFFIX,azure.net
 DOMAIN-SUFFIX,azurecontainer.io
@@ -71,6 +77,7 @@ DOMAIN-SUFFIX,microsoftonline-p.com
 DOMAIN-SUFFIX,microsoftonline.com
 DOMAIN-SUFFIX,microsoftstart.com
 DOMAIN-SUFFIX,microsoftupdate.com
+DOMAIN-SUFFIX,microsoftusercontent.com
 DOMAIN-SUFFIX,minecraft.net
 DOMAIN-SUFFIX,minecraftservices.com
 DOMAIN-SUFFIX,mojang.com
@@ -120,6 +127,9 @@ DOMAIN-SUFFIX,skype.com
 DOMAIN-SUFFIX,skype.net
 DOMAIN-SUFFIX,static.microsoft
 DOMAIN-SUFFIX,svc.ms
+DOMAIN-SUFFIX,sway-cdn.com
+DOMAIN-SUFFIX,sway-extensions.com
+DOMAIN-SUFFIX,sway.com
 DOMAIN-SUFFIX,trafficmanager.net
 DOMAIN-SUFFIX,usercontent.microsoft
 DOMAIN-SUFFIX,virtualearth.net
@@ -138,3 +148,5 @@ DOMAIN-SUFFIX,xbox.com
 DOMAIN-SUFFIX,xboxab.com
 DOMAIN-SUFFIX,xboxlive.com
 DOMAIN-SUFFIX,xboxservices.com
+DOMAIN-SUFFIX,yammer.com
+DOMAIN-SUFFIX,yammerusercontent.com

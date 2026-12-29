@@ -1,5 +1,6 @@
 # Surge Proxy | Order: Telegram.list -> Proxy.list -> Direct.list
 DOMAIN,accounts.google.com.au
+DOMAIN,api.catalog.azureml.ms
 DOMAIN,api.jetbrains.ai
 DOMAIN,appldnld.apple.com.edgesuite.net
 DOMAIN,apple-relay.akamaized.net
@@ -16,11 +17,13 @@ DOMAIN,heads-ak-spotify-com.akamaized.net
 DOMAIN,heads4-ak-spotify-com.akamaized.net
 DOMAIN,icons.axm-usercontent-apple.com
 DOMAIN,ingress.cloudproxy.app
+DOMAIN,login.windows-ppe.net
 DOMAIN,my.ultra.me
 DOMAIN,notary-submissions-prod.s3-accelerate.amazonaws.com
 DOMAIN,notary-submissions-prod.s3.us-west-2.amazonaws.com
 DOMAIN,officecdn-microsoft-com.akamaized.net
 DOMAIN,p-events-delivery.akamaized.net
+DOMAIN,partnerservices.getmicrosoftkey.com
 DOMAIN,paygo.ultra.me
 DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,spoprod-a.akamaihd.net
@@ -93,6 +96,7 @@ DOMAIN-SUFFIX,ankiweb.net
 DOMAIN-SUFFIX,anydesk.com
 DOMAIN-SUFFIX,anysphere.co
 DOMAIN-SUFFIX,anysphere.inc
+DOMAIN-SUFFIX,api.azureml.ms
 DOMAIN-SUFFIX,apigee.com
 DOMAIN-SUFFIX,apkmirror.com
 DOMAIN-SUFFIX,apkpure.com
@@ -135,6 +139,7 @@ DOMAIN-SUFFIX,asana.com
 DOMAIN-SUFFIX,askubuntu.com
 DOMAIN-SUFFIX,asp.net
 DOMAIN-SUFFIX,aspnetcdn.com
+DOMAIN-SUFFIX,assets-yammer.com
 DOMAIN-SUFFIX,asto.re
 DOMAIN-SUFFIX,astral.sh
 DOMAIN-SUFFIX,atlassian.com
@@ -154,6 +159,7 @@ DOMAIN-SUFFIX,awsstatic.com
 DOMAIN-SUFFIX,axios.com
 DOMAIN-SUFFIX,azmk8s.io
 DOMAIN-SUFFIX,azure-api.net
+DOMAIN-SUFFIX,azure-apim.net
 DOMAIN-SUFFIX,azure.com
 DOMAIN-SUFFIX,azure.net
 DOMAIN-SUFFIX,azurecontainer.io
@@ -545,6 +551,7 @@ DOMAIN-SUFFIX,golang.org
 DOMAIN-SUFFIX,goo.gl
 DOMAIN-SUFFIX,goog
 DOMAIN-SUFFIX,google
+DOMAIN-SUFFIX,google-analytics.com
 DOMAIN-SUFFIX,google.cn
 DOMAIN-SUFFIX,google.co.jp
 DOMAIN-SUFFIX,google.co.kr
@@ -777,6 +784,7 @@ DOMAIN-SUFFIX,microsoftonline-p.com
 DOMAIN-SUFFIX,microsoftonline.com
 DOMAIN-SUFFIX,microsoftstart.com
 DOMAIN-SUFFIX,microsoftupdate.com
+DOMAIN-SUFFIX,microsoftusercontent.com
 DOMAIN-SUFFIX,micu.hk
 DOMAIN-SUFFIX,midjourney.com
 DOMAIN-SUFFIX,minecraft.net
@@ -1182,6 +1190,9 @@ DOMAIN-SUFFIX,supabase.com
 DOMAIN-SUFFIX,superuser.com
 DOMAIN-SUFFIX,surge-activation.com
 DOMAIN-SUFFIX,svc.ms
+DOMAIN-SUFFIX,sway-cdn.com
+DOMAIN-SUFFIX,sway-extensions.com
+DOMAIN-SUFFIX,sway.com
 DOMAIN-SUFFIX,swift.org
 DOMAIN-SUFFIX,symantec.com
 DOMAIN-SUFFIX,symantecliveupdate.com
@@ -1296,6 +1307,7 @@ DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,v2ex.com
 DOMAIN-SUFFIX,v2fly.org
 DOMAIN-SUFFIX,v8.dev
+DOMAIN-SUFFIX,venmo.com
 DOMAIN-SUFFIX,vercel.app
 DOMAIN-SUFFIX,vercel.com
 DOMAIN-SUFFIX,vercel.live
@@ -1398,6 +1410,8 @@ DOMAIN-SUFFIX,xvideos-cdn.com
 DOMAIN-SUFFIX,xvideos.com
 DOMAIN-SUFFIX,yahoo.co.jp
 DOMAIN-SUFFIX,yahoo.com
+DOMAIN-SUFFIX,yammer.com
+DOMAIN-SUFFIX,yammerusercontent.com
 DOMAIN-SUFFIX,yarnpkg.com
 DOMAIN-SUFFIX,ycombinator.com
 DOMAIN-SUFFIX,yelp.com
