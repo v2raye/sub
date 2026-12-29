@@ -1,11 +1,9 @@
 # Global - Surge Rule Set
-# Updated: 2026-12-13
+# Updated: 2026-12-29
 
 DOMAIN,api.jetbrains.ai
 DOMAIN,cdn.usefathom.com
-DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,time.is
-DOMAIN,workos.imgix.net
 DOMAIN-SUFFIX,18comic.vip
 DOMAIN-SUFFIX,1password.ca
 DOMAIN-SUFFIX,1password.com
@@ -197,7 +195,6 @@ DOMAIN-SUFFIX,creativecloud.com
 DOMAIN-SUFFIX,crowdstrike.com
 DOMAIN-SUFFIX,crt.sh
 DOMAIN-SUFFIX,crunchyroll.com
-DOMAIN-SUFFIX,ct.sendgrid.net
 DOMAIN-SUFFIX,curseforge.com
 DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursor.com
@@ -420,8 +417,6 @@ DOMAIN-SUFFIX,insomnia.rest
 DOMAIN-SUFFIX,instagr.am
 DOMAIN-SUFFIX,instagram.com
 DOMAIN-SUFFIX,interactivebrokers.com
-DOMAIN-SUFFIX,intercom.io
-DOMAIN-SUFFIX,intercomcdn.com
 DOMAIN-SUFFIX,ip.sb
 DOMAIN-SUFFIX,ipapi.co
 DOMAIN-SUFFIX,ipcheck.ing
