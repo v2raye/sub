@@ -1,16 +1,21 @@
 # Surge Proxy | Order: Telegram.list -> Proxy.list -> Direct.list
+DOMAIN,accounts.google.com.au
 DOMAIN,api.jetbrains.ai
 DOMAIN,appldnld.apple.com.edgesuite.net
 DOMAIN,apple-relay.akamaized.net
 DOMAIN,apple-relay.fastly-edge.com
 DOMAIN,audio-ak-spotify-com.akamaized.net
 DOMAIN,audio4-ak-spotify-com.akamaized.net
+DOMAIN,autologon.microsoftazuread-sso.com
 DOMAIN,cdn.openaimerge.com
 DOMAIN,cdn.usefathom.com
+DOMAIN,clientconfig.microsoftonline-p.net
+DOMAIN,default.exp-tas.com
 DOMAIN,github-cloud.s3.amazonaws.com
 DOMAIN,heads-ak-spotify-com.akamaized.net
 DOMAIN,heads4-ak-spotify-com.akamaized.net
 DOMAIN,icons.axm-usercontent-apple.com
+DOMAIN,ingress.cloudproxy.app
 DOMAIN,my.ultra.me
 DOMAIN,notary-submissions-prod.s3-accelerate.amazonaws.com
 DOMAIN,notary-submissions-prod.s3.us-west-2.amazonaws.com
@@ -18,6 +23,7 @@ DOMAIN,officecdn-microsoft-com.akamaized.net
 DOMAIN,p-events-delivery.akamaized.net
 DOMAIN,paygo.ultra.me
 DOMAIN,rum.browser-intake-datadoghq.com
+DOMAIN,spoprod-a.akamaihd.net
 DOMAIN,time.is
 DOMAIN,twitter.map.fastly.net
 DOMAIN,upload.appleschoolcontent.com
@@ -84,7 +90,6 @@ DOMAIN-SUFFIX,androidify.com
 DOMAIN-SUFFIX,angular.dev
 DOMAIN-SUFFIX,anilist.co
 DOMAIN-SUFFIX,ankiweb.net
-DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,anydesk.com
 DOMAIN-SUFFIX,anysphere.co
 DOMAIN-SUFFIX,anysphere.inc
@@ -155,6 +160,7 @@ DOMAIN-SUFFIX,azurecontainer.io
 DOMAIN-SUFFIX,azurecr.io
 DOMAIN-SUFFIX,azureedge.net
 DOMAIN-SUFFIX,azurefd.net
+DOMAIN-SUFFIX,azurerms.com
 DOMAIN-SUFFIX,azurewebsites.net
 DOMAIN-SUFFIX,bahamut.com.tw
 DOMAIN-SUFFIX,bamgrid.com
@@ -262,11 +268,6 @@ DOMAIN-SUFFIX,circleci.com
 DOMAIN-SUFFIX,ciscospark.com
 DOMAIN-SUFFIX,civitai.com
 DOMAIN-SUFFIX,claris.com
-DOMAIN-SUFFIX,clau.de
-DOMAIN-SUFFIX,claude.ai
-DOMAIN-SUFFIX,claude.com
-DOMAIN-SUFFIX,claude.site
-DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,clerk.com
 DOMAIN-SUFFIX,clerk.dev
 DOMAIN-SUFFIX,clickup.com
@@ -303,6 +304,7 @@ DOMAIN-SUFFIX,coinmarketcap.com
 DOMAIN-SUFFIX,confluence.com
 DOMAIN-SUFFIX,continue.dev
 DOMAIN-SUFFIX,copy.ai
+DOMAIN-SUFFIX,cortana.ai
 DOMAIN-SUFFIX,costco.com
 DOMAIN-SUFFIX,coursera.org
 DOMAIN-SUFFIX,coze.com
@@ -815,6 +817,7 @@ DOMAIN-SUFFIX,muscdn.com
 DOMAIN-SUFFIX,mushroomtrack.com
 DOMAIN-SUFFIX,musical.ly
 DOMAIN-SUFFIX,musickit.net
+DOMAIN-SUFFIX,mx.microsoft
 DOMAIN-SUFFIX,myanimelist.net
 DOMAIN-SUFFIX,mypikpak.com
 DOMAIN-SUFFIX,myshopify.com
@@ -872,6 +875,7 @@ DOMAIN-SUFFIX,nuget.org
 DOMAIN-SUFFIX,nvidia.com
 DOMAIN-SUFFIX,nyt.com
 DOMAIN-SUFFIX,nytimes.com
+DOMAIN-SUFFIX,o365weve.com
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaistatsig.com
 DOMAIN-SUFFIX,oaiusercontent.com
@@ -934,6 +938,7 @@ DOMAIN-SUFFIX,pbs.org
 DOMAIN-SUFFIX,pcloud.com
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,phncdn.com
+DOMAIN-SUFFIX,phonefactor.net
 DOMAIN-SUFFIX,phprcdn.com
 DOMAIN-SUFFIX,pika.art
 DOMAIN-SUFFIX,pikpak.com
@@ -965,6 +970,7 @@ DOMAIN-SUFFIX,polymarket.com
 DOMAIN-SUFFIX,porkbun.com
 DOMAIN-SUFFIX,pornhub.com
 DOMAIN-SUFFIX,pornhubpremium.com
+DOMAIN-SUFFIX,portal.cloudappsecurity.com
 DOMAIN-SUFFIX,postman.com
 DOMAIN-SUFFIX,powerapps.com
 DOMAIN-SUFFIX,powerautomate.com
@@ -1315,6 +1321,7 @@ DOMAIN-SUFFIX,vrchat.com
 DOMAIN-SUFFIX,vsassets.io
 DOMAIN-SUFFIX,vscode-cdn.net
 DOMAIN-SUFFIX,vscode-unpkg.net
+DOMAIN-SUFFIX,vscode-webview.net
 DOMAIN-SUFFIX,vscode.dev
 DOMAIN-SUFFIX,vsstatic.com
 DOMAIN-SUFFIX,vultr.com

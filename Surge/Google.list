@@ -1,6 +1,8 @@
 # Google - Surge Rule Set
-# Updated: 2026-12-15
+# Updated: 2026-12-29
 
+DOMAIN,accounts.google.com.au
+DOMAIN,ingress.cloudproxy.app
 DOMAIN-SUFFIX,1e100.net
 DOMAIN-SUFFIX,2mdn.net
 DOMAIN-SUFFIX,abc.xyz

@@ -1,6 +1,10 @@
 payload:
+- DOMAIN,autologon.microsoftazuread-sso.com
+- DOMAIN,clientconfig.microsoftonline-p.net
+- DOMAIN,default.exp-tas.com
 - DOMAIN,github-cloud.s3.amazonaws.com
 - DOMAIN,officecdn-microsoft-com.akamaized.net
+- DOMAIN,spoprod-a.akamaihd.net
 - DOMAIN-SUFFIX,1drv.com
 - DOMAIN-SUFFIX,1drv.ms
 - DOMAIN-SUFFIX,aadrm.com
@@ -17,12 +21,14 @@ payload:
 - DOMAIN-SUFFIX,azurecr.io
 - DOMAIN-SUFFIX,azureedge.net
 - DOMAIN-SUFFIX,azurefd.net
+- DOMAIN-SUFFIX,azurerms.com
 - DOMAIN-SUFFIX,azurewebsites.net
 - DOMAIN-SUFFIX,bing.com
 - DOMAIN-SUFFIX,bing.net
 - DOMAIN-SUFFIX,bingapis.com
 - DOMAIN-SUFFIX,cloud.microsoft
 - DOMAIN-SUFFIX,cloudapp.net
+- DOMAIN-SUFFIX,cortana.ai
 - DOMAIN-SUFFIX,dot.net
 - DOMAIN-SUFFIX,dynamics.com
 - DOMAIN-SUFFIX,dynamics365.com
@@ -82,7 +88,9 @@ payload:
 - DOMAIN-SUFFIX,msocdn.com
 - DOMAIN-SUFFIX,msocsp.com
 - DOMAIN-SUFFIX,mstea.ms
+- DOMAIN-SUFFIX,mx.microsoft
 - DOMAIN-SUFFIX,nuget.org
+- DOMAIN-SUFFIX,o365weve.com
 - DOMAIN-SUFFIX,office.com
 - DOMAIN-SUFFIX,office.net
 - DOMAIN-SUFFIX,office365.com
@@ -93,6 +101,8 @@ payload:
 - DOMAIN-SUFFIX,onmicrosoft.com
 - DOMAIN-SUFFIX,outlook.com
 - DOMAIN-SUFFIX,outlookmobile.com
+- DOMAIN-SUFFIX,phonefactor.net
+- DOMAIN-SUFFIX,portal.cloudappsecurity.com
 - DOMAIN-SUFFIX,powerapps.com
 - DOMAIN-SUFFIX,powerautomate.com
 - DOMAIN-SUFFIX,powerbi.com
@@ -115,6 +125,7 @@ payload:
 - DOMAIN-SUFFIX,vsassets.io
 - DOMAIN-SUFFIX,vscode-cdn.net
 - DOMAIN-SUFFIX,vscode-unpkg.net
+- DOMAIN-SUFFIX,vscode-webview.net
 - DOMAIN-SUFFIX,vscode.dev
 - DOMAIN-SUFFIX,vsstatic.com
 - DOMAIN-SUFFIX,windows.com

@@ -4,7 +4,7 @@
 
 | 清单 | 内容 |
 | --- | --- |
-| AI.list | OpenAI、Claude，以及 ChatGPT Voice IP |
+| AI.list | OpenAI、ChatGPT 及语音 IP |
 | X.list | X、Twitter、Grok |
 | Apple.list | Apple 服务 |
 | Microsoft.list | Microsoft、GitHub、LinkedIn |
