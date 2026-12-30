@@ -299,8 +299,7 @@ proxy-groups:
   interval: 600
   timeout: 5000
   lazy: true
-  filter: "(?i)(akile[ _-]*isp|\U0001F1FA\U0001F1F8|美国|美國|United[ _-]*States|(?:^|[^a-z0-9])(?:US|USA)[0-9]*(?:[^a-z0-9]|$))"
-  exclude-filter: "(?i)cox"
+  filter: "(?i)AkileISP"
   use:
   - subscription
 
