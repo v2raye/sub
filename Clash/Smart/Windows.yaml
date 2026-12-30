@@ -275,6 +275,7 @@ proxy-groups:
   lazy: true
   use:
   - subscription
+  - oixCloud
   filter: "(?i)(\U0001F1ED\U0001F1F0|香港|Hong[ _-]*Kong|(?:^|[^a-z0-9])HK[0-9]*(?:[^a-z0-9]|$))"
   exclude-filter: '(?i)(cox|akile[ _-]*isp)'
 - name: 🇯🇵 日本
@@ -288,6 +289,7 @@ proxy-groups:
   lazy: true
   use:
   - subscription
+  - oixCloud
   filter: "(?i)(\U0001F1EF\U0001F1F5|日本|Japan|(?:^|[^a-z0-9])JP[0-9]*(?:[^a-z0-9]|$))"
   exclude-filter: '(?i)(cox|akile[ _-]*isp)'
 - name: 🇺🇸 美国
