@@ -179,7 +179,11 @@ proxy-providers:
       timeout: 5000
       lazy: true
 
-# 启动前需由外部配置提供名为 oixCloud 的代理集合。
+  # 路径相对于 Mihomo 工作目录，文件名区分大小写。
+  oixCloud:
+    type: file
+    path: ./proxy_provider/oixCloud
+
 proxy-groups:
 - name: PROXY
   type: select
