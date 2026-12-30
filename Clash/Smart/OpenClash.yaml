@@ -261,6 +261,7 @@ proxy-groups:
   - subscription
   - oixCloud
   filter: "(?i)(\U0001F1ED\U0001F1F0|香港|Hong[ _-]*Kong|(?:^|[^a-z0-9])HK[0-9]*(?:[^a-z0-9]|$))"
+  exclude-filter: '(?i)(cox|akile[ _-]*isp)'
 - name: 🇯🇵 日本
   type: smart
   uselightgbm: true
@@ -274,6 +275,7 @@ proxy-groups:
   - subscription
   - oixCloud
   filter: "(?i)(\U0001F1EF\U0001F1F5|日本|Japan|(?:^|[^a-z0-9])JP[0-9]*(?:[^a-z0-9]|$))"
+  exclude-filter: '(?i)(cox|akile[ _-]*isp)'
 - name: 🇺🇸 美国
   type: smart
   uselightgbm: true
@@ -283,7 +285,7 @@ proxy-groups:
   interval: 600
   timeout: 5000
   lazy: true
-  filter: "(?i)(\U0001F1FA\U0001F1F8|美国|美國|United[ _-]*States|(?:^|[^a-z0-9])(?:US|USA)[0-9]*(?:[^a-z0-9]|$))"
+  filter: "(?i)(akile[ _-]*isp|\U0001F1FA\U0001F1F8|美国|美國|United[ _-]*States|(?:^|[^a-z0-9])(?:US|USA)[0-9]*(?:[^a-z0-9]|$))"
   exclude-filter: "(?i)cox"
   use:
   - subscription
