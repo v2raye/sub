@@ -179,6 +179,20 @@ proxy-providers:
       timeout: 5000
       lazy: true
 
+  # 将下方 url 替换为 oixCloud 订阅链接，仅供香港和日本组使用。
+  oixCloud:
+    type: http
+    url: https://oixcloud.example.invalid/replace-me
+    path: "./proxy_provider/oixCloud.yaml"
+    interval: 86400
+    proxy: DIRECT
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/generate_204
+      interval: 600
+      timeout: 5000
+      lazy: true
+
 proxy-groups:
 - name: PROXY
   type: select
@@ -258,6 +272,7 @@ proxy-groups:
   lazy: true
   use:
   - subscription
+  - oixCloud
   filter: "(?i)(\U0001F1ED\U0001F1F0|香港|Hong[ _-]*Kong|(?:^|[^a-z0-9])HK[0-9]*(?:[^a-z0-9]|$))"
 - name: 🇯🇵 日本
   type: smart
@@ -270,6 +285,7 @@ proxy-groups:
   lazy: true
   use:
   - subscription
+  - oixCloud
   filter: "(?i)(\U0001F1EF\U0001F1F5|日本|Japan|(?:^|[^a-z0-9])JP[0-9]*(?:[^a-z0-9]|$))"
 - name: 🇺🇸 美国
   type: smart

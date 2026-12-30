@@ -1,4 +1,4 @@
-# 请先替换 secret 为随机密钥，并把 nameserver-policy 中的 subscription.example.invalid 改成订阅域名。
+# 请把 nameserver-policy 中的 subscription.example.invalid 改成订阅域名。
 # Windows Smart | 常开 TUN，按规则分流。无需同时开启系统代理。
 # 导入前请将 proxy-providers.subscription.url 的示例地址替换为自己的订阅链接。
 port: 28641
@@ -25,9 +25,9 @@ lgbm-auto-update: true
 lgbm-url: https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model-large.bin
 lgbm-update-interval: 72
 
-# Zashboard | http://127.0.0.1:28647/ui/  登录时使用下方 secret。
+# Zashboard | http://127.0.0.1:28647/ui/  仅本机访问，密钥留空。
 external-controller: 127.0.0.1:28647
-secret: "REPLACE_WITH_RANDOM_SECRET"
+secret: ""
 external-ui: ./zashboard
 external-ui-url: https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip
 
