@@ -306,7 +306,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs
-    path: "./rule_provider/smart-lan-ip.mrs"
+    path: "./rule_provider/lan-ip.mrs"
   openai:
     type: http
     behavior: domain
