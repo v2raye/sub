@@ -1,0 +1,546 @@
+# OpenClash | 请在插件中选择 Fake-IP + TUN，路由由插件管理。
+# 依赖路由器本地 DNS 127.0.0.1:5053，避免将其上游指回 7874。
+# 导入前请将 proxy-providers.subscription.url 的示例地址替换为自己的订阅链接。
+port: 28641
+socks-port: 28642
+mixed-port: 28644
+redir-port: 28643
+tproxy-port: 28645
+allow-lan: true
+bind-address: "*"
+mode: rule
+log-level: warning
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+keep-alive-interval: 30
+find-process-mode: 'off'
+
+# 分流使用 MRS。仅指定 Country.mmdb 的下载源，关闭 GEO 定时更新。
+geodata-mode: false
+geo-auto-update: false
+geox-url:
+  mmdb: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb
+
+# Smart 模型单独更新，间隔单位为小时。
+lgbm-auto-update: true
+lgbm-url: https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model-large.bin
+lgbm-update-interval: 72
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+sniffer:
+  enable: true
+  override-destination: false
+  sniff:
+    QUIC:
+      ports:
+      - 443
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: false
+  force-domain:
+  - "+.netflix.com"
+  - "+.nflxvideo.net"
+  - "+.amazonaws.com"
+  - "+.media.dssott.com"
+  skip-domain:
+  - Mijia Cloud
+  - dlg.io.mi.com
+  - "+.oray.com"
+  - "+.sunlogin.net"
+  - "+.push.apple.com"
+  parse-pure-ip: true
+  force-dns-mapping: true
+
+dns:
+  enable: true
+  listen: 0.0.0.0:7874
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+  - 127.0.0.1:5053#disable-qtype-12=true
+  nameserver:
+  - 127.0.0.1:5053#disable-qtype-12=true
+  proxy-server-nameserver:
+  - 127.0.0.1:5053#disable-qtype-12=true
+  direct-nameserver:
+  - 127.0.0.1:5053#disable-qtype-12=true
+  respect-rules: false
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+  - "*.lan"
+  - "*.localdomain"
+  - "*.example"
+  - "*.invalid"
+  - "*.localhost"
+  - "*.test"
+  - "*.local"
+  - "*.home.arpa"
+  - "*.direct"
+  - cable.auth.com
+  - network-test.debian.org
+  - detectportal.firefox.com
+  - resolver1.opendns.com
+  - global.turn.twilio.com
+  - global.stun.twilio.com
+  - app.yinxiang.com
+  - injections.adguard.org
+  - localhost.*.weixin.qq.com
+  - "*.blzstatic.cn"
+  - "*.cmpassport.com"
+  - id6.me
+  - open.e.189.cn
+  - opencloud.wostore.cn
+  - id.mail.wo.cn
+  - mdn.open.wo.cn
+  - hmrz.wo.cn
+  - nishub1.10010.com
+  - enrichgw.10010.com
+  - "*.wosms.cn"
+  - "*.jegotrip.com.cn"
+  - "*.icitymobile.mobi"
+  - "*.pingan.com.cn"
+  - "*.cmbchina.com"
+  - "*.10099.com.cn"
+  - "*.microdone.cn"
+  - PDC._msDCS.*.*
+  - DC._msDCS.*.*
+  - GC._msDCS.*.*
+  - time.*.com
+  - time.*.gov
+  - time.*.edu.cn
+  - time.*.apple.com
+  - time-ios.apple.com
+  - time1.*.com
+  - time2.*.com
+  - time3.*.com
+  - time4.*.com
+  - time5.*.com
+  - time6.*.com
+  - time7.*.com
+  - ntp.*.com
+  - ntp1.*.com
+  - ntp2.*.com
+  - ntp3.*.com
+  - ntp4.*.com
+  - ntp5.*.com
+  - ntp6.*.com
+  - ntp7.*.com
+  - "*.time.edu.cn"
+  - "*.ntp.org.cn"
+  - "+.pool.ntp.org"
+  - time1.cloud.tencent.com
+  - music.163.com
+  - "*.music.163.com"
+  - "*.126.net"
+  - musicapi.taihe.com
+  - music.taihe.com
+  - songsearch.kugou.com
+  - trackercdn.kugou.com
+  - "*.kuwo.cn"
+  - api-jooxtt.sanook.com
+  - api.joox.com
+  - joox.com
+  - y.qq.com
+  - "*.y.qq.com"
+  - streamoc.music.tc.qq.com
+  - mobileoc.music.tc.qq.com
+  - isure.stream.qqmusic.qq.com
+  - dl.stream.qqmusic.qq.com
+  - aqqmusic.tc.qq.com
+  - amobile.music.tc.qq.com
+  - "*.xiami.com"
+  - "*.music.migu.cn"
+  - music.migu.cn
+  - "+.msftconnecttest.com"
+  - "+.msftncsi.com"
+  - localhost.ptlogin2.qq.com
+  - localhost.sec.qq.com
+  - "+.qq.com"
+  - "+.tencent.com"
+  - "+.srv.nintendo.net"
+  - "*.n.n.srv.nintendo.net"
+  - "+.cdn.nintendo.net"
+  - "+.stun.playstation.net"
+  - xbox.*.*.microsoft.com
+  - "*.*.xboxlive.com"
+  - xbox.*.microsoft.com
+  - xnotify.xboxlive.com
+  - "+.battle.net"
+  - "+.battlenet.com.cn"
+  - "+.wotgame.cn"
+  - "+.wggames.cn"
+  - "+.wowsgame.cn"
+  - "+.wargaming.net"
+  - proxy.golang.org
+  - stun.*.*
+  - stun.*.*.*
+  - "+.stun.*.*"
+  - "+.stun.*.*.*"
+  - "+.stun.*.*.*.*"
+  - "+.stun.*.*.*.*.*"
+  - heartbeat.belkin.com
+  - "*.linksys.com"
+  - "*.linksyssmartwifi.com"
+  - "*.router.asus.com"
+  - mesu.apple.com
+  - swscan.apple.com
+  - swquery.apple.com
+  - swdownload.apple.com
+  - swcdn.apple.com
+  - swdist.apple.com
+  - lens.l.google.com
+  - stun.l.google.com
+  - na.b.g-tun.com
+  - "+.nflxvideo.net"
+  - "*.square-enix.com"
+  - "*.finalfantasyxiv.com"
+  - "*.ffxiv.com"
+  - "*.ff14.sdo.com"
+  - ff.dorado.sdo.com
+  - "*.mcdn.bilivideo.cn"
+  - "+.media.dssott.com"
+  - shark007.net
+  - Mijia Cloud
+  - "+.cmbchina.com"
+  - "+.cmbimg.com"
+  - local.adguard.org
+  - "+.sandai.net"
+  - "+.n0808.com"
+  - "+.uu.163.com"
+  - ps.res.netease.com
+  - "+.pub.3gppnetwork.org"
+  - "+.adguard.com"
+  - "+.adguard.org"
+  - rule-set:cn-domain
+  use-hosts: true
+proxy-providers:
+  subscription:
+    type: http
+    url: https://subscription.example.invalid/replace-me
+    path: "./proxy_provider/smart-subscription.yaml"
+    interval: 86400
+    proxy: DIRECT
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/generate_204
+      interval: 600
+      timeout: 5000
+      lazy: true
+
+proxy-groups:
+- name: PROXY
+  type: select
+  proxies:
+  - 🇭🇰 香港
+  - 🇯🇵 日本
+  - 🇺🇸 美国
+  - AI
+- name: Apple
+  type: select
+  proxies:
+  - 🇭🇰 香港
+  - 🇯🇵 日本
+  - 🇺🇸 美国
+  - AI
+  - DIRECT
+- name: Microsoft
+  type: select
+  proxies:
+  - 🇭🇰 香港
+  - 🇯🇵 日本
+  - 🇺🇸 美国
+  - DIRECT
+- name: Spotify
+  type: select
+  proxies:
+  - 🇭🇰 香港
+- name: Google
+  type: select
+  proxies:
+  - 🇭🇰 香港
+  - 🇯🇵 日本
+  - 🇺🇸 美国
+  - AI
+- name: Telegram
+  type: select
+  proxies:
+  - 🇭🇰 香港
+  - 🇯🇵 日本
+  - 🇺🇸 美国
+- name: X
+  type: select
+  proxies:
+  - 🇭🇰 香港
+  - 🇯🇵 日本
+  - 🇺🇸 美国
+- name: OpenAI
+  type: select
+  proxies:
+  - 🇺🇸 美国
+  - AI
+- name: Emby
+  type: select
+  proxies:
+  - 🇭🇰 香港
+  - DIRECT
+- name: AI
+  type: smart
+  uselightgbm: true
+  collectdata: false
+  prefer-asn: false
+  url: https://cp.cloudflare.com/generate_204
+  interval: 600
+  timeout: 5000
+  lazy: true
+  filter: "(?i)cox"
+  use:
+  - subscription
+- name: 🇭🇰 香港
+  type: smart
+  uselightgbm: true
+  collectdata: false
+  prefer-asn: false
+  url: https://cp.cloudflare.com/generate_204
+  interval: 600
+  timeout: 5000
+  lazy: true
+  use:
+  - subscription
+  filter: "(?i)(\U0001F1ED\U0001F1F0|香港|Hong[ _-]*Kong|(?:^|[^a-z0-9])HK[0-9]*(?:[^a-z0-9]|$))"
+- name: 🇯🇵 日本
+  type: smart
+  uselightgbm: true
+  collectdata: false
+  prefer-asn: false
+  url: https://cp.cloudflare.com/generate_204
+  interval: 600
+  timeout: 5000
+  lazy: true
+  use:
+  - subscription
+  filter: "(?i)(\U0001F1EF\U0001F1F5|日本|Japan|(?:^|[^a-z0-9])JP[0-9]*(?:[^a-z0-9]|$))"
+- name: 🇺🇸 美国
+  type: smart
+  uselightgbm: true
+  collectdata: false
+  prefer-asn: false
+  url: https://cp.cloudflare.com/generate_204
+  interval: 600
+  timeout: 5000
+  lazy: true
+  filter: "(?i)(\U0001F1FA\U0001F1F8|美国|美國|United[ _-]*States|(?:^|[^a-z0-9])(?:US|USA)[0-9]*(?:[^a-z0-9]|$))"
+  exclude-filter: "(?i)cox"
+  use:
+  - subscription
+
+rule-providers:
+  httpdns-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-httpdns-cn.mrs
+    path: "./rule_provider/httpdns-cn.mrs"
+  lan-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs
+    path: "./rule_provider/smart-lan-ip.mrs"
+  openai:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/AI.mrs
+    path: "./rule_provider/v2raye-AI.mrs"
+  openai-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/AI-ipcidr.mrs
+    path: "./rule_provider/v2raye-AI-ipcidr.mrs"
+  apple:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple.mrs
+    path: "./rule_provider/v2raye-Apple.mrs"
+  apple-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple-ipcidr.mrs
+    path: "./rule_provider/v2raye-Apple-ipcidr.mrs"
+  microsoft:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Microsoft.mrs
+    path: "./rule_provider/v2raye-Microsoft.mrs"
+  spotify:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Spotify.mrs
+    path: "./rule_provider/v2raye-Spotify.mrs"
+  spotify-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Spotify-ipcidr.mrs
+    path: "./rule_provider/v2raye-Spotify-ipcidr.mrs"
+  google:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Google.mrs
+    path: "./rule_provider/v2raye-Google.mrs"
+  google-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Google-ipcidr.mrs
+    path: "./rule_provider/v2raye-Google-ipcidr.mrs"
+  telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Telegram.mrs
+    path: "./rule_provider/v2raye-Telegram.mrs"
+  telegram-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Telegram-ipcidr.mrs
+    path: "./rule_provider/v2raye-Telegram-ipcidr.mrs"
+  paypal:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Paypal.mrs
+    path: "./rule_provider/Paypal.mrs"
+  x:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/X.mrs
+    path: "./rule_provider/X.mrs"
+  x-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/X-ipcidr.mrs
+    path: "./rule_provider/X-ipcidr.mrs"
+  emby:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Emby.mrs
+    path: "./rule_provider/Emby.mrs"
+  cn-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/CN.mrs
+    path: "./rule_provider/CN.mrs"
+  cn-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/surge-cn-ip.mrs
+    path: "./rule_provider/cncidr.mrs"
+  proxy:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: PROXY
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Global.mrs
+    path: "./rule_provider/Global.mrs"
+
+rules:
+- DOMAIN,wrt.v2raye.com,DIRECT
+- DOMAIN,oix-api.dler.io,DIRECT
+- DOMAIN,local.adguard.org,REJECT
+- IP-CIDR,0.0.0.0/32,REJECT
+- RULE-SET,lan-ip,DIRECT,no-resolve
+- RULE-SET,emby,Emby
+- RULE-SET,httpdns-cn,REJECT
+- AND,((NETWORK,UDP),(OR,((DST-PORT,3478),(DST-PORT,5349),(DST-PORT,19302-19309)))),REJECT
+- DOMAIN-KEYWORD,adobe,REJECT
+- DOMAIN-REGEX,(?i)(^|\.)stun[0-9]*\.,REJECT
+- RULE-SET,openai,OpenAI
+- RULE-SET,apple,Apple
+- RULE-SET,microsoft,Microsoft
+- RULE-SET,spotify,Spotify
+- RULE-SET,google,Google
+- RULE-SET,telegram,Telegram
+- RULE-SET,paypal,AI
+- RULE-SET,x,X
+- RULE-SET,cn-domain,DIRECT
+- RULE-SET,proxy,PROXY
+- RULE-SET,openai-ip,OpenAI,no-resolve
+- RULE-SET,apple-ip,Apple,no-resolve
+- RULE-SET,spotify-ip,Spotify,no-resolve
+- RULE-SET,google-ip,Google,no-resolve
+- RULE-SET,telegram-ip,Telegram,no-resolve
+- RULE-SET,x-ip,X,no-resolve
+- RULE-SET,cn-ip,DIRECT,no-resolve
+- MATCH,PROXY
+
+tun:
+  enable: true
+  stack: system
+  device: utun
+  auto-route: false
+  auto-detect-interface: false
+  dns-hijack:
+  - 127.0.0.1:53
