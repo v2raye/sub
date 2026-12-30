@@ -179,20 +179,7 @@ proxy-providers:
       timeout: 5000
       lazy: true
 
-  # 将下方 url 替换为 oixCloud 订阅链接，仅供香港和日本组使用。
-  oixCloud:
-    type: http
-    url: https://oixcloud.example.invalid/replace-me
-    path: "./proxy_provider/oixCloud.yaml"
-    interval: 86400
-    proxy: DIRECT
-    health-check:
-      enable: true
-      url: https://cp.cloudflare.com/generate_204
-      interval: 600
-      timeout: 5000
-      lazy: true
-
+# 启动前需由外部配置提供名为 oixCloud 的代理集合。
 proxy-groups:
 - name: PROXY
   type: select
