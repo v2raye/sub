@@ -314,7 +314,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/AI.mrs
-    path: "./rule_provider/v2raye-AI.mrs"
+    path: "./rule_provider/AI.mrs"
   openai-ip:
     type: http
     behavior: ipcidr
@@ -322,7 +322,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/AI-ipcidr.mrs
-    path: "./rule_provider/v2raye-AI-ipcidr.mrs"
+    path: "./rule_provider/AI-ipcidr.mrs"
   apple:
     type: http
     behavior: domain
@@ -330,7 +330,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple.mrs
-    path: "./rule_provider/v2raye-Apple.mrs"
+    path: "./rule_provider/Apple.mrs"
   apple-ip:
     type: http
     behavior: ipcidr
@@ -338,7 +338,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple-ipcidr.mrs
-    path: "./rule_provider/v2raye-Apple-ipcidr.mrs"
+    path: "./rule_provider/Apple-ipcidr.mrs"
   microsoft:
     type: http
     behavior: domain
@@ -346,7 +346,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Microsoft.mrs
-    path: "./rule_provider/v2raye-Microsoft.mrs"
+    path: "./rule_provider/Microsoft.mrs"
   spotify:
     type: http
     behavior: domain
@@ -354,7 +354,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Spotify.mrs
-    path: "./rule_provider/v2raye-Spotify.mrs"
+    path: "./rule_provider/Spotify.mrs"
   spotify-ip:
     type: http
     behavior: ipcidr
@@ -362,7 +362,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Spotify-ipcidr.mrs
-    path: "./rule_provider/v2raye-Spotify-ipcidr.mrs"
+    path: "./rule_provider/Spotify-ipcidr.mrs"
   google:
     type: http
     behavior: domain
@@ -370,7 +370,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Google.mrs
-    path: "./rule_provider/v2raye-Google.mrs"
+    path: "./rule_provider/Google.mrs"
   google-ip:
     type: http
     behavior: ipcidr
@@ -378,7 +378,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Google-ipcidr.mrs
-    path: "./rule_provider/v2raye-Google-ipcidr.mrs"
+    path: "./rule_provider/Google-ipcidr.mrs"
   telegram:
     type: http
     behavior: domain
@@ -394,7 +394,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Telegram-ipcidr.mrs
-    path: "./rule_provider/v2raye-Telegram-ipcidr.mrs"
+    path: "./rule_provider/Telegram-ipcidr.mrs"
   paypal:
     type: http
     behavior: domain
