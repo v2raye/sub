@@ -14,7 +14,8 @@ ipv6: true
 unified-delay: true
 tcp-concurrent: true
 keep-alive-interval: 30
-find-process-mode: 'off'
+# OpenClash 需要字符串，更新配置时请保留引号。
+find-process-mode: "off"
 
 # 分流使用 MRS。仅指定 Country.mmdb 的下载源，关闭 GEO 定时更新。
 geodata-mode: false
