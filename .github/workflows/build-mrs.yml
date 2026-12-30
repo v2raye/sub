@@ -63,7 +63,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
             bash Clash/scripts/ci.sh
-            git add -A -- Clash/rule/mihomo
+            git add -A -- Clash/rules
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "chore: update mihomo rules"
             if git push origin HEAD:main; then exit 0; fi

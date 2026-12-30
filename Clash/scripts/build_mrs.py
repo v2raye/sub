@@ -20,7 +20,7 @@ from urllib.parse import unquote, urlparse
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 LINKS_FILE = ROOT_DIR / "links.txt"
-OUT_DIR = ROOT_DIR / "rule" / "mihomo"
+OUT_DIR = ROOT_DIR / "rules"
 MIHOMO_BIN = os.environ.get("MIHOMO_BIN", str(ROOT_DIR / "bin" / "mihomo"))
 
 DOWNLOAD_RETRIES = 4
@@ -401,6 +401,7 @@ def check_core(stage):
     asn.unlink()
     if result.returncode or "level=error" in (result.stdout + result.stderr).lower():
         die(result.stdout + result.stderr)
+    return {p["path"]: p["behavior"] for p in providers.values()}
 
 
 def validate_counts(stage, active):
@@ -440,8 +441,8 @@ def validate_counts(stage, active):
 
 def validate(stage, active):
     validate_counts(stage, active)
-    check_core(stage)
-    for config in ("config.yaml", "smart.yaml"):
+    generated = check_core(stage)
+    for config in ("Smart/OpenClash.yaml", "Smart/Windows.yaml"):
         data = yaml.safe_load((ROOT_DIR / config).read_text())
         defined = data["rule-providers"]
         targets = {g["name"] for g in data["proxy-groups"]} | {"DIRECT", "REJECT"}
@@ -454,19 +455,17 @@ def validate(stage, active):
                 used.add(key)
         for key, provider in defined.items():
             url = provider.get("url", "")
-            if "/sub/" in url and "/Clash/rule/mihomo/" in url:
-                filename = url.split("/")[-1]
-                if Path(filename).stem not in active:
-                    log(f"Skipping unlisted subscription in {config}: {filename}")
-                    continue
-                file = stage / filename
-                if (
-                    not file.exists()
-                    or key not in used
-                    or provider["behavior"] != "classical"
-                    or provider["format"] != "yaml"
-                ):
-                    die("broken subscription: " + url)
+            if not url.startswith("https://raw.githubusercontent.com/v2raye/sub/"):
+                continue
+            filename = urlparse(url).path.rsplit("/", 1)[-1]
+            if (
+                not url.endswith("/Clash/rules/" + filename)
+                or filename not in generated
+                or key not in used
+                or provider["behavior"] != generated[filename]
+                or provider["format"] != Path(filename).suffix[1:]
+            ):
+                die(f"{config}: broken subscription: {url}")
 
 
 def main():

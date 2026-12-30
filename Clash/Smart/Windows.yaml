@@ -327,7 +327,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/AI.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/AI.mrs
     path: "./rule_provider/AI.mrs"
   openai-ip:
     type: http
@@ -335,7 +335,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/AI-ipcidr.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/AI-ipcidr.mrs
     path: "./rule_provider/AI-ipcidr.mrs"
   apple:
     type: http
@@ -343,7 +343,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Apple.mrs
     path: "./rule_provider/Apple.mrs"
   apple-ip:
     type: http
@@ -351,7 +351,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Apple-ipcidr.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Apple-ipcidr.mrs
     path: "./rule_provider/Apple-ipcidr.mrs"
   microsoft:
     type: http
@@ -359,7 +359,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Microsoft.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Microsoft.mrs
     path: "./rule_provider/Microsoft.mrs"
   spotify:
     type: http
@@ -367,7 +367,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Spotify.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Spotify.mrs
     path: "./rule_provider/Spotify.mrs"
   spotify-ip:
     type: http
@@ -375,7 +375,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Spotify-ipcidr.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Spotify-ipcidr.mrs
     path: "./rule_provider/Spotify-ipcidr.mrs"
   google:
     type: http
@@ -383,7 +383,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Google.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Google.mrs
     path: "./rule_provider/Google.mrs"
   google-ip:
     type: http
@@ -391,7 +391,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Google-ipcidr.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Google-ipcidr.mrs
     path: "./rule_provider/Google-ipcidr.mrs"
   telegram:
     type: http
@@ -399,7 +399,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Telegram.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Telegram.mrs
     path: "./rule_provider/Telegram.mrs"
   telegram-ip:
     type: http
@@ -407,7 +407,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Telegram-ipcidr.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Telegram-ipcidr.mrs
     path: "./rule_provider/Telegram-ipcidr.mrs"
   paypal:
     type: http
@@ -415,7 +415,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Paypal.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Paypal.mrs
     path: "./rule_provider/Paypal.mrs"
   x:
     type: http
@@ -423,7 +423,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/X.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/X.mrs
     path: "./rule_provider/X.mrs"
   x-ip:
     type: http
@@ -431,7 +431,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/X-ipcidr.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/X-ipcidr.mrs
     path: "./rule_provider/X-ipcidr.mrs"
   emby:
     type: http
@@ -439,7 +439,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Emby.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Emby.mrs
     path: "./rule_provider/Emby.mrs"
   cn-domain:
     type: http
@@ -447,7 +447,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/CN.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/CN.mrs
     path: "./rule_provider/CN.mrs"
   cn-ip:
     type: http
@@ -455,7 +455,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rule/mihomo/surge-cn-ip.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/refs/heads/main/Clash/rules/surge-cn-ip.mrs
     path: "./rule_provider/cncidr.mrs"
   proxy:
     type: http
@@ -463,7 +463,7 @@ rule-providers:
     format: mrs
     interval: 86400
     proxy: PROXY
-    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Global.mrs
+    url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rules/Global.mrs
     path: "./rule_provider/Global.mrs"
 
 rules:
