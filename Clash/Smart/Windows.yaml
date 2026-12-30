@@ -400,7 +400,7 @@ rule-providers:
     interval: 86400
     proxy: PROXY
     url: https://raw.githubusercontent.com/v2raye/sub/main/Clash/rule/mihomo/Telegram.mrs
-    path: "./rule_provider/v2raye-Telegram.mrs"
+    path: "./rule_provider/Telegram.mrs"
   telegram-ip:
     type: http
     behavior: ipcidr
